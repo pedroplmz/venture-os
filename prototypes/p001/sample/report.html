@@ -1,0 +1,524 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations exception queue</title><style>
+body{font:16px system-ui;color:#183330;margin:4vw}table{border-collapse:collapse;width:100%}
+td,th{padding:.65rem;border-bottom:1px solid #bccdc9;text-align:left;vertical-align:top}
+select{padding:.4rem;margin:.4rem}pre{white-space:pre-wrap}summary{cursor:pointer}
+</style><main><h1>Operations exception queue</h1><p>Synthetic evidence as of 2026-12-09T12:00:00Z.
+Exact keys only. Repeated observations require review. Source completeness and business impact are unknown.</p>
+<label>Workflow <select id="workflow"><option value="">All</option><option>invoice</option><option>order</option></select></label>
+<label>Status <select id="status"><option value="">All</option><option>ambiguous</option><option>amount discrepancy</option><option>clean</option><option>duplicate</option><option>invalid</option><option>late</option><option>missing</option><option>partial</option><option>pending</option><option>quantity mismatch</option></select></label>
+<p id="count" aria-live="polite"></p><table><thead><tr><th>Workflow</th><th>Key</th><th>Status</th><th>Owner</th><th>Next action</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>invoice</td><td></td><td>ambiguous</td><td>Accounts receivable</td><td>Resolve the correlation key or allocation manually.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:24&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;81.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-100</td><td>missing</td><td>Accounts receivable</td><td>Trace the missing observation with the source owner.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:2&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-100&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;70.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-101</td><td>partial</td><td>Accounts receivable</td><td>Reconcile the open invoice balance.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:3&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-101&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;71.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:4&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-101&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;2&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-102</td><td>duplicate</td><td>Accounts receivable</td><td>Verify whether repeated observations represent replay or separate events.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:5&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-102&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;72.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:6&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-102&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;72.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:7&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-102&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;72.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-103</td><td>amount discrepancy</td><td>Accounts receivable</td><td>Check the amount and currency against the invoice.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:8&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-103&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;73.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:9&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-103&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;991&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-104</td><td>late</td><td>Accounts receivable</td><td>Check the delay against the promised deadline.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:10&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-104&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;74.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:11&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-104&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;74.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-08T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-105</td><td>clean</td><td>Accounts receivable</td><td>Retain evidence for audit.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:12&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-105&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;75.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:13&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-105&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;75.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-106</td><td>pending</td><td>Accounts receivable</td><td>Recheck at the deadline.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:14&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-106&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;76.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-10T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-107</td><td>invalid</td><td>Accounts receivable</td><td>Correct the source record and rerun.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:15&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-107&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;77.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:16&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-107&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;NaN&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;Invalid unsigned decimal&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-108</td><td>ambiguous</td><td>Accounts receivable</td><td>Resolve the correlation key or allocation manually.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:17&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-108&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;78.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:18&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-108&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;78.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:19&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-108&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;78.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-109</td><td>missing</td><td>Accounts receivable</td><td>Trace the missing observation with the source owner.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:20&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-109&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;79.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>invoice</td><td>I-110&lt;img&gt;</td><td>clean</td><td>Accounts receivable</td><td>Retain evidence for audit.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:22&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-110&lt;img&gt;&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;80.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:23&quot;,
+    &quot;workflow&quot;: &quot;invoice&quot;,
+    &quot;key&quot;: &quot;I-110&lt;img&gt;&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;80.07&quot;,
+    &quot;unit&quot;: &quot;USD&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td></td><td>ambiguous</td><td>Fulfillment lead</td><td>Resolve the correlation key or allocation manually.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:47&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;21&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-100</td><td>missing</td><td>Fulfillment lead</td><td>Trace the missing observation with the source owner.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:25&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-100&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;10&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-101</td><td>quantity mismatch</td><td>Fulfillment lead</td><td>Verify the ordered and dispatched quantities.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:26&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-101&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;11&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:27&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-101&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;2&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-102</td><td>duplicate</td><td>Fulfillment lead</td><td>Verify whether repeated observations represent replay or separate events.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:28&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-102&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;12&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:29&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-102&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;12&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:30&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-102&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;12&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-103</td><td>quantity mismatch</td><td>Fulfillment lead</td><td>Verify the ordered and dispatched quantities.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:31&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-103&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;13&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:32&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-103&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;991&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-104</td><td>late</td><td>Fulfillment lead</td><td>Check the delay against the promised deadline.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:33&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-104&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;14&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:34&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-104&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;14&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-08T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-105</td><td>clean</td><td>Fulfillment lead</td><td>Retain evidence for audit.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:35&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-105&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;15&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:36&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-105&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;15&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-106</td><td>pending</td><td>Fulfillment lead</td><td>Recheck at the deadline.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:37&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-106&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;16&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-10T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-107</td><td>invalid</td><td>Fulfillment lead</td><td>Correct the source record and rerun.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:38&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-107&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;17&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:39&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-107&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;NaN&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;Invalid unsigned decimal&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-108</td><td>ambiguous</td><td>Fulfillment lead</td><td>Resolve the correlation key or allocation manually.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:40&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-108&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;18&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:41&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-108&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;18&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:42&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-108&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;18&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-109</td><td>missing</td><td>Fulfillment lead</td><td>Trace the missing observation with the source owner.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:43&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-109&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;19&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr><tr><td>order</td><td>O-110&lt;img&gt;</td><td>clean</td><td>Fulfillment lead</td><td>Retain evidence for audit.</td><td><details><summary>Source rows</summary><pre>[
+  {
+    &quot;source&quot;: &quot;events.csv:45&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-110&lt;img&gt;&quot;,
+    &quot;kind&quot;: &quot;expected&quot;,
+    &quot;value&quot;: &quot;20&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-01T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;2026-12-07T12:00:00Z&quot;,
+    &quot;error&quot;: &quot;&quot;
+  },
+  {
+    &quot;source&quot;: &quot;events.csv:46&quot;,
+    &quot;workflow&quot;: &quot;order&quot;,
+    &quot;key&quot;: &quot;O-110&lt;img&gt;&quot;,
+    &quot;kind&quot;: &quot;observed&quot;,
+    &quot;value&quot;: &quot;20&quot;,
+    &quot;unit&quot;: &quot;each&quot;,
+    &quot;time&quot;: &quot;2026-12-06T12:00:00Z&quot;,
+    &quot;deadline&quot;: &quot;&quot;,
+    &quot;error&quot;: &quot;&quot;
+  }
+]</pre></details></td></tr></tbody></table></main><script>
+const workflow=document.querySelector('#workflow'), statusFilter=document.querySelector('#status');
+function filter(){let count=0; for(const row of document.querySelectorAll('tbody tr')){
+row.hidden=(workflow.value && row.cells[0].textContent!==workflow.value)||(statusFilter.value && row.cells[2].textContent!==statusFilter.value);
+if(!row.hidden)count++;} document.querySelector('#count').textContent=count+' cases shown';}
+workflow.onchange=statusFilter.onchange=filter;filter();</script></html>

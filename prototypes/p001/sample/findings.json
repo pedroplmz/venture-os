@@ -1,0 +1,702 @@
+[
+  {
+    "workflow": "invoice",
+    "key": "",
+    "status": "ambiguous",
+    "owner": "Accounts receivable",
+    "action": "Resolve the correlation key or allocation manually.",
+    "evidence": [
+      {
+        "source": "events.csv:24",
+        "workflow": "invoice",
+        "key": "",
+        "kind": "expected",
+        "value": "81.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-100",
+    "status": "missing",
+    "owner": "Accounts receivable",
+    "action": "Trace the missing observation with the source owner.",
+    "evidence": [
+      {
+        "source": "events.csv:2",
+        "workflow": "invoice",
+        "key": "I-100",
+        "kind": "expected",
+        "value": "70.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-101",
+    "status": "partial",
+    "owner": "Accounts receivable",
+    "action": "Reconcile the open invoice balance.",
+    "evidence": [
+      {
+        "source": "events.csv:3",
+        "workflow": "invoice",
+        "key": "I-101",
+        "kind": "expected",
+        "value": "71.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:4",
+        "workflow": "invoice",
+        "key": "I-101",
+        "kind": "observed",
+        "value": "2",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-102",
+    "status": "duplicate",
+    "owner": "Accounts receivable",
+    "action": "Verify whether repeated observations represent replay or separate events.",
+    "evidence": [
+      {
+        "source": "events.csv:5",
+        "workflow": "invoice",
+        "key": "I-102",
+        "kind": "expected",
+        "value": "72.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:6",
+        "workflow": "invoice",
+        "key": "I-102",
+        "kind": "observed",
+        "value": "72.07",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      },
+      {
+        "source": "events.csv:7",
+        "workflow": "invoice",
+        "key": "I-102",
+        "kind": "observed",
+        "value": "72.07",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-103",
+    "status": "amount discrepancy",
+    "owner": "Accounts receivable",
+    "action": "Check the amount and currency against the invoice.",
+    "evidence": [
+      {
+        "source": "events.csv:8",
+        "workflow": "invoice",
+        "key": "I-103",
+        "kind": "expected",
+        "value": "73.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:9",
+        "workflow": "invoice",
+        "key": "I-103",
+        "kind": "observed",
+        "value": "991",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-104",
+    "status": "late",
+    "owner": "Accounts receivable",
+    "action": "Check the delay against the promised deadline.",
+    "evidence": [
+      {
+        "source": "events.csv:10",
+        "workflow": "invoice",
+        "key": "I-104",
+        "kind": "expected",
+        "value": "74.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:11",
+        "workflow": "invoice",
+        "key": "I-104",
+        "kind": "observed",
+        "value": "74.07",
+        "unit": "USD",
+        "time": "2026-12-08T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-105",
+    "status": "clean",
+    "owner": "Accounts receivable",
+    "action": "Retain evidence for audit.",
+    "evidence": [
+      {
+        "source": "events.csv:12",
+        "workflow": "invoice",
+        "key": "I-105",
+        "kind": "expected",
+        "value": "75.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:13",
+        "workflow": "invoice",
+        "key": "I-105",
+        "kind": "observed",
+        "value": "75.07",
+        "unit": "USD",
+        "time": "2026-12-07T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-106",
+    "status": "pending",
+    "owner": "Accounts receivable",
+    "action": "Recheck at the deadline.",
+    "evidence": [
+      {
+        "source": "events.csv:14",
+        "workflow": "invoice",
+        "key": "I-106",
+        "kind": "expected",
+        "value": "76.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-10T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-107",
+    "status": "invalid",
+    "owner": "Accounts receivable",
+    "action": "Correct the source record and rerun.",
+    "evidence": [
+      {
+        "source": "events.csv:15",
+        "workflow": "invoice",
+        "key": "I-107",
+        "kind": "expected",
+        "value": "77.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:16",
+        "workflow": "invoice",
+        "key": "I-107",
+        "kind": "observed",
+        "value": "NaN",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": "Invalid unsigned decimal"
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-108",
+    "status": "ambiguous",
+    "owner": "Accounts receivable",
+    "action": "Resolve the correlation key or allocation manually.",
+    "evidence": [
+      {
+        "source": "events.csv:17",
+        "workflow": "invoice",
+        "key": "I-108",
+        "kind": "expected",
+        "value": "78.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:18",
+        "workflow": "invoice",
+        "key": "I-108",
+        "kind": "expected",
+        "value": "78.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:19",
+        "workflow": "invoice",
+        "key": "I-108",
+        "kind": "observed",
+        "value": "78.07",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-109",
+    "status": "missing",
+    "owner": "Accounts receivable",
+    "action": "Trace the missing observation with the source owner.",
+    "evidence": [
+      {
+        "source": "events.csv:20",
+        "workflow": "invoice",
+        "key": "I-109",
+        "kind": "expected",
+        "value": "79.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "invoice",
+    "key": "I-110<img>",
+    "status": "clean",
+    "owner": "Accounts receivable",
+    "action": "Retain evidence for audit.",
+    "evidence": [
+      {
+        "source": "events.csv:22",
+        "workflow": "invoice",
+        "key": "I-110<img>",
+        "kind": "expected",
+        "value": "80.07",
+        "unit": "USD",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:23",
+        "workflow": "invoice",
+        "key": "I-110<img>",
+        "kind": "observed",
+        "value": "80.07",
+        "unit": "USD",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "",
+    "status": "ambiguous",
+    "owner": "Fulfillment lead",
+    "action": "Resolve the correlation key or allocation manually.",
+    "evidence": [
+      {
+        "source": "events.csv:47",
+        "workflow": "order",
+        "key": "",
+        "kind": "expected",
+        "value": "21",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-100",
+    "status": "missing",
+    "owner": "Fulfillment lead",
+    "action": "Trace the missing observation with the source owner.",
+    "evidence": [
+      {
+        "source": "events.csv:25",
+        "workflow": "order",
+        "key": "O-100",
+        "kind": "expected",
+        "value": "10",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-101",
+    "status": "quantity mismatch",
+    "owner": "Fulfillment lead",
+    "action": "Verify the ordered and dispatched quantities.",
+    "evidence": [
+      {
+        "source": "events.csv:26",
+        "workflow": "order",
+        "key": "O-101",
+        "kind": "expected",
+        "value": "11",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:27",
+        "workflow": "order",
+        "key": "O-101",
+        "kind": "observed",
+        "value": "2",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-102",
+    "status": "duplicate",
+    "owner": "Fulfillment lead",
+    "action": "Verify whether repeated observations represent replay or separate events.",
+    "evidence": [
+      {
+        "source": "events.csv:28",
+        "workflow": "order",
+        "key": "O-102",
+        "kind": "expected",
+        "value": "12",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:29",
+        "workflow": "order",
+        "key": "O-102",
+        "kind": "observed",
+        "value": "12",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      },
+      {
+        "source": "events.csv:30",
+        "workflow": "order",
+        "key": "O-102",
+        "kind": "observed",
+        "value": "12",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-103",
+    "status": "quantity mismatch",
+    "owner": "Fulfillment lead",
+    "action": "Verify the ordered and dispatched quantities.",
+    "evidence": [
+      {
+        "source": "events.csv:31",
+        "workflow": "order",
+        "key": "O-103",
+        "kind": "expected",
+        "value": "13",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:32",
+        "workflow": "order",
+        "key": "O-103",
+        "kind": "observed",
+        "value": "991",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-104",
+    "status": "late",
+    "owner": "Fulfillment lead",
+    "action": "Check the delay against the promised deadline.",
+    "evidence": [
+      {
+        "source": "events.csv:33",
+        "workflow": "order",
+        "key": "O-104",
+        "kind": "expected",
+        "value": "14",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:34",
+        "workflow": "order",
+        "key": "O-104",
+        "kind": "observed",
+        "value": "14",
+        "unit": "each",
+        "time": "2026-12-08T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-105",
+    "status": "clean",
+    "owner": "Fulfillment lead",
+    "action": "Retain evidence for audit.",
+    "evidence": [
+      {
+        "source": "events.csv:35",
+        "workflow": "order",
+        "key": "O-105",
+        "kind": "expected",
+        "value": "15",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:36",
+        "workflow": "order",
+        "key": "O-105",
+        "kind": "observed",
+        "value": "15",
+        "unit": "each",
+        "time": "2026-12-07T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-106",
+    "status": "pending",
+    "owner": "Fulfillment lead",
+    "action": "Recheck at the deadline.",
+    "evidence": [
+      {
+        "source": "events.csv:37",
+        "workflow": "order",
+        "key": "O-106",
+        "kind": "expected",
+        "value": "16",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-10T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-107",
+    "status": "invalid",
+    "owner": "Fulfillment lead",
+    "action": "Correct the source record and rerun.",
+    "evidence": [
+      {
+        "source": "events.csv:38",
+        "workflow": "order",
+        "key": "O-107",
+        "kind": "expected",
+        "value": "17",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:39",
+        "workflow": "order",
+        "key": "O-107",
+        "kind": "observed",
+        "value": "NaN",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": "Invalid unsigned decimal"
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-108",
+    "status": "ambiguous",
+    "owner": "Fulfillment lead",
+    "action": "Resolve the correlation key or allocation manually.",
+    "evidence": [
+      {
+        "source": "events.csv:40",
+        "workflow": "order",
+        "key": "O-108",
+        "kind": "expected",
+        "value": "18",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:41",
+        "workflow": "order",
+        "key": "O-108",
+        "kind": "expected",
+        "value": "18",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:42",
+        "workflow": "order",
+        "key": "O-108",
+        "kind": "observed",
+        "value": "18",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-109",
+    "status": "missing",
+    "owner": "Fulfillment lead",
+    "action": "Trace the missing observation with the source owner.",
+    "evidence": [
+      {
+        "source": "events.csv:43",
+        "workflow": "order",
+        "key": "O-109",
+        "kind": "expected",
+        "value": "19",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "workflow": "order",
+    "key": "O-110<img>",
+    "status": "clean",
+    "owner": "Fulfillment lead",
+    "action": "Retain evidence for audit.",
+    "evidence": [
+      {
+        "source": "events.csv:45",
+        "workflow": "order",
+        "key": "O-110<img>",
+        "kind": "expected",
+        "value": "20",
+        "unit": "each",
+        "time": "2026-12-01T12:00:00Z",
+        "deadline": "2026-12-07T12:00:00Z",
+        "error": ""
+      },
+      {
+        "source": "events.csv:46",
+        "workflow": "order",
+        "key": "O-110<img>",
+        "kind": "observed",
+        "value": "20",
+        "unit": "each",
+        "time": "2026-12-06T12:00:00Z",
+        "deadline": "",
+        "error": ""
+      }
+    ]
+  }
+]
