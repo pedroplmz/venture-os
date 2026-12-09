@@ -250,3 +250,89 @@ $("confirm").addEventListener("change", () => {
   if (!$("confirm").checked) resetFindings();
   updateConfirm();
 });
+function sourceList(refs, records) {
+  const box = element("div",null,"sources");
+  const panel = disclosure("Source rows (" + refs.length + ")");
+  box.append(panel);
+  panel.addEventListener("toggle", () => {
+    if (!panel.open || panel.childElementCount > 1) return;
+    for (const ref of refs) {
+      const row = disclosure(ref);
+      row.append(element("pre",JSON.stringify(records[ref],null,2)));
+      panel.append(row);
+    }
+  });
+  return box;
+}
+function metric(label,value) {
+  const tile = element("div",null,"metric");
+  tile.append(element("small",label),element("strong",value));
+  return tile;
+}
+function renderFinding(f,records) {
+  const panel = disclosure(f.case,"finding");
+  panel.firstChild.append(element("span",f.currency + " " + f.gap + " gap","tag"));
+  panel.addEventListener("toggle", () => {
+    if (!panel.open || panel.childElementCount > 1) return;
+    panel.append(element("h3","Measured impact"),element("p",f.formula),
+      element("p", f.minutes == null ? "Linked duration unknown." :
+        f.minutes + " recorded event minutes · " + f.duration_coverage + " duration coverage for linked records · operational rank " + f.minutes_rank),
+      sourceList(f.sources,records),element("h3","Ranked hypotheses"));
+    if (!f.hypotheses.length) panel.append(element("p","No supported candidate event signal. The cause remains unresolved."));
+    f.hypotheses.forEach((h,index) => {
+      const card = element("div",null,"evidence");
+      card.append(element("h4",(index+1) + ". " + h.title),
+        element("p",h.basis + " · " + h.ranking + " · " + (h.score == null ? "unscored" : (100*h.score).toFixed(1) + " percentage points")),
+        element("h4","Supporting evidence"),element("p",h.support),
+        element("h4","Conflicting evidence"),element("p",h.conflict),
+        element("h4","How to falsify"),element("p",h.test),sourceList(h.sources,records));
+      panel.append(card);
+    });
+  });
+  return panel;
+}
+function renderResults({summary,findings,unknowns,source_records}) {
+  $("result-hint").textContent = "Cases are ordered by shortfall within each currency. Operational rank compares measured event minutes across cases. Associations require a separate causal test.";
+  const metrics = element("div",null,"metrics");
+  metrics.append(metric("Invoices with a shortfall",summary.findings),metric("Invoices with comparable payments",summary.comparable_cases),
+    metric("Invoices with an unmeasured gap",summary.abstained_cases),
+    metric("Recorded time on shortfall cases",summary.findings > 0 && summary.unknown_duration_findings === summary.findings ? "Unknown" : summary.minutes + " min"));
+  for (const [currency,amount] of Object.entries(summary.gap_by_currency)) metrics.append(metric(currency+" shortfall",amount));
+  const coverage = "Among shortfall cases, " + summary.partial_duration_findings + " have partial linked-duration evidence and " + summary.unknown_duration_findings + " have unknown duration. Recorded time sums only usable linked event durations.";
+  $("impact").replaceChildren(metrics,element("p",coverage),element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
+  $("findings").replaceChildren();
+  for (const finding of findings) $("findings").append(renderFinding(finding,source_records));
+  if (!findings.length) $("findings").append(element("p","No measured positive shortfalls among comparable invoices."));
+  const exclusions = disclosure("Unknown, excluded or unattributed evidence (" + unknowns.length + ")");
+  exclusions.addEventListener("toggle", () => {
+    if (!exclusions.open || exclusions.childElementCount > 1) return;
+    if (!unknowns.length) exclusions.append(element("p","No excluded records reported."));
+    for (const entry of unknowns) {
+      const row = element("div",null,"evidence");
+      row.append(element("strong",entry.reason));
+      const values = [];
+      if (entry.amount != null) values.push("Source amount " + (entry.amount || "(blank)") + " · currency " + (entry.currency || "(unknown)") + " · amount unit " + (entry.amount_unit || "(unknown)"));
+      if (entry.duration != null) values.push("Source duration " + (entry.duration || "(blank)") + " " + (entry.duration_unit || "(unit unknown)"));
+      if (values.length) row.append(element("p",values.join(" · ")));
+      row.append(sourceList(entry.sources,source_records));
+      exclusions.append(row);
+    }
+  });
+  $("unknowns").replaceChildren(exclusions);
+}
+$("investigate").onclick = async () => {
+  if (!profilePayload || !$("confirm").checked || !downstream.every(role => ready[role])) return;
+  const ticket = ++analysisTicket;
+  const keys = Object.fromEntries(downstream.map(role => [role,pairFor(role)]));
+  $("investigate").disabled = true;
+  message("Investigating confirmed relationships…");
+  try {
+    const response = await post("/investigate",{files,keys,confirmed:true});
+    if (ticket !== analysisTicket) return;
+    renderResults(response);
+    step("result-panel");
+    message("Investigation complete. Expand a finding to inspect its calculation, hypotheses and source rows.");
+    $("result-panel").scrollIntoView();
+  } catch (error) { if (ticket === analysisTicket) message(error.message,true); }
+  finally { if (ticket === analysisTicket) updateConfirm(); }
+};

@@ -86,3 +86,16 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual((case["gap"], case["minutes"], case["minutes_rank"]), ("4", "2", 1))
         excluded, = result["unknowns"]
         self.assertEqual((excluded["duration"], excluded["duration_unit"]), ("1", "hours"))
+
+    def test_time_coverage_and_raw_amount_units(self):
+        data = tables(["A 5 USD shop", "B 8 USD shop", "C 8 USD shop", "D 9 USD shop"],
+                      ["A q1 1 USD", "B q2 1 USD", "C q3 1 USD", "D q4 3 USD"],
+                      ["A e1 blocked 1", "A e2 retry invalid", "B e3 ok 0"])
+        for _, row in data["payments"][1]:
+            row["amount_unit"] = "major" if row["invoice_ref"] != "D" else "cents"
+        result = analyze(data, KEYS)
+        self.assertEqual(result["summary"]["partial_duration_findings"], 1)
+        self.assertEqual(result["summary"]["unknown_duration_findings"], 1)
+        self.assertEqual({f["case"]:f["duration_coverage"] for f in result["findings"]},
+                         {"A":"partial", "B":"complete", "C":"unknown"})
+        self.assertTrue(any(u.get("amount_unit") == "cents" for u in result["unknowns"]))
