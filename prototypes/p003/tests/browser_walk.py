@@ -66,6 +66,13 @@ with subprocess.Popen([sys.executable, str(ROOT/'workspace_server.py'), '--port'
             expect(finding).to_contain_text('blocked', ignore_case=True)
             expect(finding).to_contain_text('retry', ignore_case=True)
             expect(finding).to_contain_text('unexposed')
+            block, retry = finding.locator('.evidence').all()
+            expect(block).to_contain_text('Positive association')
+            expect(retry).to_contain_text('Negative association')
+            expect(retry).to_contain_text('-16.7 percentage points')
+            expect(retry).to_contain_text('Observed comparison')
+            expect(retry).not_to_contain_text('Supporting evidence')
+            expect(retry.get_by_role('heading').first).to_contain_text('shortfalls?')
             capture(finding, 'invoice-investigation')
             source_panel = finding.locator('.sources > details').first
             source_panel.locator('summary').click()

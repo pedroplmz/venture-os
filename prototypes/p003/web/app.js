@@ -269,6 +269,11 @@ function metric(label,value) {
   tile.append(element("small",label),element("strong",value));
   return tile;
 }
+function comparisonDirection(score) {
+  if (score == null) return "Insufficient comparison";
+  if (score === 0) return "No observed difference";
+  return score > 0 ? "Positive association" : "Negative association";
+}
 function renderFinding(f,records) {
   const panel = disclosure(f.case,"finding");
   panel.firstChild.append(element("span",f.currency + " " + f.gap + " gap","tag"));
@@ -282,9 +287,9 @@ function renderFinding(f,records) {
     f.hypotheses.forEach((h,index) => {
       const card = element("div",null,"evidence");
       card.append(element("h4",(index+1) + ". " + h.title),
-        element("p",h.basis + " · " + h.ranking + " · " + (h.score == null ? "unscored" : (100*h.score).toFixed(1) + " percentage points")),
-        element("h4","Supporting evidence"),element("p",h.support),
-        element("h4","Conflicting evidence"),element("p",h.conflict),
+        element("p",comparisonDirection(h.score) + " · " + h.ranking + " · " + (h.score == null ? "unscored" : (100*h.score).toFixed(1) + " percentage points")),
+        element("h4","Observed comparison"),element("p",h.support),
+        element("h4","Counterexamples and limitations"),element("p",h.conflict),
         element("h4","How to falsify"),element("p",h.test),sourceList(h.sources,records));
       panel.append(card);
     });

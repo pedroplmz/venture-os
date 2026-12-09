@@ -7,7 +7,7 @@ from fractions import Fraction
 NUMBER = re.compile(r"[0-9]{1,16}(?:\.[0-9]{1,6})?")
 CURRENCY = re.compile(r"[A-Z]{3}")
 ROLES = {"invoices": "invoice_id", "payments": "payment_id", "events": "event_id"}
-SIGNALS = {"retry": "Repeated processing delayed settlement", "blocked": "A workflow block delayed settlement"}
+SIGNALS = {"retry": "Are retries associated with shortfalls?", "blocked": "Are workflow blocks associated with shortfalls?"}
 
 
 def number(row, field):
