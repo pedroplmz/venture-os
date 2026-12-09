@@ -1,0 +1,24 @@
+case,cause,design_record
+BK-723,blocked,Seeded approval hold prevented full settlement.
+BK-742,blocked,Approval hold with replayed event.
+BK-761,retry,Processor retry interrupted installment.
+BK-780,,Replay of fully settled payment.
+BK-799,,Retry resolved before snapshot.
+BK-818,,
+BK-837,,
+BK-856,,
+BK-875,blocked,"Approval hold, downstream events absent."
+BK-894,blocked,"Confirmed nonpayment in simulator, no payment row in extract."
+BK-913,,Approved credit outside observed extracts.
+BK-932,,
+BK-951,,"Fully settled in simulator, corrupt payment extract."
+BK-970,,Duplicate identical invoice extract.
+BK-989,,
+BK-1008,retry,Interrupted settlement. Mixed currencies obscure the residual.
+BK-1027,,
+BK-1046,dispute,Dispute absent from events. Rival cause.
+BK-1065,,
+BK-1084,blocked,"Hold is causal, retry co-occurs."
+BK-1121,retry,Retry stalled second installment. Replayed first installment masks the gap under naive summation.
+BK-1158,,Fully settled through a separately authorized conversion. FX proof absent from the extracts.
+BK-1180,,Two legitimate installments settled the invoice. Event time recorded in hours.
