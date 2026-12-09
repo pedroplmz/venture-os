@@ -58,3 +58,14 @@ class StateTests(unittest.TestCase):
         result = analyze(data, KEYS)
         self.assertTrue(any(u["reason"].startswith("Unmeasured gap") and
                             u["sources"] == ["invoices:2"] for u in result["unknowns"]))
+
+    def test_many_to_many_ownership_has_bounded_examples_and_exact_counts(self):
+        size = 64
+        invoices = [f"I{i} 10 USD shared" for i in range(size)]
+        payments = [f"shared P{i} 1 USD" for i in range(size)] + ["outside O 2 USD"]
+        result = analyze(tables(invoices, payments, []), dict(KEYS, payments=["channel", "invoice_ref"]))
+        self.assertEqual(len(result["source_records"]), 2 * size + 1)
+        for case in result["cases"]:
+            self.assertLessEqual(len(case["sources"]), 9)
+            self.assertEqual(case["ownership_counts"], dict(owner_rows=size, disputed_payments=size,
+                                                            unassigned_payments=1))

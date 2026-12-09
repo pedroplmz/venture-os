@@ -29,7 +29,7 @@ with subprocess.Popen([sys.executable, str(ROOT / "workspace_server.py"), "--por
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
             uploads = {
-                "invoices": ("receipts.csv", "invoice_ref,payment_id,amount,currency\nA,p1,4,USD\nB,p2,4,USD\nC,p3,6,EUR\nD,p4,10,USD"),
+                "invoices": ("receipts.csv", "invoice_ref,payment_id,amount,currency\nA,p1,4,USD\nB,p2,3,USD\nC,p3,6,EUR\nD,p4,10,USD"),
                 "payments": ("ledger.csv", "Doc,amount,currency,channel,Coverage\nA,10,USD,x,complete\nB,10,USD,x,\nC,10,USD,x,complete\nD,10,USD,x,"),
                 "events": ("activity.csv", "invoice_ref,event_id,status,minutes\nA,e1,queued,2\nB,e2,queued,3\nC,e3,done,1\nD,e4,done,4"),
             }
@@ -62,6 +62,12 @@ with subprocess.Popen([sys.executable, str(ROOT / "workspace_server.py"), "--por
             for case, state in zip("ABCD", ("Confirmed discrepancy", "Suspected discrepancy", "Unresolved", "Clean")):
                 row = cases.filter(has=page.locator("summary").filter(has_text=state)).first
                 expect(row.locator("summary").first).to_have_text(case + state)
+            impact = page.locator("#impact")
+            expect(impact.locator(".metric").filter(has_text="USD observed gap")).to_contain_text("13")
+            expect(impact).to_contain_text("5 min")
+            expect(impact).to_contain_text("0 partial")
+            expect(impact).to_contain_text("0 unknown")
+            expect(cases.first.locator("summary").first).to_have_text("BSuspected discrepancy")
             capture(page.locator("#result-panel"), "case-outcomes")
             row = cases.filter(has=page.locator("summary").filter(has_text="Unresolved")).first
             row.locator("summary").first.click()

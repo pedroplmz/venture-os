@@ -397,11 +397,25 @@ function renderResults({summary,findings,cases,unknowns,source_records}) {
   for (const [state,label] of Object.entries(stateNames)) {
     metrics.append(metric(label,cases.filter(c => c.state === state).length));
   }
-  $("impact").replaceChildren(metrics,element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
+  const snapshot = element("div",null,"metrics");
+  for (const [currency,total] of Object.entries(summary.gap_by_currency)) {
+    snapshot.append(metric(currency + " observed gap",total));
+  }
+  const unknownDuration = findings.length > 0 && summary.unknown_duration_findings === findings.length;
+  snapshot.append(metric("Recorded event time",unknownDuration ? "Unknown" : summary.minutes + " min"));
+  const coverage = summary.partial_duration_findings + " partial and " + summary.unknown_duration_findings +
+    " unknown durations across " + findings.length + " cases with positive observed gaps.";
+  $("impact").replaceChildren(metrics,element("h3","Positive gaps in this snapshot"),
+    element("p","Totals include confirmed and suspected shortfalls. Within each currency, the largest observed gaps appear first."),
+    snapshot,element("p",coverage),element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
   $("findings").replaceChildren();
   if (!findings.length) $("findings").append(element("p","No measured positive shortfalls among comparable invoices."));
   const measured = new Map(findings.map(f => [f.case,f]));
-  for (const c of cases) $("findings").append(renderFinding(c,measured.get(c.case_id),source_records));
+  const byId = new Map(cases.map(c => [c.case_id,c]));
+  for (const f of findings) $("findings").append(renderFinding(byId.get(f.case),f,source_records));
+  for (const c of cases) {
+    if (!measured.has(c.case_id)) $("findings").append(renderFinding(c,null,source_records));
+  }
   const exclusions = disclosure("Unknown, excluded or unattributed evidence (" + unknowns.length + ")");
   exclusions.addEventListener("toggle", () => {
     if (!exclusions.open || exclusions.childElementCount > 1) return;

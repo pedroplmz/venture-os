@@ -54,47 +54,37 @@ def investigate(tables, keys):
                 uncertain(role, f"Exact replay excluded; original {first[0]}", group[1:])
 
     linked = {}
-    blocked = defaultdict(set)
-    problems = defaultdict(list)
+    invalid_keys = defaultdict(set)
+    disputed_payments = defaultdict(list)
     orphan_payments = []
     unkeyed_payments = []
+    role_owners = {}
     for role in ("payments", "events"):
         parent_key, child_key = keys[role]
-        owners = defaultdict(set)
+        owners = defaultdict(list)
+        role_owners[role] = owners
         for source, invoice in rows["invoices"] + unusable["invoices"]:
             value = invoice[parent_key]
             if value.strip():
-                owners[value].add(source)
-        if role == "payments":
-            for source, invoice in rows["invoices"]:
-                candidates = owners.get(invoice[parent_key], ())
-                if len(candidates) != 1:
-                    problems[source].extend(sorted(candidates) or [source])
+                owners[value].append(source)
         linked[role] = defaultdict(list)
-        for source, row in rows[role]:
-            candidates = owners.get(row[child_key], ())
-            if len(candidates) == 1:
-                owner, = candidates
-                linked[role][owner].append((source, row))
-            else:
-                uncertain(role, "Unmatched or ambiguous confirmed key", [(source, row)])
+        for usable, records in ((True, rows[role]), (False, unusable[role])):
+            for source, row in records:
+                value = row[child_key]
+                candidates = owners.get(value, ())
+                if usable and len(candidates) == 1:
+                    linked[role][candidates[0]].append((source, row))
+                    continue
+                invalid_keys[role].add(value)
+                if usable:
+                    uncertain(role, "Unmatched or ambiguous confirmed key", [(source, row)])
                 if role == "payments":
-                    for owner in candidates:
-                        problems[owner].append(source)
-                    if not candidates:
+                    if candidates:
+                        disputed_payments[value].append(source)
+                    else:
                         orphan_payments.append(source)
-                        if not row[child_key].strip():
+                        if not value.strip():
                             unkeyed_payments.append(source)
-        for source, row in unusable[role]:
-            candidates = owners.get(row[child_key], ())
-            blocked[role].update(candidates)
-            if role == "payments":
-                for owner in candidates:
-                    problems[owner].append(source)
-                if not candidates:
-                    orphan_payments.append(source)
-                    if not row[child_key].strip():
-                        unkeyed_payments.append(source)
         for owner, invoice in unusable["invoices"]:
             if linked[role].get(owner):
                 uncertain(role, "Linked invoice identity is unreliable", linked[role][owner])
@@ -130,10 +120,19 @@ def investigate(tables, keys):
         # A named out-of-domain payment cannot erase an independently linked sum.
         # For an empty match set it does prevent treating absence as proven zero.
         uncertain_owners = unkeyed_payments if payments else orphan_payments
-        if problems[source] or uncertain_owners:
+        payment_key = invoice[keys["payments"][0]]
+        owners = role_owners["payments"].get(payment_key, ())
+        disputed = disputed_payments.get(payment_key, ())
+        ownership_counts = None
+        if len(owners) != 1 or disputed or uncertain_owners:
             reason = "Payment ownership is missing, ambiguous or conflicting."
-            refs.extend(problems[source])
-            refs.extend(uncertain_owners)
+            ownership_counts = dict(owner_rows=len(owners), disputed_payments=len(disputed),
+                                    unassigned_payments=len(uncertain_owners))
+            # Shared ambiguity groups can contain thousands of rows per case.
+            # Include representative references; source_records retains every row.
+            refs.extend(owners[:2])
+            refs.extend(disputed[:2])
+            refs.extend(uncertain_owners[:2])
         elif amount is None or not CURRENCY.fullmatch(currency):
             reason = "Invoice amount, unit or currency is invalid."
         elif any(a is None for a in amounts):
@@ -146,6 +145,8 @@ def investigate(tables, keys):
             abstained += 1
             outcomes.append(dict(case_id=invoice["invoice_id"], state="unresolved", rule=reason,
                                  sources=list(dict.fromkeys(refs)), amount=None, currency=None, hypotheses=[]))
+            if ownership_counts is not None:
+                outcomes[-1]["ownership_counts"] = ownership_counts
             uncertain("invoices", f"Unmeasured gap: {reason}", [(source, invoice)])
             uncertain("payments", "Excluded from financial attribution", payments)
             uncertain("events", "Excluded from gap-associated time", events)
@@ -177,10 +178,10 @@ def investigate(tables, keys):
             uncertain("invoices", "No usable linked downstream event; cause and duration unknown", [(source, invoice)])
         coverage = "unknown"
         if durations:
-            coverage = "complete" if len(durations) == len(events) and source not in blocked["events"] else "partial"
+            coverage = "complete" if len(durations) == len(events) and invoice[keys["events"][0]] not in invalid_keys["events"] else "partial"
         comparable.append(dict(duration_coverage=coverage, case=invoice["invoice_id"], channel=invoice.get("channel", ""), currency=currency,
                                amount=amount, paid=paid, gap=amount-paid, minutes=sum(durations) if durations else None,
-                               statuses=statuses, complete_statuses=source not in blocked["events"] and all(
+                               statuses=statuses, complete_statuses=invoice[keys["events"][0]] not in invalid_keys["events"] and all(
                                    r.get("status", "").strip() for _, r in events), sources=[source]+[s for s, _ in payments]+[s for s, _ in events]))
     for case in comparable:
         owner = case["sources"][0]
@@ -214,7 +215,7 @@ def temporal_order(events, bounds):
     return "overlap_or_tie"
 
 
-def cohorts(cases):
+def cohorts(cases, direction):
     totals = defaultdict(Counter)
     exposed = defaultdict(Counter)
     examples = {}
@@ -223,7 +224,7 @@ def cohorts(cases):
     for case in cases:
         if case["gap"] is None or not case["statuses"] or not case["complete_statuses"]:
             continue
-        gap = case["gap"] > 0
+        gap = case["gap"] < 0 if direction == "excess" else case["gap"] > 0
         statuses = case["statuses"]
         trace = case["sources"][:2]
         for channel in {None, case["channel"]}:
@@ -255,7 +256,8 @@ def rates(counts, group, code):
     return dict(exposed=n, exposed_with_gap=pos, unexposed=m, unexposed_with_gap=neg), delta
 
 
-def hypotheses(case, counts, evidence):
+def hypotheses(case, direction, counts, evidence):
+    outcome = "overpayment" if direction == "excess" else "shortfall"
     examples, first = evidence
     result = []
     currency, channel = case["currency"], case["channel"]
@@ -276,11 +278,11 @@ def hypotheses(case, counts, evidence):
                 refs.extend(ref)
         order = case.get("time_orders", {}).get(code, "unknown")
         cohort = f"{currency}, channel {channel}" if matched else f"{currency}, all channels"
-        result.append(dict(code=code, feature={"field": "status", "value": code},
-                           title=f"Is status ‘{code}’ associated with observed shortfalls?",
+        result.append(dict(code=code, direction=direction, feature={"field": "status", "value": code},
+                           title=f"Is status ‘{code}’ associated with observed {outcome}s?",
                            basis="Association", time_order=order, comparison=count,
-                           support=f"Observed shortfall frequency: {pos}/{n} exposed versus {neg}/{m} unexposed ({cohort}).",
-                           conflict=f"{n-pos} exposed invoices had no observed shortfall; {neg} unexposed invoices had an observed shortfall.",
+                           support=f"Observed {outcome} frequency: {pos}/{n} exposed versus {neg}/{m} unexposed ({cohort}).",
+                           conflict=f"{n-pos} exposed invoices had no observed {outcome}; {neg} unexposed invoices had an observed {outcome}.",
                            uncertainty="An observed association cannot establish causation. Small groups, incomplete extracts and shared workflow steps may explain the contrast.",
                            test="Check the event timeline, later payments and comparable unaffected invoices.",
                            score=None if delta is None else round(float(delta), 6),
@@ -301,15 +303,18 @@ def analyze(tables, keys):
         if not isinstance(pair, (tuple, list)) or len(pair) != 2 or pair[0] not in tables["invoices"][0] or pair[1] not in tables[role][0]:
             raise ValueError(f"Confirm a valid invoice and {role} key before analysis.")
     cases, unknowns, replays, abstained, sources, outcomes = investigate(tables, keys)
-    counts, examples = cohorts(cases)
+    comparisons = {"shortfall": cohorts(cases, "shortfall")}
+    if any(case["gap"] < 0 for case in cases):
+        comparisons["excess"] = cohorts(cases, "excess")
     outcomes_by_id = {item["case_id"]: item for item in outcomes}
     findings = []
     totals = Counter()
     measured_minutes = Decimal(0)
     for case in sorted(cases, key=lambda c: (c["currency"], -c["gap"], -(c["minutes"] or 0), c["case"])):
         outcome = outcomes_by_id[case["case"]]
-        if case["gap"] > 0:
-            outcome["hypotheses"] = hypotheses(case, counts, examples)
+        if case["gap"] != 0:
+            direction = "excess" if case["gap"] < 0 else "shortfall"
+            outcome["hypotheses"] = hypotheses(case, direction, *comparisons[direction])
         if case["gap"] <= 0:
             continue
         totals[case["currency"]] += case["gap"]

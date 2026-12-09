@@ -29,3 +29,17 @@ class RankingTests(unittest.TestCase):
         self.assertEqual(len(ranked), 1)
         self.assertEqual(ranked[0]["time_order"], "unknown")
         self.assertIsNone(ranked[0]["score"])
+
+    def test_excess_and_attested_absence_use_their_own_outcome_direction(self):
+        data = tables(["A 8 USD web", "B 8 USD web", "C 8 USD web"],
+                      ["A p1 10 USD", "C p3 8 USD"],
+                      ["A e1 copied 1", "B e2 paused 3", "C e3 settled 2"])
+        data["invoices"][1][1][1]["payment_scope"] = "complete"
+        cases = analyze(data, KEYS)["cases"]
+        self.assertEqual([len(c["hypotheses"]) for c in cases], [1, 1, 0])
+        over, short = [case["hypotheses"][0] for case in cases[:2]]
+        self.assertEqual((over["direction"], short["direction"]), ("excess", "shortfall"))
+        self.assertEqual((over["score"], short["score"]), (1, 1))
+        self.assertIn("overpayments?", over["title"])
+        self.assertIn("events:3", short["sources"])
+        self.assertEqual(short["time_order"], "unknown")
