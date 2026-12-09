@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'p002'))
 from investigation import parse  # Existing P002 byte, row, cell and CSV syntax limits.
 
 REQUIRED = {
-    'invoices': ('invoice_id', 'amount', 'currency', 'channel'),
+    'invoices': ('invoice_id', 'amount', 'currency'),
     'payments': ('payment_id', 'amount', 'currency'),
-    'events': ('event_id', 'status', 'minutes'),
+    'events': ('event_id',),
 }
 MEASURES = {'amount', 'currency', 'channel', 'status', 'minutes', 'duration_unit', 'amount_unit'}
 DECIMAL = re.compile(r'[0-9]{1,16}(?:\.[0-9]{1,6})?')
@@ -23,24 +23,83 @@ VALID_FORMAT = {
 }
 
 
-def prepare(files):
-    if not isinstance(files, dict) or files.keys() != REQUIRED.keys():
-        raise ValueError('Supply exactly the invoices, payments and events CSV files.')
-    tables = {}
-    for role, required in REQUIRED.items():
+OPTIONAL = {
+    'invoices': {'channel', 'payment_scope', 'invoice_time', 'amount_unit', 'timestamp'},
+    'payments': {'payment_time', 'amount_unit', 'timestamp', 'invoice_ref'},
+    'events': {'status', 'minutes', 'event_time', 'duration_unit', 'timestamp', 'invoice_ref'},
+}
+MEASURES.update({'payment_scope', 'invoice_time', 'payment_time', 'event_time', 'timestamp'})
+
+
+def read_csv(raw):
+    headers, records = parse(raw)
+    if any(len(h) > 128 for h in headers):
+        raise ValueError('Column names must be at most 128 characters.')
+    return headers, records
+
+
+def _mapping_fields(values, allowed, label):
+    if not isinstance(values, dict):
+        raise ValueError(f'{label} must be an object.')
+    for name in values:
+        if name not in allowed:
+            raise ValueError(f'Unknown {label} field: {name}.')
+    return values
+
+
+def _mapped_headers(role, headers, selections):
+    allowed = set(REQUIRED[role]) | OPTIONAL[role]
+    _mapping_fields(selections, allowed, f'{role} column mapping')
+    for name, original in selections.items():
+        if not isinstance(original, str) or original not in headers:
+            raise ValueError(f'Choose an existing column for {name}: {original!r}.')
+    canonical = {original: name for name, original in selections.items()}
+    if len(canonical) != len(selections):
+        raise ValueError('Choose a different original column for each field.')
+    names = [canonical.get(h, h) for h in headers]
+    if len(set(names)) != len(names):
+        raise ValueError('Column mapping collision with an existing header.')
+    missing = [name for name in REQUIRED[role] if name not in names]
+    if missing:
+        raise ValueError('Missing columns: ' + ', '.join(missing))
+    return names
+
+
+def prepare_import(files, mapping):
+    _mapping_fields(mapping, {'roles', 'columns'}, 'mapping')
+    roles = {role: role for role in REQUIRED}
+    roles.update(_mapping_fields(mapping.get('roles', {}), REQUIRED, 'roles'))
+    columns = _mapping_fields(mapping.get('columns', {}), REQUIRED, 'columns')
+    if any(not isinstance(source, str) or not source.strip() for source in roles.values()):
+        raise ValueError('Map each role to a named source file.')
+    if len(set(roles.values())) != len(roles):
+        raise ValueError('Map each role to a different source file.')
+    if not isinstance(files, dict):
+        raise ValueError('Supply an object containing three CSV files.')
+    for role, source in roles.items():
+        if source not in files:
+            raise ValueError(f'{role}: mapped file {source!r} is missing.')
+    if len(files) != len(roles):
+        raise ValueError('Supply exactly three mapped CSV files.')
+    tables, source_mapping, originals = {}, {}, {}
+    for role, source in roles.items():
         try:
-            headers, records = parse(files[role])
-            if any(len(h) > 128 for h in headers):
-                raise ValueError('Column names must be at most 128 characters.')
-            missing = [h for h in required if h not in headers]
-            if missing:
-                raise ValueError('Missing columns: ' + ', '.join(missing))
-            if not records:
-                raise ValueError('Supply at least one data row.')
+            headers, records = read_csv(files[source])
+            names = _mapped_headers(role, headers, columns.get(role, {}))
+            if role == 'invoices' and not records:
+                raise ValueError('Supply at least one invoice data row.')
         except ValueError as error:
             raise ValueError(f'{role}: {error}') from error
-        tables[role] = headers, records
-    return tables
+        original_names = dict(zip(names, headers))
+        source_mapping[role] = dict(file=source, columns=original_names)
+        originals.update((f'{role}:{line}', row) for line, row in records)
+        tables[role] = names, [(line, {n: row[h] for n, h in original_names.items()})
+                               for line, row in records]
+    return tables, source_mapping, originals
+
+
+def prepare(files):
+    return prepare_import(files, {})[0]
 
 
 def _distribution(records, column):
@@ -53,7 +112,7 @@ def _metrics(column, counts, total):
     pattern = VALID_FORMAT.get(column)
     invalid = sum(n for value, n in counts.items() if not pattern.fullmatch(value)) if pattern else 0
     return dict(missing=total-present, invalid=invalid, distinct=len(counts),
-                duplicate_rows=present-len(counts), coverage=present/total)
+                duplicate_rows=present-len(counts), coverage=present/total if total else 0)
 
 
 def _pair(left, right, lc, rc, left_rows, right_rows):
@@ -74,7 +133,7 @@ def _pair(left, right, lc, rc, left_rows, right_rows):
         cardinality, risk = 'one-to-one', 'Unique shared values alone do not establish identity.'
     return dict(left=left, right=right, matched_keys=len(shared),
                 matched_left=left_matches, matched_right=right_matches,
-                coverage=left_matches/left_rows, right_coverage=right_matches/right_rows,
+                coverage=left_matches/left_rows, right_coverage=right_matches/right_rows if right_rows else 0,
                 join_rows=sum(lc[k]*rc[k] for k in shared), cardinality=cardinality, risk=risk)
 
 

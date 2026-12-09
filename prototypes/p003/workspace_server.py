@@ -19,16 +19,18 @@ ASSETS = {
 
 
 def dispatch(path, payload):
-    if path not in ('/profile', '/investigate', '/relationship'):
+    if path not in ('/profile', '/investigate', '/relationship', '/headers'):
         raise KeyError('Unknown endpoint.')
     if not isinstance(payload, dict):
         raise ValueError('Expected a JSON object.')
     if path == '/investigate' and payload.get('confirmed') is not True:
         raise ValueError('Confirm both relationships before investigating.')
-    from profile_data import prepare, profile, relationship
-    tables = prepare(payload.get('files'))
+    from profile_data import prepare_import, profile, read_csv, relationship
+    if path == '/headers':
+        return {'headers': read_csv(payload.get('csv'))[0]}
+    tables, source_mapping, originals = prepare_import(payload.get('files'), payload.get('mapping', {}))
     if path == '/profile':
-        return profile(tables)
+        return dict(profile(tables), source_mapping=source_mapping)
     if path == '/relationship':
         return relationship(tables, payload.get('role'), payload.get('left'), payload.get('right'))
     keys = payload.get('keys')
@@ -39,7 +41,7 @@ def dispatch(path, payload):
                 pair[0] not in tables['invoices'][0] or pair[1] not in tables[role][0]):
             raise ValueError(f'Select valid columns for {role}.')
     from analysis import analyze
-    return analyze(tables, keys)
+    return dict(analyze(tables, keys), source_records=originals, source_mapping=source_mapping)
 
 
 class Handler(P002Handler):
@@ -53,7 +55,7 @@ class Handler(P002Handler):
         if (not self.local() or self.headers.get('Origin') not in (None, 'http://' + self.headers['Host'])
                 or self.headers.get_content_type() != 'application/json'):
             return self.reply(403, b'{}')
-        if self.path not in ('/profile', '/investigate', '/relationship'):
+        if self.path not in ('/profile', '/investigate', '/relationship', '/headers'):
             return self.reply(404, b'{}')
         try:
             length = int(self.headers.get('Content-Length', '0'))

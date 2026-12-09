@@ -4,12 +4,71 @@ const $ = id => document.getElementById(id);
 const roles = ["invoices", "payments", "events"];
 const downstream = roles.slice(1);
 const names = {invoices: "Invoices", payments: "Payments", events: "Events"};
-const descriptions = {
-  invoices: "Expected amounts, currencies and channels.",
-  payments: "Observed amounts and payment identifiers.",
-  events: "Operational statuses, durations and event identifiers."
-};
 const files = Object.create(null);
+const fileNames = Object.create(null);
+const rawHeaders = Object.create(null);
+const fields = {
+  invoices: ["invoice_id","amount","currency","channel","payment_scope","invoice_time","amount_unit"],
+  payments: ["payment_id","amount","currency","payment_time","amount_unit"],
+  events: ["event_id","status","minutes","event_time","duration_unit"]
+};
+const assigned = Object.fromEntries(roles.map(role => [role,role]));
+const fieldMaps = Object.create(null);
+function fileAlias(slot) {
+  const name = fileNames[slot];
+  return roles.filter(r => fileNames[r] === name).length > 1 ? slot + "/" + name : name;
+}
+function payloadFiles() {
+  return {
+    files: Object.fromEntries(roles.map(slot => [fileAlias(slot), files[slot]])),
+    mapping: {
+      roles: Object.fromEntries(roles.map(role => [role,fileAlias(assigned[role])])),
+      columns: fieldMaps
+    }
+  };
+}
+function renderMapping() {
+  const box = $("mapping-cards");
+  box.replaceChildren();
+  $("mapping").hidden = !roles.every(slot => rawHeaders[slot]);
+  if ($("mapping").hidden) return;
+  for (const role of roles) {
+    const slot = assigned[role];
+    const card = element("div",null,"card");
+    const choose = selectColumn(names[role] + " file", roles.map(fileAlias), "role-"+role, fileAlias(slot));
+    const select = choose.querySelector("select");
+    select.firstChild.remove();
+    select.onchange = () => {
+      const next = roles.find(r => fileAlias(r) === select.value);
+      const previousOwner = roles.find(r => assigned[r] === next);
+      assigned[previousOwner] = slot;
+      assigned[role] = next;
+      delete fieldMaps[role];
+      delete fieldMaps[previousOwner];
+      resetProfile();
+      renderMapping();
+      message("File assignments changed. Profile datasets to review the new relationships.");
+    };
+    card.append(choose);
+    const columns = disclosure("Map " + names[role].toLowerCase() + " fields");
+    const headers = rawHeaders[slot];
+    if (!fieldMaps[role]) fieldMaps[role] = Object.fromEntries(fields[role].filter(f => headers.includes(f)).map(f => [f,f]));
+    for (const field of fields[role]) {
+      const entry = selectColumn(field,headers,"field-"+role+"-"+field,fieldMaps[role][field]);
+      const input = entry.querySelector("select");
+      input.firstChild.textContent = "Use original headers";
+      input.onchange = () => {
+        if (input.value) fieldMaps[role][field] = input.value;
+        else delete fieldMaps[role][field];
+        resetProfile();
+        message("Column mapping changed. Profile datasets again before confirming.");
+      };
+      columns.append(entry);
+    }
+    card.append(columns);
+    box.append(card);
+  }
+}
 const readTickets = Object.create(null);
 const keyTickets = Object.create(null);
 const ready = Object.create(null);
@@ -67,7 +126,7 @@ async function post(path, payload) {
 for (const role of roles) {
   readTickets[role] = 0;
   const card = element("div", null, "card");
-  const label = element("label", names[role]);
+  const label = element("label", "Source file " + (roles.indexOf(role)+1));
   label.htmlFor = role;
   const input = element("input");
   input.type = "file";
@@ -76,12 +135,15 @@ for (const role of roles) {
   const output = element("output", "Awaiting file");
   output.id = role + "-state";
   output.htmlFor = role;
-  card.append(label, element("p", descriptions[role]), input, output);
+  card.append(label, input, output);
   $("uploads").append(card);
   input.addEventListener("change", async () => {
     sampleTicket++;
     const ticket = ++readTickets[role];
     delete files[role];
+    delete rawHeaders[role];
+    delete fieldMaps[roles.find(r => assigned[r] === role)];
+    renderMapping();
     resetProfile();
     const file = input.files[0];
     output.textContent = file ? "Reading file…" : "Awaiting file";
@@ -91,10 +153,20 @@ for (const role of roles) {
       if (file.size > 512 * 1024) throw Error("Choose a file of 512 KiB or smaller.");
       const data = new TextDecoder("utf-8", {fatal:true}).decode(await file.arrayBuffer());
       if (ticket !== readTickets[role]) return;
+      let headers;
+      try { headers = (await post("/headers",{csv:data})).headers; }
+      catch (error) {
+        if (ticket !== readTickets[role]) return;
+        message(error.message,true);
+      }
+      if (ticket !== readTickets[role]) return;
       files[role] = data;
+      fileNames[role] = file.name;
+      rawHeaders[role] = headers;
+      renderMapping();
       output.textContent = file.name + " · " + file.size.toLocaleString() + " bytes";
       updateProfileButton();
-      if (!$("profile").disabled) message("Three sources ready. Profile datasets to inspect matching keys.");
+      if (headers && !$("profile").disabled) message("Three sources ready. Profile datasets to inspect matching keys.");
     } catch (error) {
       if (ticket !== readTickets[role]) return;
       output.textContent = "Choose another UTF-8 CSV.";
@@ -106,24 +178,32 @@ $("sample").onclick = async () => {
   const ticket = ++sampleTicket;
   for (const role of roles) {
     readTickets[role]++;
+    assigned[role] = role;
+    delete rawHeaders[role];
+    delete fieldMaps[role];
     delete files[role];
     $(role).value = "";
     $(role + "-state").textContent = "Awaiting file";
   }
   resetProfile();
+  renderMapping();
   message("Loading synthetic files…");
   try {
     const contents = await Promise.all(roles.map(async role => {
       const response = await fetch("/samples/" + role + ".csv");
       if (!response.ok) throw Error("Could not load the " + role + " sample.");
-      return response.text();
+      const csv = await response.text();
+      return {csv,headers:(await post("/headers",{csv})).headers};
     }));
     if (ticket !== sampleTicket) return;
     roles.forEach((role, index) => {
-      files[role] = contents[index];
+      files[role] = contents[index].csv;
+      fileNames[role] = role+".csv";
+      rawHeaders[role] = contents[index].headers;
       $(role + "-state").textContent = role + ".csv · synthetic sample";
     });
     updateProfileButton();
+    renderMapping();
     message("Sample files ready. Choose Profile datasets.");
   } catch (error) { if (ticket === sampleTicket) message(error.message, true); }
 };
@@ -206,7 +286,7 @@ function renderRelationships({profiles,suggestions}) {
       evidence.textContent = "Measuring overlap…";
       try {
         const known = options.find(item => item.left === left && item.right === right);
-        const item = known || await post("/relationship",{files,role,left,right});
+        const item = known || await post("/relationship",{...payloadFiles(),role,left,right});
         if (generation !== epoch || ticket !== keyTickets[role]) return;
         evidence.replaceChildren(element("p", (item === best ? "Suggested pair" : "Selected pair") + " · " + item.cardinality + " · " + item.matched_keys + " shared keys"),
           element("p",item.matched_left + " invoices (" + percent(item.coverage) + ") and " + item.matched_right + " " + role + " (" + percent(item.right_coverage) + ") overlap. A direct join would produce " + item.join_rows + " rows.", "muted"),
@@ -235,7 +315,7 @@ $("profile").onclick = async () => {
   $("profile").disabled = true;
   message("Profiling the three sources…");
   try {
-    const payload = await post("/profile",{files});
+    const payload = await post("/profile",payloadFiles());
     if (generation !== epoch) return;
     profilePayload = payload;
     renderProfiles(payload.profiles);
@@ -257,7 +337,9 @@ function sourceList(refs, records) {
   panel.addEventListener("toggle", () => {
     if (!panel.open || panel.childElementCount > 1) return;
     for (const ref of refs) {
-      const row = disclosure(ref);
+      const cut = ref.lastIndexOf(":");
+      const filename = profilePayload?.source_mapping?.[ref.slice(0,cut)]?.file;
+      const row = disclosure(filename ? filename + " · row " + ref.slice(cut+1) : ref);
       row.append(element("pre",JSON.stringify(records[ref],null,2)));
       panel.append(row);
     }
@@ -274,40 +356,52 @@ function comparisonDirection(score) {
   if (score === 0) return "No observed difference";
   return score > 0 ? "Positive association" : "Negative association";
 }
-function renderFinding(f,records) {
-  const panel = disclosure(f.case,"finding");
-  panel.firstChild.append(element("span",f.currency + " " + f.gap + " gap","tag"));
+const stateNames = {
+  confirmed_discrepancy:"Confirmed discrepancy", suspected_discrepancy:"Suspected discrepancy",
+  unresolved:"Unresolved", clean:"Clean"
+};
+function renderFinding(c, measured, records) {
+  const panel = disclosure(c.case_id,"finding");
+  panel.dataset.state = c.state;
+  panel.firstChild.append(element("span",stateNames[c.state],"tag"));
   panel.addEventListener("toggle", () => {
     if (!panel.open || panel.childElementCount > 1) return;
-    panel.append(element("h3","Measured impact"),element("p",f.formula),
-      element("p", f.minutes == null ? "Linked duration unknown." :
-        f.minutes + " recorded event minutes · " + f.duration_coverage + " duration coverage for linked records · operational rank " + f.minutes_rank),
-      sourceList(f.sources,records),element("h3","Ranked hypotheses"));
-    if (!f.hypotheses.length) panel.append(element("p","No supported candidate event signal. The cause remains unresolved."));
-    f.hypotheses.forEach((h,index) => {
+    panel.append(element("h3","Decision rule"),element("p",c.rule),
+      element("p",c.amount == null ? "Amount unknown." : "Invoice minus observed payments: " + c.amount + " " + c.currency));
+    if (measured) panel.append(element("p",measured.formula),
+      element("p", measured.minutes == null ? "Linked duration unknown." :
+        measured.minutes + " recorded event minutes · " + measured.duration_coverage + " duration coverage for linked records · operational rank " + measured.minutes_rank));
+    panel.append(sourceList(c.sources,records));
+    if (!c.hypotheses.length) {
+      if (c.state !== "clean") panel.append(element("p","Cause unknown. No ranked association is available."));
+      return;
+    }
+    panel.append(element("h3","Ranked hypotheses"));
+    c.hypotheses.forEach((h,index) => {
       const card = element("div",null,"evidence");
       card.append(element("h4",(index+1) + ". " + h.title),
         element("p",comparisonDirection(h.score) + " · " + h.ranking + " · " + (h.score == null ? "unscored" : (100*h.score).toFixed(1) + " percentage points")),
         element("h4","Observed comparison"),element("p",h.support),
-        element("h4","Counterexamples and limitations"),element("p",h.conflict),
-        element("h4","How to falsify"),element("p",h.test),sourceList(h.sources,records));
+        element("h4","Counterexamples and limitations"),element("p",h.conflict),element("p",h.uncertainty),
+        element("p","Event order: " + h.time_order.replaceAll("_"," ")));
+      if (h.alternatives.length) card.append(element("p","Other observed signals: " + h.alternatives.join(", ")));
+      card.append(element("h4","How to falsify"),element("p",h.test),sourceList(h.sources,records));
       panel.append(card);
     });
   });
   return panel;
 }
-function renderResults({summary,findings,unknowns,source_records}) {
-  $("result-hint").textContent = "Cases are ordered by shortfall within each currency. Operational rank compares measured event minutes across cases. Associations require a separate causal test.";
+function renderResults({summary,findings,cases,unknowns,source_records}) {
+  $("result-hint").textContent = "Expand a case to review its decision rule, amount and original records. Ranked hypotheses describe observed associations.";
   const metrics = element("div",null,"metrics");
-  metrics.append(metric("Invoices with a shortfall",summary.findings),metric("Invoices with comparable payments",summary.comparable_cases),
-    metric("Invoices with an unmeasured gap",summary.abstained_cases),
-    metric("Recorded time on shortfall cases",summary.findings > 0 && summary.unknown_duration_findings === summary.findings ? "Unknown" : summary.minutes + " min"));
-  for (const [currency,amount] of Object.entries(summary.gap_by_currency)) metrics.append(metric(currency+" shortfall",amount));
-  const coverage = "Among shortfall cases, " + summary.partial_duration_findings + " have partial linked-duration evidence and " + summary.unknown_duration_findings + " have unknown duration. Recorded time sums only usable linked event durations.";
-  $("impact").replaceChildren(metrics,element("p",coverage),element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
+  for (const [state,label] of Object.entries(stateNames)) {
+    metrics.append(metric(label,cases.filter(c => c.state === state).length));
+  }
+  $("impact").replaceChildren(metrics,element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
   $("findings").replaceChildren();
-  for (const finding of findings) $("findings").append(renderFinding(finding,source_records));
   if (!findings.length) $("findings").append(element("p","No measured positive shortfalls among comparable invoices."));
+  const measured = new Map(findings.map(f => [f.case,f]));
+  for (const c of cases) $("findings").append(renderFinding(c,measured.get(c.case_id),source_records));
   const exclusions = disclosure("Unknown, excluded or unattributed evidence (" + unknowns.length + ")");
   exclusions.addEventListener("toggle", () => {
     if (!exclusions.open || exclusions.childElementCount > 1) return;
@@ -332,7 +426,7 @@ $("investigate").onclick = async () => {
   $("investigate").disabled = true;
   message("Investigating confirmed relationships…");
   try {
-    const response = await post("/investigate",{files,keys,confirmed:true});
+    const response = await post("/investigate",{...payloadFiles(),keys,confirmed:true});
     if (ticket !== analysisTicket) return;
     renderResults(response);
     step("result-panel");

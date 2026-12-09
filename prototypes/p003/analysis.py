@@ -1,13 +1,14 @@
 """Confirmed-key snapshot analysis. No persistence, network, or evaluation inputs."""
 import re
 from collections import Counter, defaultdict
+from datetime import datetime
 from decimal import Decimal
 from fractions import Fraction
 
 NUMBER = re.compile(r"[0-9]{1,16}(?:\.[0-9]{1,6})?")
 CURRENCY = re.compile(r"[A-Z]{3}")
 ROLES = {"invoices": "invoice_id", "payments": "payment_id", "events": "event_id"}
-SIGNALS = {"retry": "Are retries associated with shortfalls?", "blocked": "Are workflow blocks associated with shortfalls?"}
+
 
 
 def number(row, field):
@@ -54,6 +55,9 @@ def investigate(tables, keys):
 
     linked = {}
     blocked = defaultdict(set)
+    problems = defaultdict(list)
+    orphan_payments = []
+    unkeyed_payments = []
     for role in ("payments", "events"):
         parent_key, child_key = keys[role]
         owners = defaultdict(set)
@@ -61,6 +65,11 @@ def investigate(tables, keys):
             value = invoice[parent_key]
             if value.strip():
                 owners[value].add(source)
+        if role == "payments":
+            for source, invoice in rows["invoices"]:
+                candidates = owners.get(invoice[parent_key], ())
+                if len(candidates) != 1:
+                    problems[source].extend(sorted(candidates) or [source])
         linked[role] = defaultdict(list)
         for source, row in rows[role]:
             candidates = owners.get(row[child_key], ())
@@ -69,13 +78,45 @@ def investigate(tables, keys):
                 linked[role][owner].append((source, row))
             else:
                 uncertain(role, "Unmatched or ambiguous confirmed key", [(source, row)])
-        for _, row in unusable[role]:
-            blocked[role].update(owners.get(row[child_key], ()))
+                if role == "payments":
+                    for owner in candidates:
+                        problems[owner].append(source)
+                    if not candidates:
+                        orphan_payments.append(source)
+                        if not row[child_key].strip():
+                            unkeyed_payments.append(source)
+        for source, row in unusable[role]:
+            candidates = owners.get(row[child_key], ())
+            blocked[role].update(candidates)
+            if role == "payments":
+                for owner in candidates:
+                    problems[owner].append(source)
+                if not candidates:
+                    orphan_payments.append(source)
+                    if not row[child_key].strip():
+                        unkeyed_payments.append(source)
         for owner, invoice in unusable["invoices"]:
             if linked[role].get(owner):
                 uncertain(role, "Linked invoice identity is unreliable", linked[role][owner])
 
     comparable = []
+    outcomes = []
+    conflicts = defaultdict(list)
+    occupied = {r.get("invoice_id") for _, r in rows["invoices"] + unusable["invoices"]}
+    for source, row in unusable["invoices"]:
+        identifier = row.get("invoice_id", "")
+        if not identifier.strip():
+            identifier = source
+            while identifier in occupied:
+                identifier = "row:" + identifier
+            occupied.add(identifier)
+        refs = [source]
+        for role in ("payments", "events"):
+            refs.extend(s for s, _ in linked[role][source])
+        conflicts[identifier].extend(refs)
+    for identifier, refs in conflicts.items():
+        outcomes.append(dict(case_id=identifier, state="unresolved", rule="Missing or conflicting invoice identity.",
+                             sources=refs, amount=None, currency=None, hypotheses=[]))
     abstained = len({r.get("invoice_id") or s for s, r in unusable["invoices"]})
     for source, invoice in rows["invoices"]:
         payments = linked["payments"][source]
@@ -83,14 +124,44 @@ def investigate(tables, keys):
         amount = number(invoice, "amount")
         currency = invoice.get("currency", "")
         amounts = [number(row, "amount") for _, row in payments]
-        if (amount is None or not CURRENCY.fullmatch(currency) or source in blocked["payments"] or not payments
-                or any(a is None for a in amounts) or any(row.get("currency") != currency for _, row in payments)):
+        complete = invoice.get("payment_scope", "").strip().lower() == "complete"
+        refs = [source] + [s for s, _ in payments] + [s for s, _ in events]
+        reason = None
+        # A named out-of-domain payment cannot erase an independently linked sum.
+        # For an empty match set it does prevent treating absence as proven zero.
+        uncertain_owners = unkeyed_payments if payments else orphan_payments
+        if problems[source] or uncertain_owners:
+            reason = "Payment ownership is missing, ambiguous or conflicting."
+            refs.extend(problems[source])
+            refs.extend(uncertain_owners)
+        elif amount is None or not CURRENCY.fullmatch(currency):
+            reason = "Invoice amount, unit or currency is invalid."
+        elif any(a is None for a in amounts):
+            reason = "Linked payment amount or unit is invalid."
+        elif any(row.get("currency") != currency for _, row in payments):
+            reason = "Linked currencies are missing or incompatible. No FX conversion was applied."
+        elif not payments and not complete:
+            reason = "No linked payment and no attestation that the extract covers this invoice."
+        if reason:
             abstained += 1
-            uncertain("invoices", "Unmeasured gap: missing, ambiguous, invalid or incompatible payment evidence", [(source, invoice)])
+            outcomes.append(dict(case_id=invoice["invoice_id"], state="unresolved", rule=reason,
+                                 sources=list(dict.fromkeys(refs)), amount=None, currency=None, hypotheses=[]))
+            uncertain("invoices", f"Unmeasured gap: {reason}", [(source, invoice)])
             uncertain("payments", "Excluded from financial attribution", payments)
             uncertain("events", "Excluded from gap-associated time", events)
             continue
-        paid = sum(amounts)
+        paid = sum(amounts, Decimal(0))
+        gap = amount - paid
+        if gap == 0:
+            state, rule = "clean", "Observed payments reconcile to the invoice in its currency."
+        elif gap < 0:
+            state, rule = "confirmed_discrepancy", "Observed distinct payments already exceed the invoice amount."
+        elif complete:
+            state, rule = "confirmed_discrepancy", "Invoice attests complete payment scope and the same-currency total is short."
+        else:
+            state, rule = "suspected_discrepancy", "Observed payments fall short, but payment scope is unverified or incomplete."
+        outcomes.append(dict(case_id=invoice["invoice_id"], state=state, rule=rule, sources=refs,
+                             amount=text(gap), currency=currency, hypotheses=[]))
         statuses = defaultdict(list)
         durations = []
         for event_source, event in events:
@@ -111,58 +182,116 @@ def investigate(tables, keys):
                                amount=amount, paid=paid, gap=amount-paid, minutes=sum(durations) if durations else None,
                                statuses=statuses, complete_statuses=source not in blocked["events"] and all(
                                    r.get("status", "").strip() for _, r in events), sources=[source]+[s for s, _ in payments]+[s for s, _ in events]))
-    return comparable, unknowns, replays, abstained, sources
+    for case in comparable:
+        owner = case["sources"][0]
+        times = [aware_time(row.get("payment_time")) for _, row in linked["payments"][owner]]
+        bounds = (min(times), max(times)) if times and None not in times else None
+        case["time_orders"] = {
+            code: temporal_order([sources[ref] for ref in refs], bounds)
+            for code, refs in case["statuses"].items()
+        }
+    return comparable, unknowns, replays, abstained, sources, outcomes
+
+
+def aware_time(value):
+    if not value:
+        return None
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo is not None else None
+
+
+def temporal_order(events, bounds):
+    times = [aware_time(row.get("event_time")) for row in events]
+    if not bounds or not times or None in times:
+        return "unknown"
+    if max(times) < bounds[0]:
+        return "before_payments"
+    if min(times) > bounds[1]:
+        return "after_payments"
+    return "overlap_or_tie"
 
 
 def cohorts(cases):
-    counts = defaultdict(Counter)
+    totals = defaultdict(Counter)
+    exposed = defaultdict(Counter)
     examples = {}
+    first = {}
+    unmatched = {}
     for case in cases:
-        if not case["statuses"] or not case["complete_statuses"]:
+        if case["gap"] is None or not case["statuses"] or not case["complete_statuses"]:
             continue
         gap = case["gap"] > 0
-        for code in SIGNALS:
-            exposed = code in case["statuses"]
-            for channel in (None, case["channel"]):
-                key = (channel, code)
-                counts[key][exposed, gap] += 1
-                # One traceable invoice/payment/event exemplar for each cell.
-                example = (case["statuses"].get(code) or next(iter(case["statuses"].values())))[0]
-                examples.setdefault((key, exposed, gap), [case["sources"][0], case["sources"][1], example])
-    return counts, examples
+        statuses = case["statuses"]
+        trace = case["sources"][:2]
+        for channel in {None, case["channel"]}:
+            group = case["currency"], channel
+            totals[group][gap] += 1
+            cell = group, gap
+            exemplar = trace + [next(iter(statuses.values()))[0]]
+            if cell not in first:
+                first[cell] = exemplar
+                unmatched[cell] = set(statuses)
+            # For a status absent from the first case, that case is its control.
+            # Otherwise retain one subsequent control; no per-case Cartesian join.
+            for code in unmatched[cell].difference(statuses):
+                examples[group, code, False, gap] = exemplar
+                unmatched[cell].remove(code)
+            for code, refs in statuses.items():
+                exposed[group, code][gap] += 1
+                examples.setdefault((group, code, True, gap), trace + [refs[0]])
+    return (totals, exposed), (examples, first)
 
 
-def rates(count):
-    pos, neg = (count[True, True], count[False, True])
-    exposed, unexposed = pos + count[True, False], neg + count[False, False]
-    delta = Fraction(pos, exposed) - Fraction(neg, unexposed) if exposed and unexposed else None
-    return f"{pos}/{exposed} exposed versus {neg}/{unexposed} unexposed", delta
+def rates(counts, group, code):
+    totals, exposed = counts
+    pos = exposed[group, code][True]
+    n = sum(exposed[group, code].values())
+    neg = totals[group][True] - pos
+    m = sum(totals[group].values()) - n
+    delta = Fraction(pos, n) - Fraction(neg, m) if n and m else None
+    return dict(exposed=n, exposed_with_gap=pos, unexposed=m, unexposed_with_gap=neg), delta
 
 
-def hypotheses(case, counts, examples):
+def hypotheses(case, counts, evidence):
+    examples, first = evidence
     result = []
-    for code, title in SIGNALS.items():
-        if code not in case["statuses"]:
-            continue
-        group = (case["channel"], code)
-        pooled = (None, code)
-        overall, overall_delta = rates(counts[pooled])
-        matched, matched_delta = rates(counts[group])
-        use_group = bool(case["channel"]) and matched_delta is not None
-        key = group if use_group else pooled
-        delta = matched_delta if use_group else overall_delta
-        count = counts[key]
-        refs = [case["statuses"][code][0]]
-        for cell in ((True, False), (False, True), (False, False), (True, True)):
-            refs.extend(examples.get((key, *cell), []))
-        result.append(dict(code=code, title=title, basis="Association",
-                           support=f"Shortfall frequency: {overall} overall; {matched} within channel {case['channel'] or '(missing)'}. Cohorts require a recorded status and exclude incomplete or conflicting event identities.",
-                           conflict=f"{count[True, False]} exposed invoices had no shortfall; {count[False, True]} unexposed invoices had a shortfall. Partial event feeds and channel mix can distort the comparison.",
-                           test=f"Check event order and later settlement for {code} and same-channel controls. Reject if events follow settlement or comparable unaffected invoices show the same delay.",
+    currency, channel = case["currency"], case["channel"]
+    for code, observed in case["statuses"].items():
+        group = currency, channel
+        count, delta = rates(counts, group, code)
+        matched = bool(channel) and delta is not None
+        if not matched:
+            group = currency, None
+            count, delta = rates(counts, group, code)
+        n, m = count["exposed"], count["unexposed"]
+        pos, neg = count["exposed_with_gap"], count["unexposed_with_gap"]
+        refs = [observed[0]]
+        for exposure, gap, size in ((True, False, n-pos), (False, True, neg),
+                                    (False, False, m-neg), (True, True, pos)):
+            if size:
+                ref = examples.get((group, code, exposure, gap), first[group, gap])
+                refs.extend(ref)
+        order = case.get("time_orders", {}).get(code, "unknown")
+        cohort = f"{currency}, channel {channel}" if matched else f"{currency}, all channels"
+        result.append(dict(code=code, feature={"field": "status", "value": code},
+                           title=f"Is status ‘{code}’ associated with observed shortfalls?",
+                           basis="Association", time_order=order, comparison=count,
+                           support=f"Observed shortfall frequency: {pos}/{n} exposed versus {neg}/{m} unexposed ({cohort}).",
+                           conflict=f"{n-pos} exposed invoices had no observed shortfall; {neg} unexposed invoices had an observed shortfall.",
+                           uncertainty="An observed association cannot establish causation. Small groups, incomplete extracts and shared workflow steps may explain the contrast.",
+                           test="Check the event timeline, later payments and comparable unaffected invoices.",
                            score=None if delta is None else round(float(delta), 6),
-                           ranking="within-channel risk difference" if use_group else "pooled risk difference; within-channel contrast unavailable",
+                           ranking=f"Observed risk difference ({cohort}); events after all recorded payments rank last.",
                            sources=list(dict.fromkeys(refs))))
-    return sorted(result, key=lambda h: (h["score"] is None, -(h["score"] or 0), h["code"]))
+    result.sort(key=lambda h: (h["time_order"] == "after_payments", h["score"] is None,
+                               -(h["score"] or 0), h["time_order"] != "before_payments", h["code"]))
+    leaders = [h["code"] for h in result[:4]]
+    for h in result:
+        h["alternatives"] = [code for code in leaders if code != h["code"]][:3]
+    return result
 
 
 def analyze(tables, keys):
@@ -171,27 +300,31 @@ def analyze(tables, keys):
         pair = keys.get(role)
         if not isinstance(pair, (tuple, list)) or len(pair) != 2 or pair[0] not in tables["invoices"][0] or pair[1] not in tables[role][0]:
             raise ValueError(f"Confirm a valid invoice and {role} key before analysis.")
-    cases, unknowns, replays, abstained, sources = investigate(tables, keys)
+    cases, unknowns, replays, abstained, sources, outcomes = investigate(tables, keys)
     counts, examples = cohorts(cases)
+    outcomes_by_id = {item["case_id"]: item for item in outcomes}
     findings = []
     totals = Counter()
     measured_minutes = Decimal(0)
     for case in sorted(cases, key=lambda c: (c["currency"], -c["gap"], -(c["minutes"] or 0), c["case"])):
+        outcome = outcomes_by_id[case["case"]]
+        if case["gap"] > 0:
+            outcome["hypotheses"] = hypotheses(case, counts, examples)
         if case["gap"] <= 0:
             continue
         totals[case["currency"]] += case["gap"]
         measured_minutes += case["minutes"] or 0
-        finding = {key:value for key,value in case.items() if key not in ("statuses", "complete_statuses")}
+        finding = {key:value for key,value in case.items() if key not in ("statuses", "complete_statuses", "time_orders")}
         for field in ("amount", "paid", "gap", "minutes"):
             finding[field] = text(case[field])
         finding.update(formula=f"{finding['amount']} − {finding['paid']} = {finding['gap']} {finding['currency']} (invoice minus distinct same-currency payments).",
-                       hypotheses=hypotheses(case, counts, examples))
+                       hypotheses=outcome["hypotheses"], state=outcome["state"], rule=outcome["rule"])
         findings.append(finding)
     ops = sorted((f for f in findings if f["minutes"] is not None),
                  key=lambda f: (-Decimal(f["minutes"]), f["case"]))
     for rank, finding in enumerate(ops, 1):
         finding["minutes_rank"] = rank
-    return dict(findings=findings, unknowns=unknowns, source_records=sources,
+    return dict(cases=sorted(outcomes, key=lambda item: item["case_id"]), findings=findings, unknowns=unknowns, source_records=sources,
                 summary=dict(partial_duration_findings=sum(f["duration_coverage"] == "partial" for f in findings),
                              unknown_duration_findings=sum(f["duration_coverage"] == "unknown" for f in findings),
                              findings=len(findings), comparable_cases=len(cases), abstained_cases=abstained,
