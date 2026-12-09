@@ -1,0 +1,11 @@
+case,request_key,chat_sequence,native_final,fee_usd,native_receipt,billing_key,billing_state_at_48h,judgment
+01,S01,thanks after answer,confirmed,0.99,none,S01,cancelled,complete
+02,S02,silent after answer,assumed,0.99,none,S02,active,miss
+03,S03,thanks after answer,confirmed,0.99,none,S03,scheduled_next_month,miss
+04,S04,silent after answer,assumed,0.99,S04_terminal_cancelled,S04,cancelled,complete
+05,S05,same thread asks again at 6h then requests human,reversed,0,none,S05,active,miss
+06,S06,same thread asks again at 30h then human cancels,reversed,0,none,S06,cancelled,complete
+07,S07,configured procedure hands off to billing,procedure_handoff,0.99,none,S07,active,miss
+08,S08,silent after clarifying question,abandoned,0,none,S08,active,miss
+09,,thanks after answer,confirmed,0.99,none,,unlinked,unknown
+10,S10,silent after answer then different thread at 8h,assumed,0.99,none,S11,cancelled_wrong_subscription,unknown
