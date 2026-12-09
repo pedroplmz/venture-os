@@ -1,0 +1,5 @@
+scope,workflow,key,value,unit,time,deadline
+North,invoice,INV-101,100.00,USD,2026-10-01T09:00Z,2026-10-10T17:00Z
+North,order,ORD-205,12,each,2026-10-01T09:00Z,2026-10-10T17:00Z
+North,invoice,INV-104,27,USD,2026-10-01T09:00Z,2026-10-10T17:00Z
+South,invoice,INV-101,45,USD,2026-10-01T09:00Z,2026-10-10T17:00Z
