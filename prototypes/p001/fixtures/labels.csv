@@ -1,0 +1,25 @@
+workflow,key,status
+invoice,I-100,missing
+invoice,I-101,partial
+invoice,I-102,duplicate
+invoice,I-103,amount discrepancy
+invoice,I-104,late
+invoice,I-105,clean
+invoice,I-106,pending
+invoice,I-107,invalid
+invoice,I-108,ambiguous
+invoice,I-109,missing
+invoice,I-110<img>,clean
+invoice,,ambiguous
+order,O-100,missing
+order,O-101,quantity mismatch
+order,O-102,duplicate
+order,O-103,quantity mismatch
+order,O-104,late
+order,O-105,clean
+order,O-106,pending
+order,O-107,invalid
+order,O-108,ambiguous
+order,O-109,missing
+order,O-110<img>,clean
+order,,ambiguous
