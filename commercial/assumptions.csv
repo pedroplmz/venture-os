@@ -1,0 +1,10 @@
+offer,case,price_usd,qualified_month,conversion,churn,inference_per_active,hosting_per_active,service_hours_per_active,sales_hours_month,fixed_cash_month,admin_hours_month
+Pix,down,70,8,.05,.15,0,2,2,5,20,3
+Pix,base,100,12,.15,.06,0,2,1,6,20,3
+Pix,up,130,20,.20,.03,0,2,.65,9,30,4
+Fin,down,175,4,.04,.18,3,3,4,7,35,4
+Fin,base,250,6,.12,.08,2,3,2,8,35,4
+Fin,up,350,12,.18,.04,2,3,1.5,12,50,5
+Agency,down,100,5,.04,.18,1,3,3,6,25,3
+Agency,base,150,8,.10,.09,1,3,1.8,8,25,3
+Agency,up,225,15,.16,.05,1,3,1.2,10,40,4
