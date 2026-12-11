@@ -57,6 +57,7 @@ def investigate(tables, keys):
     invalid_keys = defaultdict(set)
     disputed_payments = defaultdict(list)
     orphan_payments = []
+    payment_exceptions = []
     unkeyed_payments = []
     role_owners = {}
     for role in ("payments", "events"):
@@ -79,6 +80,18 @@ def investigate(tables, keys):
                 if usable:
                     uncertain(role, "Unmatched or ambiguous confirmed key", [(source, row)])
                 if role == "payments":
+                    amount = number(row, "amount")
+                    currency = row.get("currency", "")
+                    unapplied = (usable and value.strip() and not candidates and
+                                 amount is not None and CURRENCY.fullmatch(currency))
+                    payment_exceptions.append(dict(
+                        disposition="unapplied_payment" if unapplied else "evidence_review",
+                        rule=("No invoice in the supplied snapshot matches the confirmed reference."
+                              if unapplied else
+                              "Payment identity, ownership, amount, unit or currency needs review."),
+                        amount=text(amount) if unapplied else None,
+                        currency=currency if unapplied else None,
+                        sources=[source]))
                     if candidates:
                         disputed_payments[value].append(source)
                     else:
@@ -191,7 +204,7 @@ def investigate(tables, keys):
             code: temporal_order([sources[ref] for ref in refs], bounds)
             for code, refs in case["statuses"].items()
         }
-    return comparable, unknowns, replays, abstained, sources, outcomes
+    return comparable, unknowns, replays, abstained, sources, outcomes, payment_exceptions
 
 
 def aware_time(value):
@@ -302,21 +315,33 @@ def analyze(tables, keys):
         pair = keys.get(role)
         if not isinstance(pair, (tuple, list)) or len(pair) != 2 or pair[0] not in tables["invoices"][0] or pair[1] not in tables[role][0]:
             raise ValueError(f"Confirm a valid invoice and {role} key before analysis.")
-    cases, unknowns, replays, abstained, sources, outcomes = investigate(tables, keys)
+    cases, unknowns, replays, abstained, sources, outcomes, payment_exceptions = investigate(tables, keys)
     comparisons = {"shortfall": cohorts(cases, "shortfall")}
     if any(case["gap"] < 0 for case in cases):
         comparisons["excess"] = cohorts(cases, "excess")
     outcomes_by_id = {item["case_id"]: item for item in outcomes}
     findings = []
     totals = Counter()
+    confirmed, suspected, excess = Counter(), Counter(), Counter()
     measured_minutes = Decimal(0)
+    for outcome in outcomes:
+        outcome["disposition"] = "no_action" if outcome["state"] == "clean" else "evidence_review"
     for case in sorted(cases, key=lambda c: (c["currency"], -c["gap"], -(c["minutes"] or 0), c["case"])):
         outcome = outcomes_by_id[case["case"]]
         if case["gap"] != 0:
             direction = "excess" if case["gap"] < 0 else "shortfall"
             outcome["hypotheses"] = hypotheses(case, direction, *comparisons[direction])
-        if case["gap"] <= 0:
+        if case["gap"] < 0:
+            outcome["disposition"] = "cash_application"
+            excess[case["currency"]] -= case["gap"]
             continue
+        if case["gap"] == 0:
+            continue
+        if outcome["state"] == "confirmed_discrepancy":
+            outcome["disposition"] = "collections_review"
+            confirmed[case["currency"]] += case["gap"]
+        else:
+            suspected[case["currency"]] += case["gap"]
         totals[case["currency"]] += case["gap"]
         measured_minutes += case["minutes"] or 0
         finding = {key:value for key,value in case.items() if key not in ("statuses", "complete_statuses", "time_orders")}
@@ -329,9 +354,14 @@ def analyze(tables, keys):
                  key=lambda f: (-Decimal(f["minutes"]), f["case"]))
     for rank, finding in enumerate(ops, 1):
         finding["minutes_rank"] = rank
-    return dict(cases=sorted(outcomes, key=lambda item: item["case_id"]), findings=findings, unknowns=unknowns, source_records=sources,
+    return dict(cases=sorted(outcomes, key=lambda item: item["case_id"]), findings=findings,
+                payment_exceptions=payment_exceptions, unknowns=unknowns, source_records=sources,
                 summary=dict(partial_duration_findings=sum(f["duration_coverage"] == "partial" for f in findings),
                              unknown_duration_findings=sum(f["duration_coverage"] == "unknown" for f in findings),
                              findings=len(findings), comparable_cases=len(cases), abstained_cases=abstained,
-                             gap_by_currency={c:text(v) for c,v in totals.items()}, minutes=text(measured_minutes),
+                             gap_by_currency={c:text(v) for c,v in totals.items()},
+                             confirmed_shortfall_by_currency={c:text(v) for c,v in confirmed.items()},
+                             suspected_shortfall_by_currency={c:text(v) for c,v in suspected.items()},
+                             overpayment_by_currency={c:text(v) for c,v in excess.items()},
+                             minutes=text(measured_minutes),
                              replays={role:replays[role] for role in ROLES}))

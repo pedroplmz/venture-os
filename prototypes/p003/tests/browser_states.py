@@ -67,7 +67,7 @@ with subprocess.Popen([sys.executable, str(ROOT / "workspace_server.py"), "--por
             expect(impact).to_contain_text("5 min")
             expect(impact).to_contain_text("0 partial")
             expect(impact).to_contain_text("0 unknown")
-            expect(cases.first.locator("summary").first).to_have_text("BSuspected discrepancy")
+            expect(cases.first.locator("summary").first).to_have_text("AConfirmed discrepancy")
             capture(page.locator("#result-panel"), "case-outcomes")
             row = cases.filter(has=page.locator("summary").filter(has_text="Unresolved")).first
             row.locator("summary").first.click()

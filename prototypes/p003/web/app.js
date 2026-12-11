@@ -391,30 +391,57 @@ function renderFinding(c, measured, records) {
   });
   return panel;
 }
-function renderResults({summary,findings,cases,unknowns,source_records}) {
+const queues = {
+  collections_review:["Confirmed shortfalls · collections review", "Verify the balance before any collection action."],
+  cash_application:["Overpayments · cash application", "Review allocation or credit separately from shortfalls."],
+  unapplied_payment:["Unapplied payments", "Check the payment reference and locate the correct invoice. Not netted against any balance."],
+  evidence_review:["Evidence review", "Check extract coverage, ownership or currency before taking financial action."],
+  no_action:["Clean · no action", "These invoices reconcile in the supplied snapshot."]
+};
+function renderResults({summary,findings,cases,payment_exceptions,unknowns,source_records}) {
   $("result-hint").textContent = "Expand a case to review its decision rule, amount and original records. Ranked hypotheses describe observed associations.";
   const metrics = element("div",null,"metrics");
   for (const [state,label] of Object.entries(stateNames)) {
     metrics.append(metric(label,cases.filter(c => c.state === state).length));
   }
   const snapshot = element("div",null,"metrics");
-  for (const [currency,total] of Object.entries(summary.gap_by_currency)) {
-    snapshot.append(metric(currency + " observed gap",total));
+  for (const [field,label] of [
+    ["confirmed_shortfall_by_currency","confirmed shortfall"], ["suspected_shortfall_by_currency","suspected shortfall"],
+    ["gap_by_currency","observed gap"], ["overpayment_by_currency","overpayments"]
+  ]) {
+    for (const [currency,total] of Object.entries(summary[field])) {
+      snapshot.append(metric(currency + " " + label,total));
+    }
   }
   const unknownDuration = findings.length > 0 && summary.unknown_duration_findings === findings.length;
   snapshot.append(metric("Recorded event time",unknownDuration ? "Unknown" : summary.minutes + " min"));
   const coverage = summary.partial_duration_findings + " partial and " + summary.unknown_duration_findings +
     " unknown durations across " + findings.length + " cases with positive observed gaps.";
-  $("impact").replaceChildren(metrics,element("h3","Positive gaps in this snapshot"),
-    element("p","Totals include confirmed and suspected shortfalls. Within each currency, the largest observed gaps appear first."),
+  $("impact").replaceChildren(metrics,element("h3","Amounts by evidence and currency"),
+    element("p","Observed gap is confirmed plus suspected shortfalls. Overpayments and unapplied payments are not netted. Confirmed shortfall is not proof of collectible debt."),
     snapshot,element("p",coverage),element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
   $("findings").replaceChildren();
   if (!findings.length) $("findings").append(element("p","No measured positive shortfalls among comparable invoices."));
   const measured = new Map(findings.map(f => [f.case,f]));
   const byId = new Map(cases.map(c => [c.case_id,c]));
-  for (const f of findings) $("findings").append(renderFinding(byId.get(f.case),f,source_records));
-  for (const c of cases) {
-    if (!measured.has(c.case_id)) $("findings").append(renderFinding(c,null,source_records));
+  const ordered = [...findings.map(f => byId.get(f.case)), ...cases.filter(c => !measured.has(c.case_id))];
+  for (const [queue,[label,action]] of Object.entries(queues)) {
+    const rows = ordered.filter(c => c.disposition === queue);
+    const payments = payment_exceptions.filter(p => p.disposition === queue);
+    if (!rows.length && !payments.length) continue;
+    const section = element("section",null,"queue");
+    section.dataset.queue = queue;
+    section.append(element("h3",label),element("p",action,"muted"));
+    rows.forEach(c => section.append(renderFinding(c,measured.get(c.case_id),source_records)));
+    for (const payment of payments) {
+      const row = element("div",null,"evidence");
+      row.append(element("strong",payment.sources[0]),
+        element("p",payment.rule),
+        element("p",payment.amount == null ? "Amount unknown for routing." : "Payment: " + payment.amount + " " + payment.currency),
+        sourceList(payment.sources,source_records));
+      section.append(row);
+    }
+    $("findings").append(section);
   }
   const exclusions = disclosure("Unknown, excluded or unattributed evidence (" + unknowns.length + ")");
   exclusions.addEventListener("toggle", () => {

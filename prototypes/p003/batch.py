@@ -14,7 +14,8 @@ def main():
         request = json.loads(body)
         started = perf_counter()
         report = dispatch("/investigate", request)
-        result = {key: report[key] for key in ("cases", "source_records", "source_mapping")}
+        result = {key: report[key] for key in ("cases", "payment_exceptions", "summary",
+                                              "unknowns", "source_records", "source_mapping")}
         result.update(schema_version="1.0", elapsed_ms=round((perf_counter() - started) * 1000, 3))
         print(json.dumps(result, allow_nan=False))
     except (KeyError, TypeError, ValueError, RecursionError, OverflowError) as exc:
