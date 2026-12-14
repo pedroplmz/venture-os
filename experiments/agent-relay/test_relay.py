@@ -1,0 +1,152 @@
+import copy
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+CLI = Path(__file__).with_name("relay.py")
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True,
+                                   stderr=subprocess.PIPE).strip()
+
+def commit(repo, path, content):
+    name = repo / path
+    name.parent.mkdir(parents=True, exist_ok=True)
+    name.write_text(content)
+    git(repo, "add", "--", path)
+    git(repo, "commit", "-qm", path)
+    return git(repo, "rev-parse", "HEAD")
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        git(self.repo, "init", "-q", "-b", "relay-demo")
+        git(self.repo, "config", "user.name", "Synthetic")
+        git(self.repo, "config", "user.email", "synthetic@example.invalid")
+        base = commit(self.repo, "app/core.py", "x = 0\n")
+        head = commit(self.repo, "app/core.py", "x = 1\n")
+        self.payload = dict(version=1, task="I001", owner="a", branch="relay-demo",
+                            base=base, head=head, scope="app", completed=["unit"],
+                            tests={"unit":"pass", "regression":"not_run"},
+                            pending=["regression"], next={"kind":"edit", "path":"app/core.py"},
+                            blockers=[])
+        self.db = self.root / "relay.sqlite"
+        self.json = self.root / "checkpoint.json"
+
+    def call(self, *args, ok=True, checkpoint=None):
+        if checkpoint is not None:
+            self.json.write_text(json.dumps(checkpoint))
+            args = (*args, str(self.json))
+        result = subprocess.run(self.argv(*args), capture_output=True, text=True)
+        if not ok:
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            return result.stderr
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def argv(self, *args):
+        return [sys.executable, str(CLI), "--db", str(self.db), "--repo", str(self.repo),
+                *map(str, args)]
+
+    def setup_queue(self):
+        self.call("init", "--allow", "a", "--allow", "b", "--require", "unit",
+                  "--require", "regression", checkpoint=self.payload)
+
+    def interrupted(self):
+        self.setup_queue()
+        self.call("interrupt", "I001", "a", 1)
+
+    def test_resume_and_fence_old_owner(self):
+        self.interrupted()
+        self.assertIn("unavailable", self.call("claim", "I001", "a", 2, ok=False))
+        self.assertIn("authorized", self.call("claim", "I001", "c", 2, ok=False))
+        self.assertEqual(self.call("claim", "I001", "b", 2)["generation"], 3)
+        brief = self.call("resume", "I001", "b", 3)
+        for key in ("head", "next", "pending"):
+            self.assertEqual(brief[key], self.payload[key])
+        self.assertIn("lease", self.call("save", "I001", "a", 1, ok=False,
+                                         checkpoint=self.payload))
+
+    def test_concurrent_claim_one_wins(self):
+        self.interrupted()
+        processes = [subprocess.Popen(self.argv("claim", "I001", "b", 2),
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                     for _ in range(4)]
+        for p in processes:
+            p.communicate(timeout=10)
+        self.assertEqual(sum(p.returncode == 0 for p in processes), 1)
+
+    def test_crash_before_commit_rolls_back(self):
+        self.interrupted()
+        code = ("import sqlite3,sys,os; c=sqlite3.connect(sys.argv[1]); "
+                "c.execute('BEGIN IMMEDIATE'); c.execute("
+                "\"UPDATE tasks SET generation=99 WHERE task='I001'\"); os._exit(37)")
+        self.assertEqual(subprocess.run([sys.executable,"-c",code,str(self.db)]).returncode,37)
+        self.assertEqual(self.call("claim", "I001", "b", 2)["generation"],3)
+
+    def test_bad_input_and_missing_test(self):
+        self.json.write_text("{")
+        self.assertIn("JSON",self.call("validate", self.json, ok=False))
+        cp = copy.deepcopy(self.payload)
+        del cp["tests"]["regression"]
+        self.assertIn("required",self.call("init","--allow","a","--require","regression",
+                                            checkpoint=cp,ok=False))
+
+    def test_stale_missing_and_dirty(self):
+        cp=dict(self.payload, head="0"*40)
+        self.assertIn("missing",self.call("validate",checkpoint=cp,ok=False))
+        (self.repo/"app/core.py").write_text("dirty\n")
+        self.assertIn("dirty",self.call("validate",checkpoint=self.payload,ok=False))
+        commit(self.repo,"app/core.py","x = 2\n")
+        self.assertIn("stale",self.call("validate",checkpoint=self.payload,ok=False))
+
+    def test_reject_outside_scope_and_no_shell(self):
+        for action in ({"kind":"shell","path":"app/core.py"},{"kind":"edit","path":"app/../outside"},
+                       {"kind":"test","path":"app/item;echo"}):
+            self.assertIn("action", self.call("validate",ok=False,
+                          checkpoint=dict(self.payload,next=action)))
+        other = commit(self.repo,"outside.txt","not in scope\n")
+        self.assertIn("scope",self.call("validate",ok=False,checkpoint=dict(self.payload,head=other)))
+
+    def test_cannot_finish_with_pending_test(self):
+        self.interrupted()
+        self.call("claim","I001","b",2)
+        cp=dict(self.payload,owner="b",completed=["unit","regression"],pending=[],next=None)
+        self.assertIn("pass",self.call("finish","I001","b",3,ok=False,checkpoint=cp))
+        cp["tests"]={"unit":"pass","regression":"pass"}
+        self.assertEqual(self.call("finish","I001","b",3,checkpoint=cp)["status"],"done")
+
+    def test_scope_policy_cannot_be_widened_and_criteria_cannot_be_dropped(self):
+        self.interrupted()
+        self.call("claim","I001","b",2)
+        cp=dict(self.payload,owner="b")
+        widened=dict(cp,scope=".")
+        self.assertIn("scope",self.call("save","I001","b",3,ok=False,checkpoint=widened))
+        dropped=dict(cp,completed=["unit"],pending=[],next=None)
+        self.assertIn("criteria",self.call("finish","I001","b",3,ok=False,checkpoint=dropped))
+        self.assertEqual(self.call("resume","I001","b",3)["head"],cp["head"])
+
+    def test_stale_claim_leaves_checkpoint_available(self):
+        self.interrupted()
+        git(self.repo,"switch","-qc","wrong-branch")
+        self.assertIn("branch",self.call("claim","I001","b",2,ok=False))
+        git(self.repo,"switch","-q","relay-demo")
+        self.assertEqual(self.call("claim","I001","b",2)["generation"],3)
+
+    def test_test_action_requires_tracked_python_file(self):
+        cp=dict(self.payload,next={"kind":"test","path":"app/missing.py"})
+        self.assertIn("tracked",self.call("validate",ok=False,checkpoint=cp))
+        cp["next"]["path"]="app/core.py"
+        self.assertEqual(self.call("validate",checkpoint=cp)["next"],cp["next"])
+
+if __name__ == "__main__":
+    unittest.main()
