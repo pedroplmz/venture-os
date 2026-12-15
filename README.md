@@ -20,6 +20,10 @@ The example directory contains invented observations and a fictional hypothesis.
 
 Deduplication emits one CSV row per source URL with every associated stable ID in input order. Matching ignores fragments, hostname case and default ports, and treats an empty path as root. It preserves query strings, schemes and distinct paths. Use origin keys to identify syndicated accounts across URLs. The briefing groups observations by linked hypothesis, includes contradictory evidence and names unlinked observations for triage.
 
+## Quality gate
+
+`python3 tools/verify.py` runs every tracked `test_*.py` directory with `python -m unittest discover -s <dir>` plus tracked `*.test.cjs`/`*.test.mjs` files with `node` and `secret/check.py`, then prints one JSON report with the exact revision, dirty flag, Python/Git versions and per-suite counts. It exits 1 if any suite fails, any suite runs zero tests, or no suite is found. Use `--repo <path>` to check another checkout or worktree. Attach the report to a handoff as the "exact tests and results". Its own tests: `python3 -B -m unittest discover -s tools/tests`.
+
 ## Dot → Codex engineering handoff
 
 Dot supplies the issue ID and URL, submitted task URL, approved scope, base revision, dedicated branch, budget and stop condition. For parallel tasks, assign distinct branches and disjoint files to each writer. Codex returns the issue and task URLs, branch and commit, exact tests and results, verified draft PR URL (or patch), status, blocker and resource use. Record unknown or unavailable fields explicitly. Dot coordinates issue status. The founder reviews the draft before any stage change.
