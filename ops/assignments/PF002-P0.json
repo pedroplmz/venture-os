@@ -43,9 +43,14 @@
       "date": "2026-12-15",
       "claim": "Subprocess audit at 0add752 on Linux Git 2.43.0: submodule with a filter in its own config is rejected by the index check before git status (exit 2, sentinel absent); fsmonitor neutralized; no other relay git call reaches a program-spawning config path found so far",
       "source": "synthetic probes in temp repos, audit thread session_013wDukh5ryJP3vJqp3L4D8C"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Founder OK given in the local session to push and open the PR (branch was already pushed; PR pedroplmz/patchferry#1 open, CI green on ubuntu/windows x Python 3.12/3.14). Scope widened to relay.py for the gpg.program fix: relay forces log.showSignature=false; new test test_repo_configured_signature_program_never_runs fails with the override removed. 26/26 pass, demo and benchmark exit 0, Windows 11, Python 3.14.4",
+      "source": "pedroplmz/patchferry 28d9aaf (claude/pf002-p0-filter-cases); python -B -m unittest"
     }
   ],
-  "updated": "2026-12-15T16:30:00Z",
+  "updated": "2026-12-15T16:40:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
@@ -53,8 +58,8 @@
   "status": "blocked",
   "scope": [
     "test_hardening.py",
-    ".github/workflows/",
-    "relay.py"
+    "relay.py",
+    ".github/workflows/"
   ],
-  "next_action": "Claude Code (Windows) adds log.showSignature=false to relay's git wrapper plus --no-show-signature on the history call, with a sentinel regression, on claude/pf002-p0-filter-cases; Linux verifier reruns; Pedro decides on a private security advisory for v0.1 before any public push of the fix"
+  "next_action": "Add CI matrix job on ubuntu:24.04 container (Git 2.43.0) plus macOS and Python 3.13 to PR #1; then independent review of 28d9aaf and founder merge"
 }
