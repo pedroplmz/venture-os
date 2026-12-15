@@ -24,7 +24,12 @@
       "date": "2026-12-15",
       "claim": "Baseline: general conditions met (natural person, pedroplmz created 2023-06-03, MIT, recent activity); no track met (patchferry 1 star, 0 forks, not on PyPI, 0 external contributors, views 0/0)",
       "source": "GET api.github.com/user and repos/pedroplmz/patchferry; pypi.org/pypi/patchferry/json 404; claude.com/contact-sales/claude-for-oss; anthropic.com/claude-for-oss-terms"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "North Star rule live for all agents: AGENTS.md and CLAUDE.md on main point to ops/NORTH-STAR.md; CLAUDE.md merge limits aligned with the standing decision. Merged on Pedro's explicit instruction; CI verify passed",
+      "source": "https://github.com/pedroplmz/venture-os/pull/34, main 8ced612"
     }
   ],
-  "updated": "2026-12-15T17:30:00Z"
+  "updated": "2026-12-15T17:45:00Z"
 }
