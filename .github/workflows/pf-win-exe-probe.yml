@@ -1,0 +1,64 @@
+# Temporary private probe (Claude, PF002-REVIEW). Removed after use.
+name: pf-win-exe-probe
+on:
+  push:
+    branches: [claude/pf-win-exe-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.14']
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0149e6875d89549bb7660eec5e5e70b855aa1f78
+          path: fix
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pedroplmz/patchferry
+          ref: 5caebead7485257790074a15a75b2cf267e836c8
+          path: old
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: unit suite at 606a082
+        working-directory: fix
+        run: python -B -m unittest -v 2>&1 | Select-String -Pattern 'skipped|^Ran|^OK|FAILED|PF-SA|absolute|resolve|find_git'
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $t = $env:RUNNER_TEMP; $s = "$t\sentinel.txt"; New-Item -ItemType Directory "$t\bin" | Out-Null
+          $src = "public static class P { public static int Main(string[] a){ System.IO.File.AppendAllText(@`"$s`", `"ran `" + string.Join(`" `", a) + `"\n`"); return 1; } }"
+          Add-Type -TypeDefinition $src -OutputAssembly "$t\bin\git.exe" -OutputType ConsoleApplication
+          git --version; python --version
+          New-Item -ItemType Directory "$t\origin" | Out-Null; Set-Location "$t\origin"
+          git init -q; git config user.name s; git config user.email s@example.invalid
+          Copy-Item "$t\bin\git.exe" .\git.exe; git add git.exe; git commit -qm fixture
+          Set-Location $t; git clone -q origin victim
+          $realPath = $env:PATH
+          function Probe($label, $rev, $where, $extra) {
+            Remove-Item $s -ErrorAction SilentlyContinue
+            Push-Location $where
+            $out = & python -B "$env:GITHUB_WORKSPACE\$rev\relay.py" @extra validate "$env:GITHUB_WORKSPACE\$rev\sample-checkpoint.json" 2>&1
+            $code = $LASTEXITCODE; Pop-Location
+            "RESULT $rev | $label | exit=$code sentinel_ran=$(Test-Path $s) out=$out"
+          }
+          foreach ($rev in 'old','fix') {
+            Probe 'A cwd=clone, default --repo' $rev "$t\victim" @()
+            Probe 'B control cwd=clean parent, --repo victim' $rev $t @('--repo', "$t\victim")
+            $env:PATH = "$t\victim;$realPath"
+            Probe 'D absolute PATH entry = clone dir' $rev "$t\victim" @()
+            $env:PATH = $realPath
+            cmd /c mklink /J "$t\junction" "$t\victim" | Out-Null
+            $env:PATH = "$t\junction;$realPath"
+            Probe 'E junction PATH entry -> clone' $rev "$t\victim" @()
+            $env:PATH = $realPath; cmd /c rmdir "$t\junction"
+            Probe 'F availability cwd=C:\ , normal PATH' $rev 'C:\' @('--repo', "$t\victim")
+          }
