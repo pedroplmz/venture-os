@@ -30,9 +30,14 @@
       "date": "2026-12-15",
       "claim": "Independent reviewer subagent (not the author): approve with nits. 7 guard mutations each killed by the intended test; every rejection carried the filter message, not an unrelated error. Linux (Git 2.43.0 / Python 3.12) not run, because neither WSL nor Docker is available. The weak-assertion nit was fixed in c446a8a",
       "source": "Claude Code venture-reviewer run on ff90677, 2026-12-15"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent Linux confirmation: at 0add752 on Ubuntu 24.04 / Python 3.12.3 / Git 2.43.0, repo-local log.showSignature=true + gpg.program runs the configured program during `relay.py validate` on a HEAD with a gpgsig header (sentinel written, validate exit 0). Control: repo-local core.fsmonitor does not run (relay already forces core.fsmonitor=false)",
+      "source": "synthetic probe in a temp repo, audit thread session_013wDukh5ryJP3vJqp3L4D8C"
     }
   ],
-  "updated": "2026-12-15T18:30:00Z",
+  "updated": "2026-12-15T15:10:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
