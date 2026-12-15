@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bills.csv": "Doc,Total,Ccy,Coverage\nX001,15,USD,complete\nX002,20,GBP,unknown\nX003,12,EUR,unknown\nX004,30,USD,unknown\n",
+    "receipts.csv": "Receipt,DocRef,Value,Ccy\nr1,X001,9,USD\nr2,X002,7,GBP\nr3,X003,12,EUR\nr4,X004,19,EUR\n",
+    "activity.csv": "Row,DocRef,Activity\ne1,X001,manual review\ne2,X002,manual review\ne3,X003,released\n"
+  },
+  "mapping": {
+    "roles": {"invoices":"bills.csv","payments":"receipts.csv","events":"activity.csv"},
+    "columns": {
+      "invoices":{"invoice_id":"Doc","amount":"Total","currency":"Ccy","payment_scope":"Coverage"},
+      "payments":{"payment_id":"Receipt","amount":"Value","currency":"Ccy"},
+      "events":{"event_id":"Row","status":"Activity"}
+    }
+  },
+  "keys":{"payments":["invoice_id","DocRef"],"events":["invoice_id","DocRef"]},
+  "confirmed":true
+}
