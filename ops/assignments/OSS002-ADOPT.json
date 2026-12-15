@@ -1,0 +1,22 @@
+{
+  "issue": 29,
+  "acceptance": [
+    "Quickstart works from v0.1.x source in a clean environment",
+    "LangGraph example shells out to the CLI, tested in a clean venv"
+  ],
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T16:30:00Z",
+  "id": "OSS002-ADOPT",
+  "title": "Agent quickstart docs and LangGraph example for first outside users (adoption thread)",
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "active",
+  "branch": "claude/oss002-adoption-docs",
+  "base": "0add752c972b35275048b1eba7634d01eda2a530",
+  "scope": [
+    "docs/",
+    "examples/"
+  ],
+  "next_action": "Adoption thread writes docs/ and examples/; does not touch relay.py, README.md, pyproject.toml, skills/ or CI"
+}
