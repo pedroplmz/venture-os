@@ -15,9 +15,9 @@
     "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
     "The v0.2 wheel gets the same probes once Codex transfers the RC"
   ],
-  "next_action": "On the next fix SHA: Linux suite, matrix and exe/availability cases; private Windows probe with cases A, B, D, E and F; verdict on PR #31",
+  "next_action": "Await independent verdicts on 6090dbd; then review the v0.2 RC once Codex transfers it",
   "blockers": [
-    "Next fix SHA needed: skip only a PATH entry equal to cwd (not its descendants), keep the checkout-subtree check; add availability regressions (relay.py writer)"
+    "Cloud session authored 6090dbd, so it cannot independently review it; independent rerun owed by the MD/CTO session and ChatGPT"
   ],
   "evidence": [
     {
@@ -34,7 +34,12 @@
       "date": "2026-12-15",
       "claim": "21d0058: Linux security cases pass (empty, dot, absolute and symlinked entries into the clone all skipped; 29/29; spawn matrix 0 failures). Functional regression: cwd=/ or a cwd that contains the only Git install (e.g. ~ with ~/.local/bin) fails with 'Git not found in a trusted absolute PATH entry'",
       "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7743405029"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Wrote and handed back the cwd-equality fix 0149e68 + 6090dbd at Pedro's instruction; evidence recorded, temporary Windows probe workflow removed",
+      "source": "claude/pf-win-exe-probe 097c5dd engineering/pf002-review/README.md"
     }
   ],
-  "updated": "2026-12-15T17:16:20Z"
+  "updated": "2026-12-15T18:59:34Z"
 }

@@ -20,7 +20,7 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "Final candidate 6090dbd (writer: other Claude Code session on pf-private, per PR31 7745136185; this entry owns only publish steps). Independent Linux review PASS (PR31 7745837817); private CI ubuntu/windows/min-git green, macOS queued. Await ChatGPT verdict at 6090dbd, then: push 6090dbd to release/v0.1.1-gates, merge PR 3, public CI green incl. macOS 3.12-3.14, merge to main, tag v0.1.1, release notes with PF-SA-001/002.",
+  "next_action": "Cloud review session handed relay.py and test_hardening.py back (PR #31 handback comment). Candidate 6090dbd (= 2e855af + cwd-equality fix 0149e68 + macOS test fix). Needs independent review by the MD/CTO session and ChatGPT, since the cloud session wrote the fix; macOS 3.12/3.14 not acquired by private runners (capacity), 3.13 green. Then publish 6090dbd to release/v0.1.1-gates, public CI incl. macOS, merge, tag v0.1.1",
   "blockers": [
     "ChatGPT verdict at 6090dbd",
     "macOS green at released tree (private queued; public CI fallback)"
@@ -60,7 +60,12 @@
       "date": "2026-12-15",
       "claim": "21d0058 answers ChatGPT HOLD 7741930033: find_git rejects PATH entries (and real candidate paths) inside the checkout or cwd, links followed, normcase on Windows; e2e asserts exit 0 + expected head with a positive control; demo/benchmark/test helper use the resolver; SECURITY.md states the trusted-PATH assumption. 29/29 on Python 3.12.3 and 3.13 (Git 2.43.0); new tests fail against 606a082's resolver (5 failures) and pass at 21d0058; demo and benchmark exit 0",
       "source": "venture-os branch pf-private/v0.1.1-rc @ 21d0058a69bb41c25525fa148a0af588ad788c09"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "6090dbd: find_git skips PATH entries in the checkout subtree and an entry equal to cwd (not its descendants). Linux 31/31 on 3.12/3.13; committed-git cases absent; cwd=/, ~ with Git only in ~/.local/bin, and /usr reach real Git; four mutations each caught. Private matrix run 49617165709: minimum-git 2.43, ubuntu 3.12-3.14, windows 3.12-3.14, macos 3.13 green (31 tests); macos 3.12 cancelled (runner not acquired), 3.14 queued. Windows git.exe probe at 0149e68 (run 49613216826): A/D/E ran on 5caebea, absent on fix; F reaches real Git. Author: cloud session, not independent",
+      "source": "venture-os pf-private/v0.1.1-rc @ 6090dbd312341c6ef96612d94d2cc35e97721b3d; https://github.com/pedroplmz/venture-os/actions/runs/49617165709; https://github.com/pedroplmz/venture-os/actions/runs/49613216826"
     }
   ],
-  "updated": "2026-12-15T18:45:00Z"
+  "updated": "2026-12-15T18:59:34Z"
 }
