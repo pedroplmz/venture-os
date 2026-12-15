@@ -13,6 +13,7 @@ Read on demand, not every session: `secret/THESIS.md`, `secret/WORKFLOW.md`, the
 1. Confirm the repo is private: `gh api repos/pedroplmz/venture-os --jq .private`.
 2. List open PRs and recently pushed branches before choosing work. Each open PR branch has one writer (usually Codex or Dot); do not commit to it. Review it read-only with `git worktree add --detach <scratch-dir> origin/<branch>`.
 3. Treat reports of progress as claims until reproduced at an exact revision.
+4. Read `ops/NORTH-STAR.md` on the ledger branch and rank work by the metric it moves soonest.
 
 ## Checkpoint (before every push or handoff)
 
@@ -26,4 +27,4 @@ Report, in this order: branch, exact revision, `verify.json` status and per-suit
 
 ## Limits
 
-No pushes to `main` or another writer's branch, no merges, no publication, outreach, spending or new paid services. Routine reversible engineering on `claude/*` branches proceeds without waiting.
+No pushes to `main` or another writer's branch. Merge only what `ops/DECISION-2026-12-15-security-and-autonomy.md` delegates or Pedro approves explicitly. No publication, outreach, spending, new paid services or Claude for OSS application without Pedro. Routine reversible engineering on `claude/*` branches proceeds without waiting.
