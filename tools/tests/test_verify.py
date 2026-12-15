@@ -1,5 +1,6 @@
 """Behavioral tests for tools/verify.py against throwaway Git repositories."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -39,10 +40,11 @@ class Verify(unittest.TestCase):
         git(self.repo, "commit", "-qm", "fixture")
         return git(self.repo, "rev-parse", "HEAD")
 
-    def run_verify(self):
+    def run_verify(self, env=None):
         proc = subprocess.run([sys.executable, "-B", str(VERIFY), "--repo", str(self.repo)],
-                              capture_output=True, text=True, timeout=120)
-        return proc.returncode, json.loads(proc.stdout)
+                              capture_output=True, timeout=120, env=env)
+        return proc.returncode, json.loads(proc.stdout.decode("utf-8"))
+
 
     def suite(self, report, path):
         return next(s for s in report["suites"] if s["path"] == path)
@@ -105,6 +107,50 @@ class Verify(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(self.suite(report, "w/tests/ok.test.cjs")["status"], "pass")
         self.assertEqual(self.suite(report, "w/tests/bad.test.cjs")["status"], "fail")
+
+    def test_test_file_unittest_cannot_load_fails_the_gate(self):
+        self.write("t/test_a.py", PASS)
+        self.write("t/test_b-c.py", FAIL)
+        self.commit()
+        code, report = self.run_verify()
+        self.assertEqual(code, 1)
+        self.assertEqual(self.suite(report, "t")["status"], "fail")
+
+    def test_unittest_suite_without_summary_line_fails(self):
+        self.write("t/test_a.py", PASS)
+        self.write("t/test_z.py", "import os\nos._exit(0)\n")
+        self.commit()
+        code, report = self.run_verify()
+        self.assertEqual(code, 1)
+        self.assertEqual(self.suite(report, "t")["status"], "fail")
+
+    def test_printed_summary_cannot_spoof_the_count(self):
+        self.write("t/test_a.py", 'print("Ran 5 tests")\n' + SKIP)
+        self.commit()
+        code, report = self.run_verify()
+        self.assertEqual(code, 0)
+        self.assertEqual(self.suite(report, "t")["tests"], 2)
+
+    def test_nested_package_suite_runs_once(self):
+        self.write("t/test_a.py", PASS)
+        self.write("t/sub/__init__.py", "")
+        self.write("t/sub/test_b.py", PASS)
+        self.write("u/test_u.py", PASS)
+        self.write("u/plain/test_p.py", PASS)
+        self.commit()
+        code, report = self.run_verify()
+        self.assertEqual(code, 0)
+        self.assertEqual([s["path"] for s in report["suites"]], ["t", "u", "u/plain"])
+        self.assertEqual(self.suite(report, "t")["tests"], 2)
+
+    def test_non_ascii_paths_under_a_non_utf8_locale(self):
+        self.write("t\u00e9sts/test_a.py", PASS)
+        self.commit()
+        env = dict(os.environ, LC_ALL="C", PYTHONUTF8="0", PYTHONCOERCECLOCALE="0")
+        env.pop("PYTHONIOENCODING", None)
+        code, report = self.run_verify(env)
+        self.assertEqual(code, 0)
+        self.assertEqual(report["suites"][0]["path"], "t\u00e9sts")
 
     def test_records_check_runs_when_present(self):
         self.write("a/tests/test_a.py", PASS)

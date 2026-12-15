@@ -60,7 +60,8 @@ Problem measured during reconciliation: the repo has no automated gate (0 workfl
 - One stdlib file. Discovers tracked suites, so no per-branch manifest edits collide with active writers.
 - Fails on any failing suite, a zero-test suite (Python 3.11's unittest exits 0 there), no suites found, or `node` missing for a Node test.
 - Its JSON (revision, dirty, Python/Git/platform, per-suite command and counts) is the "exact tests and results" field of the Dot → Codex handoff.
-- Tests: 7 behavioral tests against temporary Git repos. Each was seen failing first, and the zero-test guard was checked by a deliberate mutation. They pass on 3.11, 3.12 and 3.13.
+- Tests: 12 behavioral tests against temporary Git repos. Each was seen failing first, and the zero-test guard was checked by a deliberate mutation. They pass on 3.11, 3.12 and 3.13. The source parses as Python 3.9 syntax, but 3.9 was not run.
+- Independent review: a separate reviewer agent confirmed four false-green cases and one crash in `a512f03`. All five are fixed with regression tests: files named `test_*.py` that unittest silently skips (e.g. `test_b-c.py`); a suite with no unittest summary counted as passed; a `Ran N tests` line printed by a test overriding the real count; nested package suites running twice; and non-UTF-8 locale crashes. Still open: package test directories that use relative imports always fail (no false pass), and file names are matched case-sensitively.
 
 Not done: a GitHub Actions workflow. It would use private-repo Actions minutes, so it needs founder approval under the no-spending rule. A one-job workflow that runs `python tools/verify.py` is ready to add once approved.
 
