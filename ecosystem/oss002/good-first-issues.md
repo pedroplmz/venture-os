@@ -16,3 +16,8 @@ Add `examples/shell/handoff.sh` and `examples/powershell/handoff.ps1` that run t
 
 ## 5. Run the LangGraph example on Windows and macOS
 `examples/langgraph/handoff_graph.py` is verified on Linux only. Run it on Windows and macOS, fix any path or line-ending issue, and report Python, Git and LangGraph versions in the PR. Acceptance: example exits 0 on both; any fix keeps the Linux run passing.
+
+## Not good-first-issues: larger items from adoption research (2026-12-15)
+- Per-criterion evidence status (verified / believed / unverified) and re-checking `completed` claims on pickup. Changes the checkpoint schema and `relay.py`; belongs to the v0.2 writer (PF002-P1), not a newcomer.
+- `SKILL.md` in Agent Skills format and a plugin in a Venture-owned marketplace repo: PF002-P1 scope (`skills/`). Publishing and directory submission need Pedro.
+- CONTRIBUTING: state that PRs are reviewed by a human maintainer and that unsolicited bulk agent-written PRs are closed. Do with the CONTRIBUTING update after v0.1.1.
