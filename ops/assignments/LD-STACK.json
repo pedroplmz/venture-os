@@ -1,0 +1,37 @@
+{
+  "issue": 20,
+  "branch": "local/ld-report",
+  "base": "60f4af2271d924be7ef18db5c03b8124439ee482",
+  "acceptance": [
+    "Independent review of the 4-PR stack at e8cdf91",
+    "Founder decides merge order or squash of the stack"
+  ],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "At e8cdf91: P001 3/3, P002 9/9, P003 48 tests OK (1 skipped), Python 3.13, stripped env",
+      "source": "Claude Code audit run"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent review (Claude Code venture-reviewer, not the author) of 60f4af2..e8cdf91: APPROVE WITH NITS. 48 tests OK, 0 skipped, Python 3.14.4 Windows, detached worktree. Loopback bind, Host check, same-origin JSON POST, exact-match ASSETS (no traversal), text-only report export, no-causation wording and synthetic-only data verified. Test gaps shown by mutation: binding 0.0.0.0 at workspace_server.py:79 and dropping --port 0 from 'Open Ledgerdesk.cmd':5 both left 48/48 green (Ready URL is hard-coded at :80). Also: tests/report.test.cjs not in README gate (not run, no Node); START.md:13/README.md:9 still cite fixed port 8766; .cmd has mixed EOL. Not verified: report.test.cjs, Playwright scripts, evidence PNGs, Python 3.9.",
+      "source": "python -B -m unittest discover -s prototypes/p003/tests @ e8cdf91054f054cd8a0e4322a65ed75894c2c23c"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Founder approved the merge in the Claude Code local session; Claude Code merged PR #28 (retargeted to main, head e8cdf91) with a merge commit. #18 auto-marked merged; #23 and #27 closed as included. Review nits (two test gaps, docs port, .cmd EOL) left as follow-up for Codex",
+      "source": "https://github.com/pedroplmz/venture-os/pull/28, main 85453bc"
+    }
+  ],
+  "updated": "2026-12-15T16:55:00Z",
+  "id": "LD-STACK",
+  "title": "Ledgerdesk P003 workspace, first-run demo, Windows launch and evidence report (PRs #18, #23, #27, #28)",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Codex",
+  "status": "done",
+  "scope": [
+    "prototypes/p003/"
+  ],
+  "next_action": "-"
+}

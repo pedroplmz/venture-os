@@ -1,0 +1,27 @@
+{
+  "issue": 26,
+  "branch": null,
+  "base": null,
+  "acceptance": [
+    "A material baseline failure mode shown before any SKILL.md is written",
+    "At least 12 tasks, sealed holdouts, deterministic scorer"
+  ],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "S001 baseline replay scored 5/5 for both ordinary agent and generic checklist on two cases (no failure mode yet)",
+      "source": "https://github.com/pedroplmz/venture-os/issues/26"
+    }
+  ],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "R002",
+  "title": "Operations investigation challenge and tested agent skill (continues S001 #19)",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Dot",
+  "status": "queued",
+  "scope": [
+    "skills/ledgerdesk-investigate/"
+  ],
+  "next_action": "Admit only if a writer slot is free; first output is the baseline failure evidence, not a skill"
+}

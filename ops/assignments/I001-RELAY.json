@@ -1,0 +1,24 @@
+{
+  "issue": 21,
+  "branch": null,
+  "base": null,
+  "acceptance": [],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Superseded by public PatchFerry relay.py; keep branches, close PRs with a pointer",
+      "source": "https://github.com/pedroplmz/patchferry"
+    }
+  ],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "I001-RELAY",
+  "title": "Agent Relay prototype in venture-os (PRs #22, #24)",
+  "repo": "pedroplmz/venture-os",
+  "owner": "unassigned",
+  "status": "archived",
+  "scope": [
+    "experiments/agent-relay/"
+  ],
+  "next_action": ""
+}
