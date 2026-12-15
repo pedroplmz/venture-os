@@ -433,6 +433,23 @@ function renderResults({summary,findings,cases,payment_exceptions,unknowns,sourc
   $("impact").replaceChildren(metrics,element("h3","Amounts by evidence and currency"),
     element("p","Observed gap is confirmed plus suspected shortfalls. Overpayments and unapplied payments are not netted. Confirmed shortfall is not proof of collectible debt."),
     snapshot,element("p",coverage),element("p","Exact replays excluded — " + roles.map(r => r + " " + summary.replays[r]).join(", ") + ".","muted"));
+  const report = investigationReport({summary,cases,payment_exceptions}, queues);
+  const review = element("div",null,"evidence");
+  review.append(element("h3", report.count + " items for review"));
+  for (const group of report.groups) {
+    review.append(element("p",group.count + " × " + group.label + ". " + group.action));
+  }
+  const download = element("button","Download review (.txt)");
+  download.type = "button";
+  download.onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([report.text], {type:"text/plain;charset=utf-8"}));
+    link.download = "ledgerdesk-review.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
+  review.append(download,element("p","Includes case IDs, amounts, rules and row references. Keep the file private.","muted"));
+  $("impact").prepend(review);
   $("findings").replaceChildren();
   if (!findings.length) $("findings").append(element("p","No measured positive shortfalls among comparable invoices."));
   const measured = new Map(findings.map(f => [f.case,f]));

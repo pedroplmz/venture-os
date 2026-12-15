@@ -14,7 +14,7 @@ def build(destination):
     files = [PROTOTYPES / dep for dep in DEPENDENCIES]
     files.extend(ROOT / name for name in (
         'README.md', 'P003.1.md', 'workspace_server.py', 'profile_data.py', 'analysis.py',
-        'batch.py', 'dev/request.json', 'web/index.html', 'web/style.css', 'web/app.js',
+        'batch.py', 'dev/request.json', 'web/index.html', 'web/style.css', 'web/app.js', 'web/report.js',
         'samples/invoices.csv', 'samples/payments.csv', 'samples/events.csv',
     ))
     files.append(ROOT / 'START.md')

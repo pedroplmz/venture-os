@@ -13,6 +13,7 @@ ROLES = ('invoices', 'payments', 'events')
 ASSETS = {
     '/': ('web/index.html', 'text/html'),
     **{f'/samples/routing/{role}.csv': (f'samples/routing/{role}.csv', 'text/csv') for role in ROLES},
+    '/report.js': ('web/report.js', 'text/javascript'),
     '/app.js': ('web/app.js', 'text/javascript'),
     '/style.css': ('web/style.css', 'text/css'),
     **{f'/samples/{role}.csv': (f'samples/{role}.csv', 'text/csv') for role in ROLES},
