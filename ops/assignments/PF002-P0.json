@@ -5,7 +5,8 @@
   "acceptance": [
     "Muse's original failing output reproduced, or ruled out on the same Git/Python versions with raw output",
     "CI runs the suite on a real Git 2.43.0 (ubuntu:24.04 container) plus macOS and Python 3.13",
-    "Extra filter cases: mixed case, subsection, multiple values, include.path, worktree config, sentinel proves no filter ran"
+    "Extra filter cases: mixed case, subsection, multiple values, include.path, worktree config, sentinel proves no filter ran",
+    "Signing-program fix: regression fails at 0add752 and passes on the fix; signed and unsigned valid checkpoints still validate; no user config modified; reviewed by a different session; runs on Linux Git 2.43, Windows and macOS"
   ],
   "blockers": [
     "Muse's raw Linux failure output (stdout, stderr, exit code, env) not supplied"
@@ -35,9 +36,14 @@
       "date": "2026-12-15",
       "claim": "Independent Linux confirmation: at 0add752 on Ubuntu 24.04 / Python 3.12.3 / Git 2.43.0, repo-local log.showSignature=true + gpg.program runs the configured program during `relay.py validate` on a HEAD with a gpgsig header (sentinel written, validate exit 0). Control: repo-local core.fsmonitor does not run (relay already forces core.fsmonitor=false)",
       "source": "synthetic probe in a temp repo, audit thread session_013wDukh5ryJP3vJqp3L4D8C"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Subprocess audit at 0add752 on Linux Git 2.43.0: submodule with a filter in its own config is rejected by the index check before git status (exit 2, sentinel absent); fsmonitor neutralized; no other relay git call reaches a program-spawning config path found so far",
+      "source": "synthetic probes in temp repos, audit thread session_013wDukh5ryJP3vJqp3L4D8C"
     }
   ],
-  "updated": "2026-12-15T15:10:00Z",
+  "updated": "2026-12-15T16:20:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
@@ -45,7 +51,8 @@
   "status": "blocked",
   "scope": [
     "test_hardening.py",
-    ".github/workflows/"
+    ".github/workflows/",
+    "relay.py"
   ],
-  "next_action": "Founder OK to push claude/pf002-p0-filter-cases to patchferry and open a PR; CI matrix item still waits for the weekly review (Muse's raw output)"
+  "next_action": "Claude Code (Windows) adds log.showSignature=false to relay's git wrapper plus --no-show-signature on the history call, with a sentinel regression, on claude/pf002-p0-filter-cases; Linux verifier reruns; Pedro decides on a private security advisory for v0.1 before any public push of the fix"
 }
