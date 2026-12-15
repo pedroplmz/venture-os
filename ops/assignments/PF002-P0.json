@@ -48,6 +48,11 @@
       "date": "2026-12-15",
       "claim": "Founder OK given in the local session to push and open the PR (branch was already pushed; PR pedroplmz/patchferry#1 open, CI green on ubuntu/windows x Python 3.12/3.14). Scope widened to relay.py for the gpg.program fix: relay forces log.showSignature=false; new test test_repo_configured_signature_program_never_runs fails with the override removed. 26/26 pass, demo and benchmark exit 0, Windows 11, Python 3.14.4",
       "source": "pedroplmz/patchferry 28d9aaf (claude/pf002-p0-filter-cases); python -B -m unittest"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent Linux verification of 28d9aaf (Ubuntu 24.04, Python 3.12.3 and 3.13, Git 2.43.0, stripped env): 26/26 pass, demo and benchmark exit 0; new signature test fails on 0add752 sources and passes on 28d9aaf; independent sentinel probe with signed HEAD validates (exit 0) and gpg.program does not run",
+      "source": "audit thread session_013wDukh5ryJP3vJqp3L4D8C; python3.12 -B -m unittest discover; /tmp probe"
     }
   ],
   "updated": "2026-12-15T16:40:00Z",
