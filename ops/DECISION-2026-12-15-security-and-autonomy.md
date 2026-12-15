@@ -9,3 +9,6 @@
 4. No reproducer beyond the regression test is published.
 
 Reversal: if a higher-severity path turns up in the subprocess inventory, hold v0.1.1, file the GHSA privately first, and fix before publishing.
+
+## Update 16:55 UTC: PF-SA-002 (reversal rule applied)
+The independent reviewer found PF-SA-002 (bare `git` resolution; Windows current-directory search). It's moderate, because an ordinary clone delivers the file. v0.1.1 is held, and the fix (`606a082`) stays on a private venture-os branch until review passes. Then the fix, tag and release notes go public together. The GHSA is still pending, since the advisory API is blocked from agents. It's recommended for PF-SA-002 when someone signed in to GitHub can file it, and it doesn't block the release.

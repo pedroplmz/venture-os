@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "blocked",
+  "status": "review",
   "branch": "release/v0.1.1-gates",
   "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
   "scope": [
@@ -20,10 +20,8 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "MD/CTO confirms the PF-SA-002 hold; the relay.py window owner adds trusted Git resolution plus POSIX and Windows regressions; the independent reviewer reruns probe_spawn.py and the Windows probe on the fixed SHA",
-  "blockers": [
-    "PF-SA-002 (found by independent review, PR #31 comment 7741810766): relay.py runs Git by bare name, so a git.exe committed to a cloned repo runs on Windows when relay is invoked from inside the clone (also on POSIX with an empty or '.' PATH entry). Decision reversal rule: hold v0.1.1, draft the advisory privately, fix in relay.py (P0 window), then publish. MD/CTO to confirm"
-  ],
+  "next_action": "PF002-REVIEW reruns probe_spawn.py, the unit suite and the Windows probe on 606a082 (private branch venture-os pf-private/v0.1.1-rc); ChatGPT reviews; then push to patchferry release/v0.1.1-gates, merge to main, tag v0.1.1 and publish release notes the same hour",
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -49,7 +47,12 @@
       "date": "2026-12-15",
       "claim": "5caebea adds --no-show-signature on the history call (sentinel absent with the wrapper override removed), unsigned-history control with .git/config unchanged, README boundary wording; 27/27 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0",
       "source": "pedroplmz/patchferry 5caebea; python3.12 -B -m unittest discover"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "MD/CTO confirms PF-SA-002 hold. Fix 606a082: find_git() resolves Git from absolute PATH entries only (git.exe/git.com on Windows) and every call uses that absolute path. New tests fail on 5caebea (sentinel ran with '' and '.' PATH entries) and pass on 606a082; 29/29 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0. Fix kept on a private branch until release",
+      "source": "venture-os branch pf-private/v0.1.1-rc @ 606a08211f3bd5a003cdf01722cac0b0d73507d3"
     }
   ],
-  "updated": "2026-12-15T16:40:00Z"
+  "updated": "2026-12-15T16:55:00Z"
 }
