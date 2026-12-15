@@ -6,7 +6,9 @@
     "Muse's original failing output reproduced, or ruled out on the same Git/Python versions with raw output",
     "CI runs the suite on a real Git 2.43.0 (ubuntu:24.04 container) plus macOS and Python 3.13",
     "Extra filter cases: mixed case, subsection, multiple values, include.path, worktree config, sentinel proves no filter ran",
-    "Signing-program fix: regression fails at 0add752 and passes on the fix; signed and unsigned valid checkpoints still validate; no user config modified; reviewed by a different session; runs on Linux Git 2.43, Windows and macOS"
+    "Signing-program fix: regression fails at 0add752 and passes on the fix; signed and unsigned valid checkpoints still validate; no user config modified; reviewed by a different session; runs on Linux Git 2.43, Windows and macOS",
+    "Full inventory of relay's git subprocess calls and their effective local/worktree/included config recorded, with sentinel tests for each program-spawning path found",
+    "README and SECURITY.md state the trust boundary (trusted, quiescent local checkout; no untrusted-repo isolation claim) and match the fixed behavior"
   ],
   "blockers": [
     "Muse's raw Linux failure output (stdout, stderr, exit code, env) not supplied"
@@ -43,7 +45,7 @@
       "source": "synthetic probes in temp repos, audit thread session_013wDukh5ryJP3vJqp3L4D8C"
     }
   ],
-  "updated": "2026-12-15T16:20:00Z",
+  "updated": "2026-12-15T16:30:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",

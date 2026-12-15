@@ -6,7 +6,8 @@
     "Wheel builds and installs in a clean venv; `patchferry` entry point runs the demo",
     "Fresh agent goes from install to completed demo in under 2 minutes, measured",
     "PyPI name availability verified before any publication request",
-    "RC rebased on the merged PF002-P0 signing fix before review"
+    "RC rebased on the merged PF002-P0 signing fix before review",
+    "Signing sentinel regression and the P0 filter suite re-run against the exact built wheel (not only the source branch) on Linux Git 2.43, Windows and macOS"
   ],
   "blockers": [
     "PatchFerry 0.2 RC fc70dabe\u2026 exists only inside a Codex task; GitHub returns 422 for that SHA in both repos"
@@ -23,7 +24,7 @@
       "source": "Claude Code venture-reviewer run against 0add752 relay.py, 2026-12-15"
     }
   ],
-  "updated": "2026-12-15T16:20:00Z",
+  "updated": "2026-12-15T16:30:00Z",
   "id": "PF002-P1",
   "title": "PatchFerry installable package, console entry point and portable skill",
   "repo": "pedroplmz/patchferry",
