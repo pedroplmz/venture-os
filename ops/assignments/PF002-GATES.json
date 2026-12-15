@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "blocked",
   "branch": "release/v0.1.1-gates",
   "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
   "scope": [
@@ -18,14 +18,31 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "Merge P0 (28d9aaf) + gates (a030de6) to patchferry main, tag v0.1.1 and publish release notes; blocked until Pedro approves main merges (auto mode)",
-  "blockers": [],
+  "next_action": "MD/CTO confirms the PF-SA-002 hold; the relay.py window owner adds trusted Git resolution plus POSIX and Windows regressions; the independent reviewer reruns probe_spawn.py and the Windows probe on the fixed SHA",
+  "blockers": [
+    "PF-SA-002 (found by independent review, PR #31 comment 7741810766): relay.py runs Git by bare name, so a git.exe committed to a cloned repo runs on Windows when relay is invoked from inside the clone (also on POSIX with an empty or '.' PATH entry). Decision reversal rule: hold v0.1.1, draft the advisory privately, fix in relay.py (P0 window), then publish. MD/CTO to confirm"
+  ],
   "evidence": [
     {
       "date": "2026-12-15",
       "claim": "Gates branch a030de6 CI green: 9 matrix jobs (ubuntu/windows/macos x Python 3.12/3.13/3.14) and minimum-git job on ubuntu:24.04 (Git 2.43.0)",
       "source": "https://github.com/pedroplmz/patchferry/actions/runs/49586364297"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent Linux run of a030de6: 26/26 tests, demo and benchmark exit 0 (Python 3.12.3 and 3.13, Git 2.43.0, stripped env); signature regression fails on 0add752 relay.py and passes on the candidate",
+      "source": "env -i PATH=/usr/bin:/bin python3.12 -B -m unittest (Claude Code cloud session_013wDukiCmUGJvSinaNSKsHs)"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Repo-config spawn matrix on 5caebea: 15 cases (gpg/ssh/x509 signing, diff.external, textconv, diff command, core.pager, pager.log, fsmonitor, hooks and core.hooksPath, sshCommand/askPass/credential, alternateRefsCommand, include.path), 0 sentinel runs, correct validate results, every triggerable case's positive control fires. On 0add752 the gpg, ssh, x509 and include.path signing cases ran",
+      "source": "pedroplmz/venture-os claude/pf-win-exe-probe 4665889 engineering/pf002-review/probe_spawn.py (sha256 0a637811...) and probe-spawn-5caebea-linux.txt"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "PF-SA-002 reproduced: Windows (Git 2.56.1, Python 3.12.10 and 3.14.10) at a030de6, a committed git.exe in a cloned repo runs with relay's full argv when relay is invoked from inside the clone; NoDefaultCurrentDirectoryInExePath=1 prevents it; shutil.which returns .\\git.EXE. Linux at 5caebea: PATH with an empty or '.' entry runs a committed git; a normal PATH does not",
+      "source": "private Actions run https://github.com/pedroplmz/venture-os/actions/runs/49587942416; local Linux probe"
     }
   ],
-  "updated": "2026-12-15T16:30:00Z"
+  "updated": "2026-12-15T16:40:00Z"
 }

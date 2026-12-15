@@ -1,0 +1,30 @@
+{
+  "id": "PF002-REVIEW",
+  "title": "Independent security review of PatchFerry v0.1.1 and v0.2 candidates (separate session from the writers) \u2014 cloud session_013wDukiCmUGJvSinaNSKsHs",
+  "issue": 30,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "active",
+  "branch": "claude/pf-win-exe-probe",
+  "base": "cf3f6d5df5f57a15100a5785d3cd37a7e0485255",
+  "scope": [
+    "engineering/pf002-review/"
+  ],
+  "acceptance": [
+    "Every security gate checked on the exact fixed SHA with executed evidence and positive controls",
+    "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
+    "The v0.2 wheel gets the same probes once Codex transfers the RC"
+  ],
+  "next_action": "Wait for the relay.py fix SHA; rerun probe_spawn.py, the unit suite and the Windows probe; post the verdict on PR #31",
+  "blockers": [
+    "Fix for PF-SA-002 not written yet (relay.py window owner)"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Review evidence and HOLD posted",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7741810766"
+    }
+  ],
+  "updated": "2026-12-15T16:40:00Z"
+}
