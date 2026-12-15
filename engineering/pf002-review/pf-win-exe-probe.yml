@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 606a08211f3bd5a003cdf01722cac0b0d73507d3
+          ref: FIX_SHA  # set to the candidate SHA before copying into .github/workflows/
           path: fix
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -56,4 +56,9 @@ jobs:
             $env:PATH = "$t\victim;$realPath"
             Probe 'D absolute PATH entry = clone dir' $rev "$t\victim" @()
             $env:PATH = $realPath
+            cmd /c mklink /J "$t\junction" "$t\victim" | Out-Null
+            $env:PATH = "$t\junction;$realPath"
+            Probe 'E junction PATH entry -> clone' $rev "$t\victim" @()
+            $env:PATH = $realPath; cmd /c rmdir "$t\junction"
+            Probe 'F availability cwd=C:\ , normal PATH' $rev 'C:\' @('--repo', "$t\victim")
           }

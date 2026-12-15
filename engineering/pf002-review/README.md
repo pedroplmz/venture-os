@@ -23,3 +23,7 @@ Run the matrix: `python3 -I probe_spawn.py <path/to/relay.py>` (Linux, needs `gi
 | Windows, committed `git.exe` in a clone (private run 49599236757) | A, cwd = clone: RAN on `5caebea`, absent on `606a082`. B, clean control: absent on both |
 | **Remaining gap** | An absolute PATH entry that points at the checkout (directly or through a symlink) still runs the committed `git` on Linux and Windows. SECURITY.md's "never run" overstates the fix |
 | Test quality | The POSIX end-to-end test discards the validate result (only checks the sentinel); duplicate `import os` |
+
+## Fix candidate `21d0058a69bb41c25525fa148a0af588ad788c09`, 2026-12-15
+
+Linux: 29/29 (3.12.3, 3.13), demo and benchmark exit 0, spawn matrix 0 failures. A committed `git` doesn't run via `''`, `.`, an absolute entry equal to the clone, a symlink to the clone, or `--repo` from a parent directory. **Regression:** with cwd=`/`, cwd=`~` (Git only in `~/.local/bin`) or cwd=`/usr`, a normal PATH gives `Git not found in a trusted absolute PATH entry`, because every entry under cwd is skipped. Windows not run on this SHA; the probe now includes junction (E) and `cwd=C:\` availability (F) cases for the next one. PR #31 comment 7743405029.
