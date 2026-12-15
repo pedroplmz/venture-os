@@ -9,11 +9,11 @@ git fetch origin && git switch ops/o001-assignment-ledger && git pull --ff-only
 python3 ops/ledger.py check && python3 ops/ledger.py board
 ```
 
-Then read `AGENTS.md`, the latest `ops/DECISION-*.md`, and only the assignment records you will touch. Open PRs and branch heads are claims until re-run at an exact SHA.
+Then read `AGENTS.md`, `ops/NORTH-STAR.md`, the latest `ops/DECISION-*.md`, and only the assignment records you will touch. Open PRs and branch heads are claims until re-run at an exact SHA.
 
 ## 2. Select an assignment
 
-Work only on a record whose `owner` is you and whose `status` is `active`, `review` or `queued`. On your own `blocked` record you may also do acceptance items that no listed blocker gates. Record them as evidence, and leave the status alone until the blockers clear. If none of these apply, take nothing. Never pick up an `unassigned` record yourself: ownership moves only by a ledger commit from Dot or Pedro, or by a decision file.
+Work only on a record whose `owner` is you and whose `status` is `active`, `review` or `queued`. On your own `blocked` record you may also do acceptance items that no listed blocker gates. Record them as evidence, and leave the status alone until the blockers clear. Among eligible records, take first the one that moves a `ops/NORTH-STAR.md` metric (M1–M4) soonest; security fixes and founder requests come before that. If none of these apply, take nothing. Never pick up an `unassigned` record yourself: ownership moves only by a ledger commit from Dot or Pedro, or by a decision file.
 
 ## 3. Claim engineering ownership
 
