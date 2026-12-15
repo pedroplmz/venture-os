@@ -15,16 +15,21 @@
     "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
     "The v0.2 wheel gets the same probes once Codex transfers the RC"
   ],
-  "next_action": "Wait for the relay.py fix SHA; rerun probe_spawn.py, the unit suite and the Windows probe; post the verdict on PR #31",
+  "next_action": "Rerun Linux matrix, absolute-PATH/symlink cases and the Windows probe on the next fix SHA; post the verdict on PR #31",
   "blockers": [
-    "Fix for PF-SA-002 not written yet (relay.py window owner)"
+    "Fix SHA after 606a082 needed: checkout/cwd location check for the resolved Git, plus asserted end-to-end test (relay.py writer)"
   ],
   "evidence": [
     {
       "date": "2026-12-15",
       "claim": "Review evidence and HOLD posted",
       "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7741810766"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "606a082 verified: Linux 29/29 (Python 3.12.3/3.13, Git 2.43.0), Windows suite OK with the end-to-end test skipped (3.12/3.14), spawn matrix 0 failures; the committed-git attack runs on 5caebea and not on 606a082 on both OSes. Open: an absolute PATH entry pointing at the checkout (direct or symlink) still runs it on Linux and Windows; the POSIX end-to-end test ignores the validate result",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7743357888; private run https://github.com/pedroplmz/venture-os/actions/runs/49599236757; claude/pf-win-exe-probe 6cdc1af"
     }
   ],
-  "updated": "2026-12-15T16:40:00Z"
+  "updated": "2026-12-15T17:30:00Z"
 }
