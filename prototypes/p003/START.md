@@ -1,6 +1,10 @@
 # Open Ledgerdesk locally
 
-Extract the whole ZIP. Open a terminal in the folder containing this file.
+Extract the whole ZIP. On Windows with Python 3.9+ available as `python`,
+double-click **Open Ledgerdesk.cmd**. Keep the terminal open while working.
+The browser opens on a free local port. Press Ctrl+C when finished.
+
+For manual startup, open a terminal in the folder containing this file.
 With Python 3.9 or newer, run:
 
 - Windows: `py -3 prototypes/p003/workspace_server.py`

@@ -21,6 +21,7 @@ def build(destination):
     files.extend(sorted((ROOT / 'samples/routing').glob('*.csv')))
     files.extend(sorted((ROOT / 'evidence').glob('*.png')))
     with ZipFile(destination, 'w', compression=ZIP_DEFLATED) as bundle:
+        bundle.write(ROOT / 'Open Ledgerdesk.cmd', 'Open Ledgerdesk.cmd')
         for path in files:
             bundle.write(path, 'START.md' if path == ROOT / 'START.md' else Path('prototypes') / path.relative_to(PROTOTYPES))
 

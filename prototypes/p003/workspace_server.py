@@ -71,8 +71,23 @@ class Handler(P002Handler):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=8766)
-    with ThreadingHTTPServer(('127.0.0.1', parser.parse_args().port), Handler) as server:
-        print(f'Open http://127.0.0.1:{server.server_port} • Ctrl+C to stop', flush=True)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--open-browser', action='store_true')
+    mode.add_argument('--check', action='store_true', help='Check local startup and exit')
+    args = parser.parse_args()
+    with ThreadingHTTPServer(('127.0.0.1', args.port), Handler) as server:
+        url = f'http://127.0.0.1:{server.server_port}/'
+        if args.check:
+            for path, _ in ASSETS.values():
+                if not (ROOT / path).is_file():
+                    parser.error(f'Missing asset: {path}')
+            print(f'Ready {url}')
+            sys.exit(0)
+        print(f'Open {url} - Ctrl+C to stop', flush=True)
+        if args.open_browser:
+            import webbrowser
+            if not webbrowser.open(url):
+                print('Open the address above in your browser.')
         try:
             server.serve_forever()
         except KeyboardInterrupt:
