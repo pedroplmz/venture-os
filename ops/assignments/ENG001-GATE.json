@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "branch": "claude/tender-hamilton-j05dlp",
   "base": "60f4af2271d924be7ef18db5c03b8124439ee482",
   "scope": [
@@ -16,9 +16,10 @@
   ],
   "acceptance": [
     "Independent rerun of tools/verify.py at the PR head passes",
-    "Founder merge decision"
+    "Founder merge decision",
+    "Follow-up only if a release gate needs it: fail on dirty tree, pin revision before tests, treat all-skipped suites as failure"
   ],
-  "next_action": "Founder reviews PR #32; author session should drop the duplicate traffic snapshot or point it at OSS001-LEDGER",
+  "next_action": "",
   "blockers": [],
   "evidence": [
     {
@@ -30,7 +31,12 @@
       "date": "2026-12-15",
       "claim": "GitHub Actions verify job success at 7898f4f",
       "source": "https://github.com/pedroplmz/venture-os/actions/runs/49565108142/job/152615057387"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "PR #32 merged to main at cf3f6d5 by pedroplmz 14:47Z; main Verify run success",
+      "source": "https://github.com/pedroplmz/venture-os/actions/runs/49567260235"
     }
   ],
-  "updated": "2026-12-15T14:50:00Z"
+  "updated": "2026-12-15T14:55:00Z"
 }
