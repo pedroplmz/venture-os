@@ -74,6 +74,7 @@ const keyTickets = Object.create(null);
 const ready = Object.create(null);
 let epoch = 0;
 let sampleTicket = 0;
+let sampleLoaded = false;
 let analysisTicket = 0;
 let profilePayload;
 const percent = ratio => (ratio * 100).toFixed(1).replace(/\.0$/, "") + "%";
@@ -123,6 +124,19 @@ async function post(path, payload) {
   return body;
 }
 
+function clearSources(keepInput) {
+  for (const role of roles) {
+    readTickets[role]++;
+    assigned[role] = role;
+    delete rawHeaders[role];
+    delete fieldMaps[role];
+    delete files[role];
+    delete fileNames[role];
+    if (role !== keepInput) $(role).value = "";
+    $(role + "-state").textContent = "Awaiting file";
+  }
+}
+
 for (const role of roles) {
   readTickets[role] = 0;
   const card = element("div", null, "card");
@@ -139,6 +153,10 @@ for (const role of roles) {
   $("uploads").append(card);
   input.addEventListener("change", async () => {
     sampleTicket++;
+    if (sampleLoaded) {
+      clearSources(role);
+      sampleLoaded = false;
+    }
     const ticket = ++readTickets[role];
     delete files[role];
     delete rawHeaders[role];
@@ -176,21 +194,14 @@ for (const role of roles) {
 }
 $("sample").onclick = async () => {
   const ticket = ++sampleTicket;
-  for (const role of roles) {
-    readTickets[role]++;
-    assigned[role] = role;
-    delete rawHeaders[role];
-    delete fieldMaps[role];
-    delete files[role];
-    $(role).value = "";
-    $(role + "-state").textContent = "Awaiting file";
-  }
+  clearSources();
+  sampleLoaded = false;
   resetProfile();
   renderMapping();
   message("Loading synthetic files…");
   try {
     const contents = await Promise.all(roles.map(async role => {
-      const response = await fetch("/samples/" + role + ".csv");
+      const response = await fetch("/samples/routing/" + role + ".csv");
       if (!response.ok) throw Error("Could not load the " + role + " sample.");
       const csv = await response.text();
       return {csv,headers:(await post("/headers",{csv})).headers};
@@ -204,7 +215,8 @@ $("sample").onclick = async () => {
     });
     updateProfileButton();
     renderMapping();
-    message("Sample files ready. Choose Profile datasets.");
+    sampleLoaded = true;
+    await profileSources(true);
   } catch (error) { if (ticket === sampleTicket) message(error.message, true); }
 };
 function disclosure(title, className) {
@@ -259,7 +271,7 @@ function updateConfirm() {
   $("confirm").disabled = !downstream.every(role => ready[role]);
   $("investigate").disabled = $("confirm").disabled || !$("confirm").checked;
 }
-function renderRelationships({profiles,suggestions}) {
+function renderRelationships({profiles,suggestions}, useSampleKeys) {
   $("key-hint").textContent = "Suggestions favor exact overlap on both sides and distinct shared values. Review each pair or select other columns, then confirm.";
   for (const role of downstream) {
     keyTickets[role] = 0;
@@ -268,8 +280,8 @@ function renderRelationships({profiles,suggestions}) {
     const best = options[0];
     box.append(element("h3","Invoices → " + names[role]));
     const selectors = element("div",null,"pair");
-    selectors.append(selectColumn("Invoice column",profiles.invoices.headers,role+"-left",best?.left),
-                     selectColumn(names[role]+" column",profiles[role].headers,role+"-right",best?.right));
+    selectors.append(selectColumn("Invoice column",profiles.invoices.headers,role+"-left",useSampleKeys ? "invoice_id" : best?.left),
+                     selectColumn(names[role]+" column",profiles[role].headers,role+"-right",useSampleKeys ? "invoice_ref" : best?.right));
     const evidence = element("div");
     evidence.id = role + "-evidence";
     box.append(selectors,evidence);
@@ -309,7 +321,7 @@ function renderRelationships({profiles,suggestions}) {
   $("approval").hidden = false;
   updateConfirm();
 }
-$("profile").onclick = async () => {
+async function profileSources(useSampleKeys) {
   resetProfile();
   const generation = epoch;
   $("profile").disabled = true;
@@ -319,13 +331,14 @@ $("profile").onclick = async () => {
     if (generation !== epoch) return;
     profilePayload = payload;
     renderProfiles(payload.profiles);
-    renderRelationships(payload);
+    renderRelationships(payload, useSampleKeys);
     step("profile-panel");
     message("Profile complete. Inspect column quality and confirm the two matching keys.");
-    $("profile-panel").scrollIntoView();
+    $(useSampleKeys ? "key-panel" : "profile-panel").scrollIntoView();
   } catch (error) { if (generation === epoch) message(error.message,true); }
   finally { if (generation === epoch) updateProfileButton(); }
-};
+}
+$("profile").onclick = () => profileSources(false);
 $("confirm").addEventListener("change", () => {
   if (!$("confirm").checked) resetFindings();
   updateConfirm();

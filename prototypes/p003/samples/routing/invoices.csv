@@ -1,0 +1,6 @@
+invoice_id,amount,currency,payment_scope
+A,100,USD,complete
+B,100,USD,complete
+C,100,USD,partial
+D,100,USD,complete
+E,100,USD,complete

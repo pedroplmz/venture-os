@@ -17,10 +17,12 @@ def build(destination):
         'batch.py', 'dev/request.json', 'web/index.html', 'web/style.css', 'web/app.js',
         'samples/invoices.csv', 'samples/payments.csv', 'samples/events.csv',
     ))
+    files.append(ROOT / 'START.md')
+    files.extend(sorted((ROOT / 'samples/routing').glob('*.csv')))
     files.extend(sorted((ROOT / 'evidence').glob('*.png')))
     with ZipFile(destination, 'w', compression=ZIP_DEFLATED) as bundle:
         for path in files:
-            bundle.write(path, Path('prototypes') / path.relative_to(PROTOTYPES))
+            bundle.write(path, 'START.md' if path == ROOT / 'START.md' else Path('prototypes') / path.relative_to(PROTOTYPES))
 
 
 if __name__ == '__main__':

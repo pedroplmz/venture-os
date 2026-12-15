@@ -1,0 +1,8 @@
+invoice_ref,payment_id,amount,currency
+A,p1,60,USD
+B,p2,112,USD
+C,p3,70,USD
+D,p4,60,EUR
+E,p5,100,USD
+X,p6,25,USD
+A,p1,60,USD
