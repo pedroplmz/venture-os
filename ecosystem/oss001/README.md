@@ -43,9 +43,9 @@ Observation time (UTC): 2026-12-15T13:41:53.108Z
 
 ## Capacity eligibility
 
-- [Claude for Open Source terms](https://www.anthropic.com/claude-for-oss-terms): no qualifying impact route verified. Account age and all evidence period checks separate from asset activity. Count only official categories and exact denominators, not discovery metrics.
+- [Claude for Open Source terms](https://www.anthropic.com/claude-for-oss-terms): no qualifying impact route verified. Checked 2026-12-15: `pedroplmz` meets the two-year account-age requirement (account confirmed as existing June 3, 2023 using GitHub-issued account evidence reviewed privately). The [public MIT v0.1.0 release](https://github.com/pedroplmz/patchferry/releases/tag/v0.1.0) is recent public OSS activity, not downstream impact. Count only official categories and exact denominators, not discovery metrics.
 - [Codex for Open Source](https://developers.openai.com/community/codex-for-oss): no eligible sustained use or independently verified ecosystem impact established.
-- [Qoder Developer Pass](https://docs.qoder.com/events/opensource): discretionary smaller-tool route exists; applicant GitHub age, recent eligible activity, supported personal account and founder approval still need confirmation before any complete application.
+- [Qoder Developer Pass](https://docs.qoder.com/events/opensource): checked 2026-12-15. Two-year GitHub age confirmed; the dated MIT release is recent activity evidence. The smaller-tool manual review route is not verified qualification. Supported personal Qoder account, sufficient maintenance evidence and founder approval remain outstanding. For a free account, the month starts at award; align any eventual application with a ready work queue.
 - Save new program rows with official URL, checked date, applicant criterion, evidence IDs, unknowns, and whether substantive impact is verified. Any purchase, card requirement, outside communication, submission, or public change stays gated.
 
 Record new evidence by date and exact source. Only a verified measured zero is entered as zero; unobserved or unmeasurable metrics are unverified/unknown. No artificial traffic, downloads, synthetic users, flags to inflate telemetry, bounty swarms, bots, or automated installations.
