@@ -23,16 +23,21 @@
       "date": "2026-12-15",
       "claim": "Cold-start agent with no conversation context recovered owners, blockers, PF002-P1 state and the three pending approvals from PROCEDURES.md section 1 alone; it found the stale OPS001 next_action and the blocked-record gap in section 2, both fixed",
       "source": "Claude Code subagent run, 2026-12-15, ledger at b4c5539"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Founder approved the merge in the Claude Code local session; PR #31 merged into main with a merge commit. ops/o001-assignment-ledger stays the working ledger branch and PR #31 comments stay the cross-provider channel",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31, main 9e6832a"
     }
   ],
-  "updated": "2026-12-15T18:00:00Z",
+  "updated": "2026-12-15T17:00:00Z",
   "id": "OPS001",
   "title": "Machine-checked assignment ledger replacing prose handoffs",
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "scope": [
     "ops/"
   ],
-  "next_action": "Founder reviews draft PR #31 incl. PROCEDURES.md and ROLES.md; merge of ops/ to main needs Pedro"
+  "next_action": "-"
 }
