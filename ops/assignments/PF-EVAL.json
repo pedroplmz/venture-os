@@ -1,0 +1,27 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T16:30:00Z",
+  "repo": "pedroplmz/venture-os",
+  "id": "PF-EVAL",
+  "title": "PatchFerry real-handoff evaluation: does it beat a plain handoff note on Venture's own Claude Code / Codex handoffs?",
+  "owner": "Muse",
+  "status": "queued",
+  "scope": [
+    "research/pf-eval/"
+  ],
+  "acceptance": [
+    "Problem dossier passes the admission gates before any harness code",
+    "Candidate SHA, harness and scorer pinned and committed before evaluation",
+    "At least 12 genuinely recorded, sanitized Venture handoffs chosen by a written selection rule that includes failed handoffs; internal use labeled internal; sealed holdout of 4",
+    "Screening pilot shows the arms can be told apart (no ceiling) before the full run; otherwise stop and record",
+    "Arms with matched context and budget: strong structured manual note, git format-patch plus note, PatchFerry",
+    "Measures: correct revision or recovery, remaining acceptance criteria, time including prep and review, false acceptance, failure cases; no token-saving claim without metering",
+    "Success margin and reversal rule predeclared; scoring by someone other than the harness author; Claude Code reruns from the committed SHA",
+    "If real handoffs or the candidate are unavailable, record the block; no synthetic data presented as real"
+  ],
+  "next_action": "Muse writes the problem dossier and predeclared margin; Pedro relays it; Claude Code checks it against the gates. Checkpoint 2026-12-29"
+}

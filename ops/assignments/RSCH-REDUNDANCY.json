@@ -1,0 +1,26 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Loop and duplicate tool-call guards already ship in open-source agent runtimes (OpenClaw loop detection, zeptoclaw loop_guard, atomcode-core loop_guard)",
+      "source": "https://docs.openclaw.ai/tools/loop-detection"
+    }
+  ],
+  "updated": "2026-12-15T16:00:00Z",
+  "repo": "pedroplmz/venture-os",
+  "id": "RSCH-REDUNDANCY",
+  "title": "Deterministic redundancy guards for tool calls (proposed cycle 8 direction)",
+  "owner": "unassigned",
+  "status": "archived",
+  "scope": [
+    "research/redundancy-guards/"
+  ],
+  "acceptance": [
+    "Not started: fails the existing-alternatives gate"
+  ],
+  "next_action": ""
+}

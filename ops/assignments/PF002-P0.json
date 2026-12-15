@@ -55,7 +55,7 @@
       "source": "audit thread session_013wDukh5ryJP3vJqp3L4D8C; python3.12 -B -m unittest discover; /tmp probe"
     }
   ],
-  "updated": "2026-12-15T16:40:00Z",
+  "updated": "2026-12-15T16:50:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
@@ -63,8 +63,7 @@
   "status": "blocked",
   "scope": [
     "test_hardening.py",
-    "relay.py",
-    ".github/workflows/"
+    "relay.py"
   ],
-  "next_action": "Add CI matrix job on ubuntu:24.04 container (Git 2.43.0) plus macOS and Python 3.13 to PR #1; then independent review of 28d9aaf and founder merge"
+  "next_action": "Claude Code (Windows): add --no-show-signature on the history call and an unsigned-commit control test on claude/pf002-p0-filter-cases; docs, CI matrix and subprocess inventory moved to PF002-GATES"
 }
