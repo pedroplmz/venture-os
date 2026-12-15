@@ -11,3 +11,15 @@ Private. Not for the public patchferry repository until the fix and advisory are
 | **PF-SA-002: Git executable resolved from the current directory** | **Open.** Windows (Python 3.12.10 and 3.14.10, Git 2.56.1): a `git.exe` committed to a cloned repo runs when relay is invoked from inside the clone. `NoDefaultCurrentDirectoryInExePath=1` prevents it, and `shutil.which` does not. Linux: same result with an empty or `.` PATH entry; a normal PATH is a clean control. Private Actions run 49587942416 (workflow saved here as `pf-win-exe-probe.yml`) |
 
 Run the matrix: `python3 -I probe_spawn.py <path/to/relay.py>` (Linux, needs `git` and `script`). Exit 0 means no sentinel ran, every validation returned the correct result, and every positive control fired.
+
+## Fix candidate `606a08211f3bd5a003cdf01722cac0b0d73507d3` (private `pf-private/v0.1.1-rc`), 2026-12-15
+
+| Check | Result |
+|---|---|
+| Unit suite, Linux (Python 3.12.3 and 3.13, Git 2.43.0) | 29/29; demo and benchmark exit 0 |
+| Unit suite, Windows (Python 3.12 and 3.14, Git 2.56.1) | OK, 1 skipped: the end-to-end committed-git test is POSIX-only |
+| `probe_spawn.py` | 0 failures |
+| Linux, committed `git` in a clone, run from inside it | `''` and `.` PATH entries: RAN on `5caebea`, absent on `606a082`. A normal PATH and a relative `sub` entry: absent on both |
+| Windows, committed `git.exe` in a clone (private run 49599236757) | A, cwd = clone: RAN on `5caebea`, absent on `606a082`. B, clean control: absent on both |
+| **Remaining gap** | An absolute PATH entry that points at the checkout (directly or through a symlink) still runs the committed `git` on Linux and Windows. SECURITY.md's "never run" overstates the fix |
+| Test quality | The POSIX end-to-end test discards the validate result (only checks the sentinel); duplicate `import os` |

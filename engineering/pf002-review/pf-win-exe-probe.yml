@@ -1,4 +1,4 @@
-# Temporary private probe (Claude, PF002 independent review). Delete after use.
+# Temporary private probe (Claude, PF002-REVIEW). Removed after use.
 name: pf-win-exe-probe
 on:
   push:
@@ -16,38 +16,44 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: 606a08211f3bd5a003cdf01722cac0b0d73507d3
+          path: fix
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           repository: pedroplmz/patchferry
-          ref: a030de6d8917e1dc490d5f45fc818a9003a7b2fe
-          path: pf
+          ref: 5caebead7485257790074a15a75b2cf267e836c8
+          path: old
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: ${{ matrix.python }}
+      - name: unit suite at 606a082
+        working-directory: fix
+        run: python -B -m unittest -v 2>&1 | Select-String -Pattern 'skipped|^Ran|^OK|FAILED|PF-SA|absolute|resolve|find_git'
       - shell: powershell
         run: |
           $ErrorActionPreference = 'Continue'
-          $t = $env:RUNNER_TEMP; $pf = "$env:GITHUB_WORKSPACE\pf"; $s = "$t\sentinel.txt"
+          $t = $env:RUNNER_TEMP; $s = "$t\sentinel.txt"; New-Item -ItemType Directory "$t\bin" | Out-Null
           $src = "public static class P { public static int Main(string[] a){ System.IO.File.AppendAllText(@`"$s`", `"ran `" + string.Join(`" `", a) + `"\n`"); return 1; } }"
-          Add-Type -TypeDefinition $src -OutputAssembly "$t\git.exe" -OutputType ConsoleApplication
-          git --version; python --version; (Get-Command git).Source
+          Add-Type -TypeDefinition $src -OutputAssembly "$t\bin\git.exe" -OutputType ConsoleApplication
+          git --version; python --version
           New-Item -ItemType Directory "$t\origin" | Out-Null; Set-Location "$t\origin"
           git init -q; git config user.name s; git config user.email s@example.invalid
-          Copy-Item "$t\git.exe" .\git.exe; git add git.exe; git commit -qm fixture
+          Copy-Item "$t\bin\git.exe" .\git.exe; git add git.exe; git commit -qm fixture
           Set-Location $t; git clone -q origin victim
-          function Probe($label, $where, $extra) {
+          $realPath = $env:PATH
+          function Probe($label, $rev, $where, $extra) {
             Remove-Item $s -ErrorAction SilentlyContinue
             Push-Location $where
-            $out = & python -B "$pf\relay.py" @extra validate "$pf\sample-checkpoint.json" 2>&1
-            $code = $LASTEXITCODE
-            Pop-Location
-            $hit = Test-Path $s
-            "RESULT $label exit=$code sentinel_ran=$hit out=$out"
-            if ($hit) { "  sentinel: " + (Get-Content $s -Raw) }
+            $out = & python -B "$env:GITHUB_WORKSPACE\$rev\relay.py" @extra validate "$env:GITHUB_WORKSPACE\$rev\sample-checkpoint.json" 2>&1
+            $code = $LASTEXITCODE; Pop-Location
+            "RESULT $rev | $label | exit=$code sentinel_ran=$(Test-Path $s) out=$out"
           }
-          Probe 'A cwd=clone, default --repo' "$t\victim" @()
-          Probe 'B control cwd=parent, --repo victim' $t @('--repo', "$t\victim")
-          $env:NoDefaultCurrentDirectoryInExePath = '1'
-          Probe 'C cwd=clone, NoDefaultCurrentDirectoryInExePath=1' "$t\victim" @()
-          Remove-Item Env:NoDefaultCurrentDirectoryInExePath
-          Set-Location "$t\victim"
-          python -c "import shutil,os;print('WHICH default', shutil.which('git'));print('WHICH path=PATH', shutil.which('git', path=os.environ['PATH']))"
+          foreach ($rev in 'old','fix') {
+            Probe 'A cwd=clone, default --repo' $rev "$t\victim" @()
+            Probe 'B control cwd=clean parent, --repo victim' $rev $t @('--repo', "$t\victim")
+            $env:PATH = "$t\victim;$realPath"
+            Probe 'D absolute PATH entry = clone dir' $rev "$t\victim" @()
+            $env:PATH = $realPath
+          }
