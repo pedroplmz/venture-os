@@ -161,7 +161,7 @@ def run(a):
             elif a.op == "resume":
                 verified = validate(cp,a.repo)
                 nxt = verified["next"]
-                argv = ["python3", nxt["path"]] if nxt and nxt["kind"] == "test" else None
+                argv = [sys.executable, nxt["path"]] if nxt and nxt["kind"] == "test" else None
                 return dict(verified,generation=gen,status=status,checkpointed_at=updated,next_argv=argv)
             else:
                 replacement=validate(read_checkpoint(a.checkpoint),a.repo)

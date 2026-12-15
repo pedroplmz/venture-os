@@ -56,3 +56,9 @@ trusted local checkouts; Git validation is a point-in-time check. No shared
 network filesystem, silent takeover, automatic checkout, or uncommitted work
 recovery. Keep secrets and private datasets out of both checkpoint and queue.
 This is not wired into Codex or any real provider.
+
+On Windows use `python -B -m unittest -v test_relay` and `python -B demo.py`.
+The fixture writes LF bytes with checkout-local Git settings and synthetic
+commit identities. Resume suggests the current interpreter on the receiving
+machine. The demo checks that exact argv before representing the interpreter
+as python3 in the portable comparison. Keep machine-specific argv local.

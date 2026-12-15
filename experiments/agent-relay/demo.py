@@ -41,16 +41,18 @@ if __name__ == '__main__':
         def score(message):
             return [head in message, "python3 app/test_calc.py" in message,
                     "negative=fail" in message]
-        git(self.root,"clone","-q","--no-local",str(a),str(b))
+        git(self.root,"clone","-q","--no-local","-c","core.autocrlf=false",str(a),str(b))
+        git(b, "config", "user.name", "Synthetic")
+        git(b, "config", "user.email", "synthetic@example.invalid")
         self.repo=b
         started=time.perf_counter()
         self.call("claim","I001","b",2)
         brief=self.call("resume","I001","b",3)
         lookup_ms=(time.perf_counter()-started)*1000
         assert brief["head"]==git(b,"rev-parse","HEAD")
-        assert brief["next_argv"]==["python3","app/test_calc.py"]
+        assert brief["next_argv"]==command
         assert brief["pending"]==["negative"] and brief["tests"]["negative"]=="fail"
-        report=brief["head"]+" "+" ".join(brief["next_argv"])+" negative="+brief["tests"]["negative"]
+        report=brief["head"]+" "+"python3 "+brief["next_argv"][1]+" negative="+brief["tests"]["negative"]
         replay=subprocess.run(command,cwd=b,capture_output=True,text=True,env=env)
         assert replay.returncode==1 and "test_negative" in replay.stderr
         final=commit(b,"app/core.py","def total(a, b):\n    if min(a,b) < 0:\n        raise ValueError('negative input')\n    return a + b\n")

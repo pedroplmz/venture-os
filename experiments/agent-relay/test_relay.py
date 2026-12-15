@@ -17,7 +17,7 @@ def git(repo, *args):
 def commit(repo, path, content):
     name = repo / path
     name.parent.mkdir(parents=True, exist_ok=True)
-    name.write_text(content)
+    name.write_bytes(content.encode("utf-8"))
     git(repo, "add", "--", path)
     git(repo, "commit", "-qm", path)
     return git(repo, "rev-parse", "HEAD")
@@ -32,6 +32,7 @@ class Fixture(unittest.TestCase):
         git(self.repo, "init", "-q", "-b", "relay-demo")
         git(self.repo, "config", "user.name", "Synthetic")
         git(self.repo, "config", "user.email", "synthetic@example.invalid")
+        git(self.repo, "config", "core.autocrlf", "false")
         base = commit(self.repo, "app/core.py", "x = 0\n")
         head = commit(self.repo, "app/core.py", "x = 1\n")
         self.payload = dict(version=1, task="I001", owner="a", branch="relay-demo",
@@ -141,6 +142,12 @@ class Fixture(unittest.TestCase):
         self.assertIn("branch",self.call("claim","I001","b",2,ok=False))
         git(self.repo,"switch","-q","relay-demo")
         self.assertEqual(self.call("claim","I001","b",2)["generation"],3)
+
+    def test_resume_suggests_current_interpreter(self):
+        cp = dict(self.payload, next={"kind": "test", "path": "app/core.py"})
+        self.call("init", "--allow", "a", "--require", "unit", checkpoint=cp)
+        brief = self.call("resume", "I001", "a", 1)
+        self.assertEqual(brief["next_argv"], [sys.executable, "app/core.py"])
 
     def test_test_action_requires_tracked_python_file(self):
         cp=dict(self.payload,next={"kind":"test","path":"app/missing.py"})
