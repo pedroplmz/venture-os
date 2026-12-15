@@ -1,0 +1,16 @@
+ok   baseline-unsigned                      validate_exit=0 correct_result=True sentinel_ran=False positive_control=- 
+ok   baseline-gpg-signed                    validate_exit=0 correct_result=True sentinel_ran=False positive_control=- 
+ok   gpg.program                            validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   gpg.ssh.program                        validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   gpg.x509.program                       validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   diff.external                          validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   textconv                               validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   diff.command                           validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   core.pager                             validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   pager.log                              validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   core.fsmonitor                         validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+ok   core.hooksPath                         validate_exit=0 correct_result=True sentinel_ran=False positive_control=- 
+ok   core.sshCommand+askPass+credential     validate_exit=0 correct_result=True sentinel_ran=False positive_control=- 
+ok   core.alternateRefsCommand              validate_exit=0 correct_result=True sentinel_ran=False positive_control=- 
+ok   include.path->showSignature            validate_exit=0 correct_result=True sentinel_ran=False positive_control=fires 
+FAILURES 0
