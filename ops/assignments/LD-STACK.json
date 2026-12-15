@@ -12,9 +12,14 @@
       "date": "2026-12-15",
       "claim": "At e8cdf91: P001 3/3, P002 9/9, P003 48 tests OK (1 skipped), Python 3.13, stripped env",
       "source": "Claude Code audit run"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent review (Claude Code venture-reviewer, not the author) of 60f4af2..e8cdf91: APPROVE WITH NITS. 48 tests OK, 0 skipped, Python 3.14.4 Windows, detached worktree. Loopback bind, Host check, same-origin JSON POST, exact-match ASSETS (no traversal), text-only report export, no-causation wording and synthetic-only data verified. Test gaps shown by mutation: binding 0.0.0.0 at workspace_server.py:79 and dropping --port 0 from 'Open Ledgerdesk.cmd':5 both left 48/48 green (Ready URL is hard-coded at :80). Also: tests/report.test.cjs not in README gate (not run, no Node); START.md:13/README.md:9 still cite fixed port 8766; .cmd has mixed EOL. Not verified: report.test.cjs, Playwright scripts, evidence PNGs, Python 3.9.",
+      "source": "python -B -m unittest discover -s prototypes/p003/tests @ e8cdf91054f054cd8a0e4322a65ed75894c2c23c"
     }
   ],
-  "updated": "2026-12-15T15:00:00Z",
+  "updated": "2026-12-15T16:10:00Z",
   "id": "LD-STACK",
   "title": "Ledgerdesk P003 workspace, first-run demo, Windows launch and evidence report (PRs #18, #23, #27, #28)",
   "repo": "pedroplmz/venture-os",
@@ -23,5 +28,5 @@
   "scope": [
     "prototypes/p003/"
   ],
-  "next_action": "Independent reviewer (not the author) reviews the stack tip; then founder merge decision"
+  "next_action": "Founder merge decision on the stack (independent review done: approve with nits); Codex may optionally close the two mutation-shown test gaps before merge"
 }
