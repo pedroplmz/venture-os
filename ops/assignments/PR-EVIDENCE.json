@@ -1,0 +1,21 @@
+{
+  "issue": 29,
+  "owner": "unassigned",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T17:00:00Z",
+  "id": "PR-EVIDENCE",
+  "title": "pr-evidence: attach revision-bound test evidence to pull requests (North Star M1 + M3)",
+  "repo": "pedroplmz/venture-os",
+  "scope": [
+    "products/pr-evidence/"
+  ],
+  "acceptance": [
+    "Shares the failfirst/PatchFerry engine",
+    "Named outside user within 60 days of release or archived"
+  ],
+  "next_action": "Start after failfirst design note; counts toward the two-active-products cap"
+}

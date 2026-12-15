@@ -1,0 +1,21 @@
+{
+  "issue": 29,
+  "owner": "unassigned",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T17:00:00Z",
+  "id": "FAILFIRST",
+  "title": "failfirst: prove a test fails before the fix and passes after (North Star M1 + M3)",
+  "repo": "pedroplmz/venture-os",
+  "scope": [
+    "products/failfirst/"
+  ],
+  "acceptance": [
+    "Built on the PatchFerry engine; red/green proof on exact revisions",
+    "Named outside user within 60 days of release or archived"
+  ],
+  "next_action": "Start after v0.1.1 is tagged; design note first under products/failfirst/"
+}
