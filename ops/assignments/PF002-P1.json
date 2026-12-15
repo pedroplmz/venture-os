@@ -1,0 +1,27 @@
+{
+  "issue": 30,
+  "branch": null,
+  "base": null,
+  "acceptance": [
+    "Wheel builds and installs in a clean venv; `patchferry` entry point runs the demo",
+    "Fresh agent goes from install to completed demo in under 2 minutes, measured",
+    "PyPI name availability verified before any publication request"
+  ],
+  "blockers": [
+    "Private v0.2 release candidate exists per OSS001 ledger but its writer, location and SHA are not recorded anywhere reachable"
+  ],
+  "evidence": [],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "PF002-P1",
+  "title": "PatchFerry installable package, console entry point and portable skill",
+  "repo": "pedroplmz/patchferry",
+  "owner": "unassigned",
+  "status": "blocked",
+  "scope": [
+    "pyproject.toml",
+    "relay.py",
+    "README.md",
+    "skills/"
+  ],
+  "next_action": "Dot names the private v0.2 RC writer and its branch/SHA, or records that work stopped so ownership can move"
+}

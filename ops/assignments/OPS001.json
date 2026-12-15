@@ -1,0 +1,22 @@
+{
+  "issue": 20,
+  "branch": "ops/o001-assignment-ledger",
+  "base": "60f4af2271d924be7ef18db5c03b8124439ee482",
+  "acceptance": [
+    "15 ledger tests pass",
+    "Ledger seeded from the 2026-12-15 audit",
+    "Founder approves push"
+  ],
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "OPS001",
+  "title": "Machine-checked assignment ledger replacing prose handoffs",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "review",
+  "scope": [
+    "ops/"
+  ],
+  "next_action": "Founder approves pushing the branch and opening a draft PR"
+}

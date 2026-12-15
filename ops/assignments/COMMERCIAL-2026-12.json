@@ -1,0 +1,25 @@
+{
+  "issue": 6,
+  "branch": null,
+  "base": null,
+  "acceptance": [],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Commercial work suspended by A001 on 2026-12-14; branches 4-14 commits behind main",
+      "source": "https://github.com/pedroplmz/venture-os/issues/20"
+    }
+  ],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "COMMERCIAL-2026-12",
+  "title": "Commercial and discovery PRs #2, #7, #12, #13, #14 and validation issues #6, #8-#11",
+  "repo": "pedroplmz/venture-os",
+  "owner": "unassigned",
+  "status": "archived",
+  "scope": [
+    "secret/",
+    "portfolio/"
+  ],
+  "next_action": ""
+}

@@ -1,0 +1,21 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "acceptance": [
+    "Predeclared protocol with strong probabilistic baselines and matched service levels",
+    "Continue-or-archive decision recorded after one run"
+  ],
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "FCST001",
+  "title": "Decision-aware intermittent-demand forecasting: one bounded public-data experiment",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Muse",
+  "status": "queued",
+  "scope": [
+    "research/fcst001/"
+  ],
+  "next_action": "Muse commits the protocol and data source before running; artifacts land under research/fcst001/"
+}

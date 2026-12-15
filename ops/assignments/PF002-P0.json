@@ -1,0 +1,36 @@
+{
+  "issue": 30,
+  "branch": null,
+  "base": "0add752c972b35275048b1eba7634d01eda2a530",
+  "acceptance": [
+    "Muse's original failing output reproduced, or ruled out on the same Git/Python versions with raw output",
+    "CI runs the suite on a real Git 2.43.0 (ubuntu:24.04 container) plus macOS and Python 3.13",
+    "Extra filter cases: mixed case, subsection, multiple values, include.path, worktree config, sentinel proves no filter ran"
+  ],
+  "blockers": [
+    "Muse's raw Linux failure output (stdout, stderr, exit code, env) not supplied"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Not reproduced: 20/20 tests pass at 0add752 on Ubuntu 24.04.5, Python 3.12.3, Git 2.43.0 (stripped env and inherited env); demo and benchmark exit 0",
+      "source": "Claude Code audit run, thread 'Audit Venture OS and set strategy'"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Public CI green at 0add752 (ubuntu/windows, Python 3.12/3.14)",
+      "source": "https://github.com/pedroplmz/patchferry/actions/runs/49463300337"
+    }
+  ],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "PF002-P0",
+  "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "blocked",
+  "scope": [
+    "test_hardening.py",
+    ".github/workflows/"
+  ],
+  "next_action": "Get Muse's raw failing output; if none by the next weekly review, close P0 as not reproduced and ship the CI matrix patch"
+}

@@ -1,0 +1,27 @@
+{
+  "issue": 20,
+  "branch": "local/ld-report",
+  "base": "60f4af2271d924be7ef18db5c03b8124439ee482",
+  "acceptance": [
+    "Independent review of the 4-PR stack at e8cdf91",
+    "Founder decides merge order or squash of the stack"
+  ],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "At e8cdf91: P001 3/3, P002 9/9, P003 48 tests OK (1 skipped), Python 3.13, stripped env",
+      "source": "Claude Code audit run"
+    }
+  ],
+  "updated": "2026-12-15T15:00:00Z",
+  "id": "LD-STACK",
+  "title": "Ledgerdesk P003 workspace, first-run demo, Windows launch and evidence report (PRs #18, #23, #27, #28)",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Codex",
+  "status": "review",
+  "scope": [
+    "prototypes/p003/"
+  ],
+  "next_action": "Independent reviewer (not the author) reviews the stack tip; then founder merge decision"
+}
