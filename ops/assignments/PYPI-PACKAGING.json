@@ -8,13 +8,15 @@
   "branch": "claude/pypi-packaging",
   "base": "a030de6d8917e1dc490d5f45fc818a9003a7b2fe",
   "scope": [
+    ".github/workflows/publish.yml",
     "pyproject.toml",
-    ".github/workflows/publish.yml"
+    "src/patchferry/"
   ],
   "acceptance": [
     "Wheel maps relay.py into a patchferry package at build time without editing relay.py",
     "Clean-venv install runs the demo",
-    "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes"
+    "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes",
+    "PR 3 merged before the v0.1.1 tag; publish.yml refuses tags that differ from relay.py --version"
   ],
   "next_action": "Adoption thread builds pyproject and publish.yml; upload waits for the v0.1.1 tag",
   "blockers": [],
@@ -23,7 +25,12 @@
       "date": "2026-12-15",
       "claim": "Pedro approved PyPI publishing",
       "source": "adoption thread message 2026-12-15T18:14:28Z"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Draft patchferry PR 3 at 04460af on release/v0.1.1-gates: pyproject.toml, src/patchferry shim, publish.yml (environment pypi auto-created on first run)",
+      "source": "https://github.com/pedroplmz/patchferry/pull/3"
     }
   ],
-  "updated": "2026-12-15T18:20:00Z"
+  "updated": "2026-12-15T18:25:00Z"
 }

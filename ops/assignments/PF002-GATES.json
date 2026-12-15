@@ -20,7 +20,7 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "Pedro assigned the cwd-equality fix for the 21d0058 availability regression to the cloud review session (session_013wDukiCmUGJvSinaNSKsHs), which is now the sole writer of relay.py and test_hardening.py on venture-os pf-private/v0.1.1-rc until it hands back (PR #31 comment 7745136185). Because that session wrote the fix, independent review moves to the MD/CTO session and ChatGPT",
+  "next_action": "After PF002-REVIEW + ChatGPT pass at 2e855af: publish 2e855af to release/v0.1.1-gates, merge PYPI-PACKAGING PR 3 into it, public CI green incl. macOS, merge to main, tag v0.1.1 on that merge commit, release notes",
   "blockers": [],
   "evidence": [
     {
@@ -59,5 +59,5 @@
       "source": "venture-os branch pf-private/v0.1.1-rc @ 21d0058a69bb41c25525fa148a0af588ad788c09"
     }
   ],
-  "updated": "2026-12-15T18:15:36Z"
+  "updated": "2026-12-15T18:25:00Z"
 }
