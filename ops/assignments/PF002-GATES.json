@@ -8,10 +8,12 @@
   "branch": "release/v0.1.1-gates",
   "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
   "scope": [
-    "SECURITY.md",
-    "README.md",
+    ".github/workflows/",
     "CHANGELOG.md",
-    ".github/workflows/"
+    "README.md",
+    "SECURITY.md",
+    "relay.py",
+    "test_hardening.py"
   ],
   "acceptance": [
     "SECURITY.md and README state the trusted-local-checkout boundary and list every git call with its program-spawning controls",
@@ -42,6 +44,11 @@
       "date": "2026-12-15",
       "claim": "PF-SA-002 reproduced: Windows (Git 2.56.1, Python 3.12.10 and 3.14.10) at a030de6, a committed git.exe in a cloned repo runs with relay's full argv when relay is invoked from inside the clone; NoDefaultCurrentDirectoryInExePath=1 prevents it; shutil.which returns .\\git.EXE. Linux at 5caebea: PATH with an empty or '.' entry runs a committed git; a normal PATH does not",
       "source": "private Actions run https://github.com/pedroplmz/venture-os/actions/runs/49587942416; local Linux probe"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "5caebea adds --no-show-signature on the history call (sentinel absent with the wrapper override removed), unsigned-history control with .git/config unchanged, README boundary wording; 27/27 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0",
+      "source": "pedroplmz/patchferry 5caebea; python3.12 -B -m unittest discover"
     }
   ],
   "updated": "2026-12-15T16:40:00Z"

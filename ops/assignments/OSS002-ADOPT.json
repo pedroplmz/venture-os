@@ -5,8 +5,14 @@
     "LangGraph example shells out to the CLI, tested in a clean venv"
   ],
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T16:30:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Draft PR pedroplmz/patchferry#2 at 0ae8dd5 (stacked on a030de6): docs/agent-quickstart.md and examples/langgraph/; 26 unittest OK; LangGraph example exit 0 with langgraph 1.3.3; quickstart reproduced in a scratch repo; Windows/macOS example unverified",
+      "source": "adoption thread report, https://github.com/pedroplmz/patchferry/pull/2"
+    }
+  ],
+  "updated": "2026-12-15T16:40:00Z",
   "id": "OSS002-ADOPT",
   "title": "Agent quickstart docs and LangGraph example for first outside users (adoption thread)",
   "repo": "pedroplmz/patchferry",
@@ -16,7 +22,9 @@
   "base": "0add752c972b35275048b1eba7634d01eda2a530",
   "scope": [
     "docs/",
-    "examples/"
+    "examples/",
+    "CONTRIBUTING.md",
+    ".github/ISSUE_TEMPLATE/"
   ],
-  "next_action": "Adoption thread writes docs/ and examples/; does not touch relay.py, README.md, pyproject.toml, skills/ or CI"
+  "next_action": "After v0.1.1 tag: CONTRIBUTING, issue templates and 5 good-first-issues filed in pedroplmz/patchferry (own repo, real tasks only)"
 }
