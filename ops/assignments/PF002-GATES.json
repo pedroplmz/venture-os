@@ -20,7 +20,7 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "PF002-REVIEW reruns probe_spawn.py, the unit suite and the Windows probe on 606a082 (private branch venture-os pf-private/v0.1.1-rc); ChatGPT reviews; then push to patchferry release/v0.1.1-gates, merge to main, tag v0.1.1 and publish release notes the same hour",
+  "next_action": "Independent rerun (PF002-REVIEW: probe_spawn.py + Windows git.exe probe) and ChatGPT review at 21d0058; private matrix run in venture-os Actions; then publish, merge, tag v0.1.1",
   "blockers": [],
   "evidence": [
     {
@@ -52,7 +52,12 @@
       "date": "2026-12-15",
       "claim": "MD/CTO confirms PF-SA-002 hold. Fix 606a082: find_git() resolves Git from absolute PATH entries only (git.exe/git.com on Windows) and every call uses that absolute path. New tests fail on 5caebea (sentinel ran with '' and '.' PATH entries) and pass on 606a082; 29/29 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0. Fix kept on a private branch until release",
       "source": "venture-os branch pf-private/v0.1.1-rc @ 606a08211f3bd5a003cdf01722cac0b0d73507d3"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "21d0058 answers ChatGPT HOLD 7741930033: find_git rejects PATH entries (and real candidate paths) inside the checkout or cwd, links followed, normcase on Windows; e2e asserts exit 0 + expected head with a positive control; demo/benchmark/test helper use the resolver; SECURITY.md states the trusted-PATH assumption. 29/29 on Python 3.12.3 and 3.13 (Git 2.43.0); new tests fail against 606a082's resolver (5 failures) and pass at 21d0058; demo and benchmark exit 0",
+      "source": "venture-os branch pf-private/v0.1.1-rc @ 21d0058a69bb41c25525fa148a0af588ad788c09"
     }
   ],
-  "updated": "2026-12-15T16:55:00Z"
+  "updated": "2026-12-15T17:30:00Z"
 }
