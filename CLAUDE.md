@@ -20,6 +20,8 @@ Read on demand, not every session: `secret/THESIS.md`, `secret/WORKFLOW.md`, the
 python3 tools/verify.py > verify.json   # exit 0 required; commit first so dirty=false
 ```
 
+CI runs the same gate on every pull request (`.github/workflows/verify.yml`).
+
 Report, in this order: branch, exact revision, `verify.json` status and per-suite counts, files changed, commands run, limitations, blockers, approval needed, next action. Mark anything not reproduced as reported, not verified. Internal runs, clones and installs are QA, never adoption.
 
 ## Limits

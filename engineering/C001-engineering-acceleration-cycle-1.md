@@ -63,7 +63,7 @@ Problem measured during reconciliation: the repo has no automated gate (0 workfl
 - Tests: 12 behavioral tests against temporary Git repos. Each was seen failing first, and the zero-test guard was checked by a deliberate mutation. They pass on 3.11, 3.12 and 3.13. The source parses as Python 3.9 syntax, but 3.9 was not run.
 - Independent review: a separate reviewer agent confirmed four false-green cases and one crash in `a512f03`. All five are fixed with regression tests: files named `test_*.py` that unittest silently skips (e.g. `test_b-c.py`); a suite with no unittest summary counted as passed; a `Ran N tests` line printed by a test overriding the real count; nested package suites running twice; and non-UTF-8 locale crashes. Still open: package test directories that use relative imports always fail (no false pass), and file names are matched case-sensitively.
 
-Not done: a GitHub Actions workflow. It would use private-repo Actions minutes, so it needs founder approval under the no-spending rule. A one-job workflow that runs `python tools/verify.py` is ready to add once approved.
+CI: the founder approved a GitHub Actions workflow on 2026-12-15. `.github/workflows/verify.yml` runs `python -B tools/verify.py` in one Ubuntu job on Python 3.12, with a 10-minute timeout. It triggers on pull requests and on pushes to `main`. A newer run for the same PR cancels the older one. Actions are pinned to the SHAs PatchFerry uses: checkout v4.4.0 and setup-python v5.6.0. Permissions are read-only, with no persisted credentials.
 
 ## 5. OSS001 distribution and adoption
 
@@ -79,6 +79,5 @@ Not done: a GitHub Actions workflow. It would use private-repo Actions minutes, 
 | Codex | Push the PatchFerry 0.2 RC (`fc70dabe…`) to a private branch so Claude can review it independently | none (internal) |
 | Codex | Optional v0.1.x: Python version guard; quiet demo output | none |
 | Dot | Move the traffic snapshot into the OSS001 ledger; record views/clones as measured zero for 12-02..12-14 | none |
-| Founder | Approve or decline a one-job GitHub Actions workflow running `tools/verify.py` (uses private Actions minutes) | **required** |
 | Founder | Review this branch's draft PR | **required** |
 | Claude | When the RC is available: run the wheel, CLI and skill onboarding review in a fresh environment | — |
