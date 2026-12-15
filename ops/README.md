@@ -12,6 +12,8 @@ One JSON file per assignment in `ops/assignments/`. This replaces long prose iss
 
 Agents without repository access (Muse, ChatGPT, Grok) hand results to Pedro, who pastes them into the issue; Dot or Claude Code then records the evidence here. This is the only remaining manual relay.
 
+Runnable procedures (load, select, claim, delegate, checkpoint, verify, transfer, recover): `ops/PROCEDURES.md`. Subagent roles: `ops/ROLES.md`.
+
 ## Where the ledger lives
 
 Until Pedro approves merging `ops/` to `main`, the canonical copy is branch `ops/o001-assignment-ledger`. Ledger-only commits there need no further approval. Anything outside `ops/` follows the normal branch and PR rules in `AGENTS.md`.

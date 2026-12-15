@@ -1,6 +1,6 @@
 {
   "issue": 30,
-  "branch": null,
+  "branch": "claude/pf002-p0-filter-cases",
   "base": "0add752c972b35275048b1eba7634d01eda2a530",
   "acceptance": [
     "Muse's original failing output reproduced, or ruled out on the same Git/Python versions with raw output",
@@ -20,9 +20,19 @@
       "date": "2026-12-15",
       "claim": "Public CI green at 0add752 (ubuntu/windows, Python 3.12/3.14)",
       "source": "https://github.com/pedroplmz/patchferry/actions/runs/49463300337"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Acceptance item 3 done locally: filter tests for mixed case, dotted subsection, multiple values, include.path, worktree config, and a sentinel proving no filter runs (control shows git status does run it). 25/25 pass, demo and benchmark exit 0 on Windows 11, Python 3.14.4, Git 2.56.1. Unpushed: patchferry is public",
+      "source": "pedroplmz/patchferry local commits ff90677b7d2ca148dde6ca738cc4c602520f4363, c446a8aac58226712870c17c96f9f752a209b1fa (base 0add752)"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent reviewer subagent (not the author): approve with nits. 7 guard mutations each killed by the intended test; every rejection carried the filter message, not an unrelated error. Linux (Git 2.43.0 / Python 3.12) not run, because neither WSL nor Docker is available. The weak-assertion nit was fixed in c446a8a",
+      "source": "Claude Code venture-reviewer run on ff90677, 2026-12-15"
     }
   ],
-  "updated": "2026-12-15T15:00:00Z",
+  "updated": "2026-12-15T18:30:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
@@ -32,5 +42,5 @@
     "test_hardening.py",
     ".github/workflows/"
   ],
-  "next_action": "Get Muse's raw failing output; if none by the next weekly review, close P0 as not reproduced and ship the CI matrix patch"
+  "next_action": "Founder OK to push claude/pf002-p0-filter-cases to patchferry and open a PR; CI matrix item still waits for the weekly review (Muse's raw output)"
 }

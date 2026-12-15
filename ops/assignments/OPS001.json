@@ -5,11 +5,27 @@
   "acceptance": [
     "15 ledger tests pass",
     "Ledger seeded from the 2026-12-15 audit",
-    "Founder approves push"
+    "Founder approves push (done: draft PR #31 open at b4c5539)"
   ],
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T15:00:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Draft PR #31 head is b4c5539b6b8054c4571dc33b18274b86619ec099, identical to the ledger branch",
+      "source": "git ls-remote origin refs/pull/31/head"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "ledger check ok (9 assignments, no writer conflicts), 15/15 ledger tests pass, regenerated board identical to BOARD.md; Windows 11, Python 3.14.4, Git 2.56.1",
+      "source": "python3 ops/ledger.py check; python3 -B -m unittest discover -s ops/tests; python3 ops/ledger.py board | diff - ops/BOARD.md"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Cold-start agent with no conversation context recovered owners, blockers, PF002-P1 state and the three pending approvals from PROCEDURES.md section 1 alone; it found the stale OPS001 next_action and the blocked-record gap in section 2, both fixed",
+      "source": "Claude Code subagent run, 2026-12-15, ledger at b4c5539"
+    }
+  ],
+  "updated": "2026-12-15T18:00:00Z",
   "id": "OPS001",
   "title": "Machine-checked assignment ledger replacing prose handoffs",
   "repo": "pedroplmz/venture-os",
@@ -18,5 +34,5 @@
   "scope": [
     "ops/"
   ],
-  "next_action": "Founder approves pushing the branch and opening a draft PR"
+  "next_action": "Founder reviews draft PR #31 incl. PROCEDURES.md and ROLES.md; merge of ops/ to main needs Pedro"
 }
