@@ -1,0 +1,29 @@
+{
+  "id": "PYPI-PACKAGING",
+  "title": "PyPI packaging and tag-triggered Trusted Publishing for PatchFerry 0.1.1 (North Star M1)",
+  "issue": 30,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "active",
+  "branch": "claude/pypi-packaging",
+  "base": "a030de6d8917e1dc490d5f45fc818a9003a7b2fe",
+  "scope": [
+    "pyproject.toml",
+    ".github/workflows/publish.yml"
+  ],
+  "acceptance": [
+    "Wheel maps relay.py into a patchferry package at build time without editing relay.py",
+    "Clean-venv install runs the demo",
+    "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes"
+  ],
+  "next_action": "Adoption thread builds pyproject and publish.yml; upload waits for the v0.1.1 tag",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Pedro approved PyPI publishing",
+      "source": "adoption thread message 2026-12-15T18:14:28Z"
+    }
+  ],
+  "updated": "2026-12-15T18:20:00Z"
+}

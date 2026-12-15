@@ -22,16 +22,20 @@
       "date": "2026-12-15",
       "claim": "Finding for the v0.2 writer (relay.py, predates v0.2): validate runs a repo-configured gpg.program when log.showSignature=true and HEAD has a gpgsig header (reproduced, rc=0, sentinel written). Likely via the git log call after check_worktree. Fix: -c log.showSignature=false on that call, or reject gpg.*/log.showsignature keys. Re-check in the RC before release",
       "source": "Claude Code venture-reviewer run against 0add752 relay.py, 2026-12-15"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "pyproject.toml and PyPI publishing moved to PYPI-PACKAGING (v0.1.1 from the tag); Codex's v0.2 RC may replace that pyproject when it surfaces",
+      "source": "Pedro's approval of PyPI publishing, 2026-12-15 18:14 UTC (adoption thread)"
     }
   ],
-  "updated": "2026-12-15T16:30:00Z",
+  "updated": "2026-12-15T18:20:00Z",
   "id": "PF002-P1",
   "title": "PatchFerry installable package, console entry point and portable skill",
   "repo": "pedroplmz/patchferry",
   "owner": "Codex",
   "status": "blocked",
   "scope": [
-    "pyproject.toml",
     "relay.py",
     "README.md",
     "skills/"
