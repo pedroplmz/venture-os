@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "repository": "pedroplmz/patchferry",
+  "status": "reported_from_authenticated_read",
+  "observation_date_utc": "2026-12-15",
+  "captured_at": null,
+  "window": "github_trailing_14_days_as_reported",
+  "views": {
+    "count": 0,
+    "uniques": 0,
+    "series": null
+  },
+  "clones": {
+    "count": 0,
+    "uniques": 0,
+    "series": null
+  },
+  "source": "https://github.com/pedroplmz/venture-os/blob/ops/o001-assignment-ledger/ops/assignments/OSS001-LEDGER.json",
+  "limitations": "Copied from the canonical assignment's authenticated-source evidence. Exact capture timestamp and original daily response bodies were not supplied. Not independently re-queried by Dot. No inferred daily buckets, installs, or registry downloads."
+}
