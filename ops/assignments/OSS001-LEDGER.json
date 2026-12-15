@@ -11,9 +11,14 @@
       "date": "2026-12-15",
       "claim": "patchferry traffic API readable: views 0 (0 unique), clones 0 (0 unique), 1 star, 0 forks; repo created 2026-12-15T04:24Z",
       "source": "GET repos/pedroplmz/patchferry/traffic/views and /traffic/clones"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Preserved 0 views/0 unique and 0 clones/0 unique as reported window totals from the authenticated read in this assignment. No raw per-day rows, exact capture time or independent Dot read.",
+      "source": "https://github.com/pedroplmz/venture-os/blob/ecosystem/oss001-adoption-ledger/ecosystem/oss001/traffic/patchferry/2026-12-15-summary.json"
     }
   ],
-  "updated": "2026-12-15T15:00:00Z",
+  "updated": "2026-12-15T16:21:24.638Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",
@@ -22,5 +27,5 @@
   "scope": [
     "ecosystem/oss001/"
   ],
-  "next_action": "Record first traffic snapshot (views 0/0, clones 0/0 read via authenticated API on 2026-12-15)"
+  "next_action": "On next authorized maintainer read, preserve the raw daily views and clones arrays with UTC timestamp in ecosystem/oss001. Do not reconstruct buckets from totals."
 }

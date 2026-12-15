@@ -1,0 +1,23 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T16:30:00Z",
+  "repo": "pedroplmz/venture-os",
+  "id": "RSCH-GATES",
+  "title": "Research admission gates and experiment audit protocol",
+  "owner": "Claude Code",
+  "status": "queued",
+  "scope": [
+    "research/README.md",
+    "research/DOSSIER-TEMPLATE.md"
+  ],
+  "acceptance": [
+    "research/README.md states the revised admission gates, the audit rules and the 2026-12-29 checkpoint criteria from DECISION-research-2026-12-15 (revision 2)",
+    "Bounded discovery rule recorded: one desk-only dossier at a time, only when PF-EVAL is blocked or capacity is idle, no implementation",
+    "Every later research evidence entry links a committed harness SHA and a Claude Code rerun command"
+  ],
+  "next_action": "After Pedro approves, commit the gates on a branch off main and open a draft PR"
+}

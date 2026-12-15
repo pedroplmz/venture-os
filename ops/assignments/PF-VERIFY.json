@@ -1,0 +1,20 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T16:00:00Z",
+  "repo": "pedroplmz/patchferry",
+  "id": "PF-VERIFY",
+  "title": "PatchFerry receiver re-runs the sender's declared check in a clean copy (salvaged from the repro checker)",
+  "owner": "unassigned",
+  "status": "queued",
+  "scope": [
+    "verify/"
+  ],
+  "acceptance": [
+    "Admitted only after v0.2 is on PyPI and at least one external user or PF-EVAL shows false 'tests pass' claims in real handoffs"
+  ],
+  "next_action": "Wait for PF002-P1 release and PF-EVAL result"
+}

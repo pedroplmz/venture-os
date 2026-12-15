@@ -1,0 +1,31 @@
+{
+  "id": "PF002-GATES",
+  "title": "PatchFerry v0.1.1 release gates: trust-boundary docs, subprocess inventory, CI on real Git 2.43 and macOS, changelog security note",
+  "issue": 30,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "review",
+  "branch": "release/v0.1.1-gates",
+  "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
+  "scope": [
+    "SECURITY.md",
+    "README.md",
+    "CHANGELOG.md",
+    ".github/workflows/"
+  ],
+  "acceptance": [
+    "SECURITY.md and README state the trusted-local-checkout boundary and list every git call with its program-spawning controls",
+    "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
+    "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
+  ],
+  "next_action": "Merge P0 (28d9aaf) + gates (a030de6) to patchferry main, tag v0.1.1 and publish release notes; blocked until Pedro approves main merges (auto mode)",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Gates branch a030de6 CI green: 9 matrix jobs (ubuntu/windows/macos x Python 3.12/3.13/3.14) and minimum-git job on ubuntu:24.04 (Git 2.43.0)",
+      "source": "https://github.com/pedroplmz/patchferry/actions/runs/49586364297"
+    }
+  ],
+  "updated": "2026-12-15T16:30:00Z"
+}

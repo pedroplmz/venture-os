@@ -1,0 +1,20 @@
+{
+  "issue": 29,
+  "acceptance": [
+    "Keeps downloads, views, clones, dependents, external contributors and Pedro's upstream PR count separate; unknown is never zero"
+  ],
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T16:30:00Z",
+  "id": "OSS002-EVIDENCE",
+  "title": "Read-only eligibility and adoption snapshot script and evidence log (adoption thread)",
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "active",
+  "branch": "claude/project-thread-up7aru",
+  "base": "9e6832a1f5f802f5aa9bf96692d967b0744d459f",
+  "scope": [
+    "ecosystem/oss002/"
+  ],
+  "next_action": "Adoption thread builds the snapshot tool; Dot's ecosystem/oss001/ stays untouched"
+}

@@ -1,0 +1,37 @@
+{
+  "issue": null,
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Handoff relay and skill gating hit ceiling in every arm (20/20, 30/30, three gating rounds); tasks never discriminated, so results are uninformative, not negative",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): PORTFOLIO.md"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Oracle-free experiment scores defects against spec_expected(), which returns the implementation's own output; no comparison with Hypothesis or mutmut",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): oracle_free_experiment.py lines 39-43"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Repro checker v1 PASS for assurance-kernel was vacuous: hash e3b0c44298fc is SHA-256 of empty output. v2 fixed it, but the packaged test does not assert nondeterministic/failing fixtures fail, and reprotest (Debian, PyPI) already covers the job",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): logs/repro-checker.log; repro-checker-example/test_repro_checker.py"
+    }
+  ],
+  "updated": "2026-12-15T16:30:00Z",
+  "repo": "pedroplmz/venture-os",
+  "id": "RSCH-C7",
+  "title": "Close cycle 1-7 implementations without a user (handoff relay, oracle-free tests, standalone repro checker, standalone assurance kernel); skill gating paused as inconclusive",
+  "owner": "Claude Code",
+  "status": "done",
+  "scope": [
+    "research/archive/"
+  ],
+  "acceptance": [
+    "Each direction's result recorded with its exact status: handoff and skill gating inconclusive at ceiling (skill gating paused, not disproved); oracle-free claim withdrawn for an invalid scorer; repro checker superseded by reprotest",
+    "Reopening any of them needs a dossier with tasks shown to discriminate"
+  ],
+  "next_action": ""
+}

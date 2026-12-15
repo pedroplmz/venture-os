@@ -2,20 +2,36 @@
   "issue": null,
   "branch": null,
   "base": null,
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Public-data run (UCI Online Retail, 80 intermittent SKUs): decision-aware selection (B) never beat accuracy selection (A) at any service factor; hypothesis archived by Muse",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): logs/forecasting-public.log"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Protocol deviation: arms C and D ignore the service factor, so the 'matched sweep' is not matched and 'bootstrap LTD strongest' is unsupported (at z=2.33, A equals C on fill and cost with 17% less inventory). Archive stands; no rerun",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): forecasting_public.py lines 98 and 105"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Generic simulator duplicates stockpyl/inventorize/stockcast; no Venture user for forecasting. Direction closed, not paused",
+      "source": "research-engine-cycle7.zip (uploaded to the project 2026-12-15): PORTFOLIO.md"
+    }
+  ],
+  "updated": "2026-12-15T16:00:00Z",
+  "repo": "pedroplmz/venture-os",
+  "id": "FCST001",
+  "title": "Decision-aware intermittent-demand forecasting: one bounded public-data experiment",
+  "owner": "Muse",
+  "status": "done",
+  "scope": [
+    "research/fcst001/"
+  ],
   "acceptance": [
     "Predeclared protocol with strong probabilistic baselines and matched service levels",
     "Continue-or-archive decision recorded after one run"
   ],
-  "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T15:00:00Z",
-  "id": "FCST001",
-  "title": "Decision-aware intermittent-demand forecasting: one bounded public-data experiment",
-  "repo": "pedroplmz/venture-os",
-  "owner": "Muse",
-  "status": "queued",
-  "scope": [
-    "research/fcst001/"
-  ],
-  "next_action": "Muse commits the protocol and data source before running; artifacts land under research/fcst001/"
+  "next_action": ""
 }
