@@ -20,10 +20,10 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "Cloud review session handed relay.py and test_hardening.py back (PR #31 handback comment). Candidate 6090dbd (= 2e855af + cwd-equality fix 0149e68 + macOS test fix). Needs independent review by the MD/CTO session and ChatGPT, since the cloud session wrote the fix; macOS 3.12/3.14 not acquired by private runners (capacity), 3.13 green. Then publish 6090dbd to release/v0.1.1-gates, public CI incl. macOS, merge, tag v0.1.1",
+  "next_action": "M3 trust. ChatGPT verdict received (source PASS). Remaining before disclosure: private macOS 3.12/3.14 green (rerun queued) and an independent Windows targeted probe at 6090dbd from a non-author session (requested of the local Windows session). Then PYPI-PACKAGING rebases onto 6090dbd, publish 6090dbd to release/v0.1.1-gates, merge, tag v0.1.1 with notes the same hour",
   "blockers": [
-    "ChatGPT verdict at 6090dbd",
-    "macOS green at released tree (private queued; public CI fallback)"
+    "macOS 3.12/3.14 green at 6090dbd (private run 49617165709 attempt 2 queued)",
+    "independent Windows targeted git.exe probe at 6090dbd by a non-author (the author's 0149e68 probe job did not exit successfully)"
   ],
   "evidence": [
     {
@@ -65,7 +65,22 @@
       "date": "2026-12-15",
       "claim": "6090dbd: find_git skips PATH entries in the checkout subtree and an entry equal to cwd (not its descendants). Linux 31/31 on 3.12/3.13; committed-git cases absent; cwd=/, ~ with Git only in ~/.local/bin, and /usr reach real Git; four mutations each caught. Private matrix run 49617165709: minimum-git 2.43, ubuntu 3.12-3.14, windows 3.12-3.14, macos 3.13 green (31 tests); macos 3.12 cancelled (runner not acquired), 3.14 queued. Windows git.exe probe at 0149e68 (run 49613216826): A/D/E ran on 5caebea, absent on fix; F reaches real Git. Author: cloud session, not independent",
       "source": "venture-os pf-private/v0.1.1-rc @ 6090dbd312341c6ef96612d94d2cc35e97721b3d; https://github.com/pedroplmz/venture-os/actions/runs/49617165709; https://github.com/pedroplmz/venture-os/actions/runs/49613216826"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "ChatGPT independent review at 6090dbd: source PASS, publication HOLD on platform evidence (macOS 3.12/3.14, independent Windows targeted probe) and package provenance; accepts macOS harness diagnosis as reported",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7748759461"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Integrated tree 6090dbd + packaging 04460af merges cleanly (tree 5745861b49e146ae6d84ed02b7ea62b8e84105b1; adds only pyproject.toml, publish.yml, src/patchferry/). python -m build: wheel sha256 a1f61114…022e, sdist 0dcb5fea…45c6; wheel rebuilt from the sdist is byte-identical (a1f61114…022e). Shipped relay.py, __init__.py, __main__.py identical to the tree. Clean 3.12 venv, pip install --no-index --no-deps: patchferry --version and python -m patchferry --version print 0.1.1; 31/31 tests (test_hardening + test_relay) pass against the installed wheel's relay.py in 4.5s; tree unittest 31/31, demo.py done, benchmark relay 10/10 stale_rejected. Linux only, Python 3.12.3, Git 2.43.0, stripped env. Verifier: MD/CTO daily cycle (co-author of 606a082/21d0058, so not independent for those commits)",
+      "source": "git worktree --detach 6090dbd312341c6ef96612d94d2cc35e97721b3d + merge origin/claude/pypi-packaging 04460af29a6611a8abf399a16400330739429177; python3.12 -m build; env -i PATH=/usr/bin:/bin python -B -m unittest"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Re-requested the two cancelled private macOS jobs (3.12, 3.14) of run 49617165709 at 6090dbd; attempt 2 queued",
+      "source": "POST repos/pedroplmz/venture-os/actions/runs/49617165709/rerun-failed-jobs"
     }
   ],
-  "updated": "2026-12-15T18:59:34Z"
+  "updated": "2026-12-16T10:05:00Z"
 }

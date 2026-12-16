@@ -1,6 +1,6 @@
 {
   "id": "PF002-REVIEW",
-  "title": "Independent security review of PatchFerry v0.1.1 and v0.2 candidates (separate session from the writers) \u2014 cloud session_013wDukiCmUGJvSinaNSKsHs",
+  "title": "Independent security review of PatchFerry v0.1.1 and v0.2 candidates (separate session from the writers) — cloud session_013wDukiCmUGJvSinaNSKsHs",
   "issue": 30,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
@@ -15,9 +15,9 @@
     "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
     "The v0.2 wheel gets the same probes once Codex transfers the RC"
   ],
-  "next_action": "Await independent verdicts on 6090dbd; then review the v0.2 RC once Codex transfers it",
+  "next_action": "M3 trust. 6090dbd verdicts are in; review the v0.2 RC once Codex transfers it to a shared private ref",
   "blockers": [
-    "Cloud session authored 6090dbd, so it cannot independently review it; independent rerun owed by the MD/CTO session and ChatGPT"
+    "v0.2 RC fc70dab not yet in any ref (PF002-P1)"
   ],
   "evidence": [
     {
@@ -39,7 +39,12 @@
       "date": "2026-12-15",
       "claim": "Wrote and handed back the cwd-equality fix 0149e68 + 6090dbd at Pedro's instruction; evidence recorded, temporary Windows probe workflow removed",
       "source": "claude/pf-win-exe-probe 097c5dd engineering/pf002-review/README.md"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Independent verdicts on 6090dbd received: MD/CTO Linux PASS (7745837817), ChatGPT source PASS with publication HOLD on platform evidence (7748759461)",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7748759461"
     }
   ],
-  "updated": "2026-12-15T18:59:34Z"
+  "updated": "2026-12-16T10:05:00Z"
 }

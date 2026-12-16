@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "Finish S1 on patchferry: PF002-P0 CI matrix, then v0.1.1 per the 2026-12-15 decision, then CONTRIBUTING/issue templates/good-first-issues and the OpenSSF Scorecard workflow",
+  "next_action": "S1: v0.1.1 waits only on platform evidence (PF002-GATES); then CONTRIBUTING/good-first-issues (OSS002-ADOPT) and the OpenSSF Scorecard workflow",
   "blockers": [],
   "evidence": [
     {
@@ -29,7 +29,12 @@
       "date": "2026-12-15",
       "claim": "North Star rule live for all agents: AGENTS.md and CLAUDE.md on main point to ops/NORTH-STAR.md; CLAUDE.md merge limits aligned with the standing decision. Merged on Pedro's explicit instruction; CI verify passed",
       "source": "https://github.com/pedroplmz/venture-os/pull/34, main 8ced612"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "main 880a353 (PR 33 merged): tools/verify.py pass, all suites (stripped env plus node). Ledger branch had diverged; merged main into it, no rebase",
+      "source": "venture-os main @ 880a353df11ec2f70e0f16c762bc9134a20d8519"
     }
   ],
-  "updated": "2026-12-15T17:45:00Z"
+  "updated": "2026-12-16T10:05:00Z"
 }

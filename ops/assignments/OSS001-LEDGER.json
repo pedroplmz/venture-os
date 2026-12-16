@@ -16,9 +16,19 @@
       "date": "2026-12-15",
       "claim": "Preserved 0 views/0 unique and 0 clones/0 unique as reported window totals from the authenticated read in this assignment. No raw per-day rows, exact capture time or independent Dot read.",
       "source": "https://github.com/pedroplmz/venture-os/blob/ecosystem/oss001-adoption-ledger/ecosystem/oss001/traffic/patchferry/2026-12-15-summary.json"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Traffic read at 2026-12-16T09:51:01Z (14-day window 2026-12-02..2026-12-15, daily buckets). Views: 0/0 every day 12-02..12-14; 2026-12-15 8 views, 2 unique. Clones: 0/0 every day 12-02..12-14; 2026-12-15 190 clones, 23 unique. 1 star (owner), 0 forks, 0 watchers. 2026-12-15 is the day Venture agents and CI cloned the repo heavily (10+ CI runs, review sessions), so these are presumed QA, not adoption; the external share is unknown, not zero. PyPI downloads: not published. Dependents: unknown",
+      "source": "GET repos/pedroplmz/patchferry/traffic/views and /traffic/clones at 2026-12-16T09:51:01Z (raw arrays reproduced in this claim); GET repos/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Owner branch head moved to 1f38b27 (Reconcile OSS001 traffic inventory with reported totals, 2026-12-16 05:03 UTC); not reviewed by this cycle",
+      "source": "venture-os ecosystem/oss001-adoption-ledger @ 1f38b27205582177788ede4f73e45a4a8bc827f5"
     }
   ],
-  "updated": "2026-12-15T16:21:24Z",
+  "updated": "2026-12-16T10:05:00Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",

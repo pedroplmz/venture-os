@@ -18,7 +18,7 @@
     "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes",
     "PR 3 merged before the v0.1.1 tag; publish.yml refuses tags that differ from relay.py --version"
   ],
-  "next_action": "Adoption thread builds pyproject and publish.yml; upload waits for the v0.1.1 tag",
+  "next_action": "M1 adoption. Rebase PR 3 onto 6090dbd when it is published, record tree and artifact digests (wheel a1f61114… expected from today's integrated build), then upload only from the v0.1.1 tag",
   "blockers": [],
   "evidence": [
     {
@@ -30,7 +30,12 @@
       "date": "2026-12-15",
       "claim": "Draft patchferry PR 3 at 04460af on release/v0.1.1-gates: pyproject.toml, src/patchferry shim, publish.yml (environment pypi auto-created on first run)",
       "source": "https://github.com/pedroplmz/patchferry/pull/3"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "QA (not owner work): 04460af merged onto 6090dbd builds; sdist->wheel rebuild byte-identical; installed CLI prints 0.1.1; 31/31 tests against installed relay.py. Owner still to rebase PR 3 onto the final candidate and archive digests",
+      "source": "see PF002-GATES evidence 2026-12-16; wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e"
     }
   ],
-  "updated": "2026-12-15T18:25:00Z"
+  "updated": "2026-12-16T10:05:00Z"
 }
