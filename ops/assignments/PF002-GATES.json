@@ -20,10 +20,9 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "M3 trust. ChatGPT verdict received (source PASS). Remaining before disclosure: private macOS 3.12/3.14 green (rerun queued) and an independent Windows targeted probe at 6090dbd from a non-author session (requested of the local Windows session). Then PYPI-PACKAGING rebases onto 6090dbd, publish 6090dbd to release/v0.1.1-gates, merge, tag v0.1.1 with notes the same hour",
+  "next_action": "M3 trust. Linux, macOS and Windows CI are green at 6090dbd and ChatGPT's source review passed. Last gate: a non-author Windows targeted probe (asked of the local Windows session). Then PYPI-PACKAGING rebases onto 6090dbd, publish 6090dbd to release/v0.1.1-gates, merge, tag v0.1.1 with notes the same hour",
   "blockers": [
-    "macOS 3.12/3.14 green at 6090dbd (private run 49617165709 attempt 2 queued)",
-    "independent Windows targeted git.exe probe at 6090dbd by a non-author (the author's 0149e68 probe job did not exit successfully)"
+    "independent Windows targeted git.exe probe at 6090dbd by a non-author session, with a successful job exit and explicit assertions"
   ],
   "evidence": [
     {
@@ -80,7 +79,12 @@
       "date": "2026-12-16",
       "claim": "Re-requested the two cancelled private macOS jobs (3.12, 3.14) of run 49617165709 at 6090dbd; attempt 2 queued",
       "source": "POST repos/pedroplmz/venture-os/actions/runs/49617165709/rerun-failed-jobs"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Private run 49617165709 attempt 2 at 6090dbd: macOS 3.12 and 3.14 green, 31 tests OK each (10.9s/10.6s); with attempt 1 the full matrix is green: minimum-git 2.43, ubuntu/windows/macos x 3.12-3.14",
+      "source": "https://github.com/pedroplmz/venture-os/actions/runs/49617165709 (jobs 153321900535, 153321900897)"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z"
+  "updated": "2026-12-16T10:10:00Z"
 }
