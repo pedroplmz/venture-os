@@ -31,6 +31,8 @@ Observation time (UTC): 2026-12-15T13:41:53.108Z
 
 ## Traffic preservation
 
+**Dec 16 UTC follow-up:** The [maintainer’s 09:51:01Z read](https://github.com/pedroplmz/venture-os/blob/ops/o001-assignment-ledger/ops/assignments/OSS001-LEDGER.json) reported a Dec 15 daily bucket of **8 views (2 unique)** and **190 clones (23 unique)** in the Dec 2–15 window. Internal QA occurred in that window; the external share is unknown. This is a dated transcription, not an archived response: original API arrays were not supplied, and the staged collector still emits totals only. Do not count this as adoption or use it to backfill daily rows.
+
 [GitHub traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository) retains 14 days. On the **first existing cycle per UTC day** when authorized traffic read access is actually available, save both daily UTC series as `traffic/<owner>-<repo>/<capture-UTC>.json` in this branch. Preserve the source window and UTC capture date, raw daily totals and uniques, and reported window totals. Mark the newest UTC bucket partial. Use the latest valid observation for each repo + metric + day when analyzing; never add overlapping snapshots or sum daily uniques to estimate distinct monthly visitors. An inaccessible endpoint is unknown, not zero; record gaps and do not backfill guesses. Do not add a secret, start billed infrastructure, open a new automation, or use public CI logs for private traffic. Authenticated maintainer exports from the [official read endpoints](https://docs.github.com/en/rest/metrics/traffic) are accepted as manual input. Do not paste credentials into chat or commit them.
 
 ## Weekly experiments (no public changes without approval)
