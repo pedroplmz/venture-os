@@ -1,0 +1,28 @@
+{
+  "id": "PF-RESUME",
+  "title": "PatchFerry resume: switch coding agents mid-task without losing work, re-checked on resume",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "skills/patchferry-resume/"
+  ],
+  "acceptance": [
+    "M1: install under 60s, demo under 2 min, works on Claude Code and Codex",
+    "Receiver re-runs recorded acceptance checks before continuing; mismatches are reported, not trusted",
+    "Reproducible comparison vs agent-handoff/AgentCarry with negative results"
+  ],
+  "next_action": "Start after the day-7 comparison against existing handoff tools",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Primary product in the joint strategy revision 2",
+      "source": "ops/STRATEGY-2026-12-17-joint.md revision 2 (branch claude/project-thread-uh8n8j)"
+    }
+  ],
+  "updated": "2026-12-17T16:30:00Z"
+}

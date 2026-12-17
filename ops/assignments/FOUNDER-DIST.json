@@ -1,0 +1,28 @@
+{
+  "id": "FOUNDER-DIST",
+  "title": "Founder time: 3 hours a week with developers who use two or more coding agents",
+  "owner": "Pedro",
+  "status": "queued",
+  "scope": [
+    "research/conversations/"
+  ],
+  "acceptance": [
+    "M1/M2: two conversations a week with exact words, current workaround, would they install or keep it",
+    "Agents prepare briefs, demos and drafts; Pedro sends every message",
+    "Internal or agent conversations never counted"
+  ],
+  "next_action": "Agents prepare the first two briefs once the resume prototype demo exists",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
+      "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    }
+  ],
+  "updated": "2026-12-17T16:30:00Z"
+}
