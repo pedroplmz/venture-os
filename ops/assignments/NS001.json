@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "S1: v0.1.1 waits only on platform evidence (PF002-GATES); then CONTRIBUTING/good-first-issues (OSS002-ADOPT) and the OpenSSF Scorecard workflow",
+  "next_action": "S1: finish CONTRIBUTING/good-first-issues (OSS002-ADOPT, PR 2 to main needs non-author review) and the OpenSSF Scorecard workflow. S2: PyPI part reached (0.1.1); Claude Code plugin/skill and MCP remain",
   "blockers": [],
   "evidence": [
     {
@@ -34,7 +34,12 @@
       "date": "2026-12-16",
       "claim": "main 880a353 (PR 33 merged): tools/verify.py pass, all suites (stripped env plus node). Ledger branch had diverged; merged main into it, no rebase",
       "source": "venture-os main @ 880a353df11ec2f70e0f16c762bc9134a20d8519"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "S2 partial: PyPI 0.1.1 live and independently verified. Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
+      "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z"
+  "updated": "2026-12-17T02:20:00Z"
 }

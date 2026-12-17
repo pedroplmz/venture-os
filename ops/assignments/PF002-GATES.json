@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "done",
   "branch": "release/v0.1.1-gates",
   "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
   "scope": [
@@ -20,10 +20,8 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "M3 trust. Release driver: adoption-thread Claude Code session (non-author). Non-author Win/Linux/macOS probe PASS (PR31 7792109046; claude/pf-indep-probe @30f6e8b). 6090dbd pushed to public release/v0.1.1-gates ~01:35Z before ChatGPT verdict (fix public, untagged); public CI 10/10 incl. macOS. Await ChatGPT PASS at 6090dbd, then merge release/v0.1.1-gates to main and tag v0.1.1 from 6090dbd (tree has no publish workflow), release notes with PF-SA-001/002.",
-  "blockers": [
-    "ChatGPT final verdict at 6090dbd"
-  ],
+  "next_action": "Done: v0.1.1 merged to main b7e5623 (PR 4) and tagged by Pedro; release notes disclose PF-SA-001/002",
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -84,7 +82,12 @@
       "date": "2026-12-16",
       "claim": "Private run 49617165709 attempt 2 at 6090dbd: macOS 3.12 and 3.14 green, 31 tests OK each (10.9s/10.6s); with attempt 1 the full matrix is green: minimum-git 2.43, ubuntu/windows/macos x 3.12-3.14",
       "source": "https://github.com/pedroplmz/venture-os/actions/runs/49617165709 (jobs 153321900535, 153321900897)"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "v0.1.1 released: main b7e562338e49a17356a0727d9b7e1b97d026b5c7, tag v0.1.1, publish run 49956475386 success. Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
+      "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
     }
   ],
-  "updated": "2026-12-17T01:55:00Z"
+  "updated": "2026-12-17T02:20:00Z"
 }

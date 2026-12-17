@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "blocked",
+  "status": "done",
   "branch": "claude/pypi-packaging",
   "base": "a030de6d8917e1dc490d5f45fc818a9003a7b2fe",
   "scope": [
@@ -18,11 +18,8 @@
     "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes",
     "PR 3 merged before the v0.1.1 tag; publish.yml refuses tags that differ from relay.py --version"
   ],
-  "next_action": "M1 adoption. Paused under Pedro's operating law (registry publish not delegated). publish.yml runs only when Pedro starts it (f91760f). PR 3 is NOT merged into release/v0.1.1-gates; v0.1.1 ships without PyPI. First PyPI version is 0.1.2, after an independent verifier checks the built artifact.",
-  "blockers": [
-    "Pedro starts publish.yml",
-    "independent artifact verifier for 0.1.2"
-  ],
+  "next_action": "Done: patchferry 0.1.1 on PyPI (PR 3 merged via PR 4 on Pedro's explicit publish approval). Next publish only when Pedro starts publish.yml",
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -38,7 +35,12 @@
       "date": "2026-12-16",
       "claim": "QA (not owner work): 04460af merged onto 6090dbd builds; sdist->wheel rebuild byte-identical; installed CLI prints 0.1.1; 31/31 tests against installed relay.py. Owner still to rebase PR 3 onto the final candidate and archive digests",
       "source": "see PF002-GATES evidence 2026-12-16; wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
+      "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
     }
   ],
-  "updated": "2026-12-17T01:55:00Z"
+  "updated": "2026-12-17T02:20:00Z"
 }
