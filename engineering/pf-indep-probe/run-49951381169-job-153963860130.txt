@@ -1,0 +1,48 @@
+0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 dist\patchferry-0.1.1.tar.gz
+7f24bb08739bdc24038f575c8165026f6f208143af07f70efec0714afa8b0698 dist\patchferry-0.1.1-py3-none-any.whl
+OK
+OK (skipped=1)
+Python 3.12.10
+RESULT old-5caebea | A  | cwd=clone, default --repo                  | ran=True  exit=2 reached=True
+RESULT old-5caebea | A0 | cwd=clone, empty PATH entry first          | ran=True  exit=2 reached=True
+RESULT old-5caebea | A1 | cwd=clone, '.' PATH entry first            | ran=True  exit=2 reached=True
+RESULT old-5caebea | A2 | cwd=clone/sub, default --repo              | ran=True  exit=2 reached=True
+RESULT old-5caebea | B  | control: cwd outside, normal PATH          | ran=False exit=2 reached=True
+RESULT old-5caebea | C  | PATH entry = clone/sub, cwd outside        | ran=True  exit=2 reached=True
+RESULT old-5caebea | D  | PATH entry = clone, cwd=clone              | ran=True  exit=2 reached=True
+RESULT old-5caebea | D2 | PATH entry = clone, cwd outside            | ran=True  exit=2 reached=True
+RESULT old-5caebea | E  | PATH entry = link->clone, cwd outside      | ran=True  exit=2 reached=True
+RESULT old-5caebea | E2 | PATH entry = link->clone, cwd=clone        | ran=True  exit=2 reached=True
+RESULT old-5caebea | F  | availability: cwd=filesystem root          | ran=False exit=2 reached=True
+RESULT old-5caebea | P  | positive control: fake git first in a trusted PATH entry | ran=True  exit=2 reached=-
+RESULT src-6090dbd | A  | cwd=clone, default --repo                  | ran=False exit=2 reached=True
+RESULT src-6090dbd | A0 | cwd=clone, empty PATH entry first          | ran=False exit=2 reached=True
+RESULT src-6090dbd | A1 | cwd=clone, '.' PATH entry first            | ran=False exit=2 reached=True
+RESULT src-6090dbd | A2 | cwd=clone/sub, default --repo              | ran=False exit=2 reached=True
+RESULT src-6090dbd | B  | control: cwd outside, normal PATH          | ran=False exit=2 reached=True
+RESULT src-6090dbd | C  | PATH entry = clone/sub, cwd outside        | ran=False exit=2 reached=True
+RESULT src-6090dbd | D  | PATH entry = clone, cwd=clone              | ran=False exit=2 reached=True
+RESULT src-6090dbd | D2 | PATH entry = clone, cwd outside            | ran=False exit=2 reached=True
+RESULT src-6090dbd | E  | PATH entry = link->clone, cwd outside      | ran=False exit=2 reached=True
+RESULT src-6090dbd | E2 | PATH entry = link->clone, cwd=clone        | ran=False exit=2 reached=True
+RESULT src-6090dbd | F  | availability: cwd=filesystem root          | ran=False exit=2 reached=True
+RESULT src-6090dbd | P  | positive control: fake git first in a trusted PATH entry | ran=True  exit=2 reached=-
+RESULT wheel-0.1.1 | A  | cwd=clone, default --repo                  | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | A0 | cwd=clone, empty PATH entry first          | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | A1 | cwd=clone, '.' PATH entry first            | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | A2 | cwd=clone/sub, default --repo              | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | B  | control: cwd outside, normal PATH          | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | C  | PATH entry = clone/sub, cwd outside        | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | D  | PATH entry = clone, cwd=clone              | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | D2 | PATH entry = clone, cwd outside            | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | E  | PATH entry = link->clone, cwd outside      | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | E2 | PATH entry = link->clone, cwd=clone        | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | F  | availability: cwd=filesystem root          | ran=False exit=2 reached=True
+RESULT wheel-0.1.1 | P  | positive control: fake git first in a trusted PATH entry | ran=True  exit=2 reached=-
+Ran 1 test in 3.804s
+Ran 1 test in 32.659s
+Ran 31 tests in 40.573s
+git version 2.56.1.windows.2
+{"label": "old-5caebea", "expect": "vulnerable", "platform": "win32", "python": "3.12.10", "git": "git version 2.56.1.windows.2", "failures": []}
+{"label": "src-6090dbd", "expect": "fixed", "platform": "win32", "python": "3.12.10", "git": "git version 2.56.1.windows.2", "failures": []}
+{"label": "wheel-0.1.1", "expect": "fixed", "platform": "win32", "python": "3.12.10", "git": "git version 2.56.1.windows.2", "failures": []}
