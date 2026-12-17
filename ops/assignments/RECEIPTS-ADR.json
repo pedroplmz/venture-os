@@ -38,5 +38,5 @@
       "source": "python3 json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=True) on the ADR §3.1 example, same session"
     }
   ],
-  "updated": "2026-12-17T11:00:00Z"
+  "updated": "2026-12-17T02:00:00Z"
 }
