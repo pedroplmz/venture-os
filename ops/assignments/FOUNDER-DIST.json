@@ -1,17 +1,17 @@
 {
   "id": "FOUNDER-DIST",
-  "title": "Founder distribution: 5 conversations a week with tool makers and multi-agent developers",
+  "title": "Founder time: 3 hours a week with developers who use two or more coding agents",
   "owner": "Pedro",
   "status": "queued",
   "scope": [
-    "research/referee/conversations/"
+    "research/conversations/"
   ],
   "acceptance": [
-    "M1/M2: dated notes of each conversation with exact words, current workaround and whether they would run or cite Referee",
-    "Agents prepare briefs and drafts only; Pedro sends every message",
+    "M1/M2: two conversations a week with exact words, current workaround, would they install or keep it",
+    "Agents prepare briefs, demos and drafts; Pedro sends every message",
     "Internal or agent conversations never counted"
   ],
-  "next_action": "Pedro starts after the maintainer-preview draft exists; agents prep the first five briefs",
+  "next_action": "Agents prepare the first two briefs once the resume prototype demo exists",
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "branch": null,
@@ -24,5 +24,5 @@
       "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
     }
   ],
-  "updated": "2026-12-17T16:00:00Z"
+  "updated": "2026-12-17T16:30:00Z"
 }

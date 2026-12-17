@@ -1,8 +1,8 @@
 {
   "id": "REF-BIZ",
   "title": "Referee business path: revenue options, neutrality firewall, 2027-03-31 business gate",
-  "owner": "Claude Code",
-  "status": "queued",
+  "owner": "unassigned",
+  "status": "archived",
   "scope": [
     "research/referee/BUSINESS.md"
   ],
@@ -11,7 +11,7 @@
     "Neutrality firewall: no paid rank, placement or preview change; paid work separate from the public board",
     "No commercial work or outreach before the 2027-03-31 gate"
   ],
-  "next_action": "Write BUSINESS.md after REF-CENSUS (2026-12-19) confirms the gap",
+  "next_action": "",
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "branch": null,
@@ -22,7 +22,12 @@
       "date": "2026-12-17",
       "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
       "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Superseded by revision 2: no monetisation workstream in phase 1",
+      "source": "ops/STRATEGY-2026-12-17-joint.md revision 2 (branch claude/project-thread-uh8n8j)"
     }
   ],
-  "updated": "2026-12-17T16:00:00Z"
+  "updated": "2026-12-17T16:30:00Z"
 }

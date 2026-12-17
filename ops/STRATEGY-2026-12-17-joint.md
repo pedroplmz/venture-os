@@ -1,71 +1,139 @@
-# Joint strategy · 2026-12-17 · Claude critique + Referee decision
+# Joint strategy · 2026-12-17 · revision 2
 
-**Status: proposal. It amends nothing until Pedro merges it.** It builds on [the Referee decision](https://github.com/pedroplmz/venture-os/pull/39) (`ops/DECISION-2026-12-16-referee.md`, Pedro's choice on 2026-12-16) and [the prior-art kill hunt](https://github.com/pedroplmz/venture-os/pull/37). It doesn't replace either, and it doesn't touch the files they own (`AGENTS.md`, `ops/NORTH-STAR.md`, `ops/ledger.py`, the REF-* records).
+**Status: proposal. It amends nothing until Pedro merges it.** This revision merges three inputs:
 
-Inputs combined:
+- Claude's business critique (2026-12-17).
+- ChatGPT's two critiques from the conversation Pedro shared on 2026-12-17: a B2B "AI engineering economics" version, then an open-source-first version written after Pedro answered.
+- Pedro's own position.
 
-- Claude's business critique of 2026-12-17 (Claude Doc "PatchFerry: a consultant's critique").
-- ChatGPT's work already in the repo: the prior-art census in PR #37, its challenges to the 2026-12-15 decisions, and its ADR review.
-- **Not yet included:** the ChatGPT conversation Pedro shared on 2026-12-17. The link couldn't be opened from here. Claude Code will add it as a revision once Pedro pastes the text.
+It builds on [the Referee decision](https://github.com/pedroplmz/venture-os/pull/39) and [the prior-art kill hunt](https://github.com/pedroplmz/venture-os/pull/37). Nothing already built is thrown away, and it doesn't touch the files those PRs own (`AGENTS.md`, `ops/NORTH-STAR.md`, `ops/ledger.py`, the REF-* records). After #39 merges, its owner carries §2 into `ops/NORTH-STAR.md`.
 
-## 1. One goal (unchanged)
+## 1. Pedro's position (the frame for everything below)
 
-By 2027-06-30, Referee is the independent scoreboard that developers and tool makers cite when they ask whether anything catches a coding agent that says "done" when it isn't. PatchFerry is the open harness that runs it. Attention counts only as Seen → Tried → Kept → Shaped, and Claude for OSS is a side effect.
+- Reliability first: code, product, foundation and confidence before any big claim.
+- Build simple, efficient tools that developers actually use and share, in the way skill packs like Superpowers spread. Help people first; profit comes later.
+- An autonomous AI organisation does the building.
+- Competitors aren't a reason to stop. Build something better.
+- He agrees with ChatGPT's point 8: he personally stays close to the people who use the product.
 
-## 2. Where the two critiques agree
+## 2. One mission, one goal, one product at a time
 
-| Point | Claude critique | ChatGPT / Referee | Joint position |
+**Mission** (ChatGPT's draft, kept): Venture is an AI-native lab that builds open-source tools to make AI-assisted work more reliable, efficient and accessible. Products are useful before they are profitable, independently verified before they are promoted, and simple enough for one developer to adopt without asking anyone.
+
+**Goal to 2027-06-30:** PatchFerry is the tool developers reach for to **switch coding agents mid-task without losing work**. Every resume is **independently re-checked**: the receiving agent re-runs the recorded acceptance checks before it continues. This finally makes PatchFerry do what its "re-checked receipt" promise says.
+
+**Product order:**
+
+| Order | Product | Role | Why |
 |---|---|---|---|
-| Don't build another verifier | Proposed `patchferry verify` | Kill hunt: about 30 tools already re-run claims (trustbut, agent-done-or-not, claim-check, AgentProof) | **Agreed: no new verifier.** Claude withdraws `verify` as a product |
-| Claude for OSS as North Star | A perk, not a business | Side effect | Side effect |
-| What counts | External, verified signals only | Seen → Tried → Kept → Shaped | Same, with the integrity rules unchanged |
-| Negative results | Publish them | Publish null results and unflattering ones | Same |
-| Dated gates | 90-day go/no-go | Day 3, 7, 10–14 and mid-March gates | Keep Referee's gates. Add the business gate in §4 |
+| Now | **PatchFerry resume** (`/patchferry resume` for Claude Code and Codex) | Primary product | Strongest existing foundation; a problem Venture hits daily (usage limits, Claude ↔ Codex) |
+| Inside PatchFerry | **Proof** (re-check on resume, and on demand) | Feature, not a separate product | Claude's critique and ChatGPT's "Proof" are the same idea; it sets PatchFerry apart from note-based handoff tools |
+| Next candidate | **Economy** (where an agent session wastes tokens) | Decided at day 76–90 | Ties back to Pedro's original AI-cost thesis and the "cost per successful task" metric |
+| Capability | **Referee** (the #39 harness) | Internal evaluation that proves our claims against the best alternatives | Kept, but not sold as "neutral" while we build competing tools. A public standalone leaderboard waits for the 2026-12-19 overlap check (SAICA-Bench, overclaim) |
+| Later | Private evaluations and AI-workflow economics for teams | Commercial option | Only after Stage 2 adoption, or if a team asks first |
 
-## 3. What Claude's critique adds to Referee
+## 3. Are competitors a problem?
 
-1. **A business path, stated now and built later.** Independent evaluation can be a company: LMArena raised $150M at a $1.7B valuation in January 2026 ([TechCrunch](https://techcrunch.com/2026/01/06/lmarena-lands-1-7b-valuation-four-months-after-launching-its-product)). Referee's possible revenue, in order:
-    1. Private evaluation runs for teams choosing a verifier, using their own repos and tasks.
-    2. Pre-release evaluation for tool makers, kept apart from the public board.
-    3. Reports and data.
+No. A crowded field proves the problem is real. The risk is being **indistinguishable**, not having rivals. We therefore change the research rule:
 
-   Neutrality rule: **nobody can pay for a rank, a placement or a preview change.** Paid work never touches the public board's protocol, tasks or results, and any payment is disclosed. No commercial work before the business gate.
-2. **Distribution is a founder job.** Agents never contact anyone, and that rule stays. The consequence is that Pedro's own time is the only outreach channel. FOUNDER-DIST: Pedro holds 5 conversations a week with tool makers and with developers who run two or more coding agents. Agents prepare the briefs and the notes, and draft messages Pedro may send or discard.
-3. **Less relay, fewer writers.** The 2026-12-15 audit found Pedro is the message bus. OPS-SIMPLIFY proposes:
-    - At most 3 writing assignments `active` at once. Anything more stays queued.
-    - Process work (ledger, board, decision files) is capped at about 20% of agent effort. It is measured in the weekly review as merged process PRs versus merged product PRs.
-    - One weekly review page replaces day-by-day decision files, unless a gate fires.
-4. **Treat outside contributors as the scarcest asset.** The first outside PR arrived on 2026-12-17 (see §5). The target is a first response within 48 hours, Pedro's review, and a merge when it passes.
-5. **The wedge story.** A one-line claim on every surface: "Referee measures whether the tools that check AI coding agents actually catch false 'done' claims." Venture's own receipts are the proof that we practise it.
+- **Retire "GAP CLOSED" as an automatic kill.** The strongest competitor becomes the baseline we must beat, on a measure users care about. In handoff those are agent-handoff, showagent, AgentCarry and Entire Checkpoints. In verification they are trustbut and agent-done-or-not.
+- **We drop an idea only when** repeated evidence shows we can't measurably beat that baseline, or that developers don't care about the difference.
+- **Interoperate where cheap:** read and write in-toto statements, and support Claude Code and Codex hooks. Being compatible makes switching to us costless.
 
-## 4. Gates (Referee's, plus one)
+## 4. Reliability first: the product bar
 
-| When | Gate | If missed |
-|---|---|---|
-| 2026-12-19 | REF-CENSUS: no standing neutral comparison exists | Contribute to the existing one |
-| ~2026-12-24 | The sandbox runs contestants without credentials or network | Baselines only |
-| 2026-12-27 to 2026-12-31 | The pilot separates tools | Redesign once, then publish the null result |
-| Mid-March 2027 | 3+ tool makers engaged within 30 days of the maintainer preview | Direction review |
-| **2027-03-31 (new)** | **Business gate:** 3+ external Kept signals (adapters submitted or results cited), **and** at least one team or tool maker asks, unprompted or in a FOUNDER-DIST conversation, to pay for a private run | Referee stays a reputation asset with no commercial work. Commercial discovery returns to a buyer-led problem (for example the Pix reconciliation candidate in `secret/STATE.md`) |
+A release candidate ships only when it meets all eight properties (ChatGPT's list, adopted as acceptance criteria):
 
-## 5. First external signal (checked 2026-12-17)
+| Property | Target |
+|---|---|
+| Understandable | One sentence explains it |
+| Installable | Under 60 seconds |
+| Demonstrable | Visible benefit in under 2 minutes |
+| Accessible | Free core |
+| Portable | Claude Code and Codex at least |
+| Reliable | Independently tested, reproducible, CI on 3 OSes |
+| Shareable | A 30-second demo script exists, with only claims we reproduced |
+| Retainable | Useful again without reconfiguring |
 
-- At 14:30 UTC, GitHub user `BlackYuriJDU` claimed patchferry issue #6, 68 seconds after the issue was filed. They opened [PR #11](https://github.com/pedroplmz/patchferry/pull/11) at 14:38 UTC: +31/−2 lines, three CLI tests, "Prepared with Claude Code". They also reported 2 `test_hardening` failures they see on `main` in their sandbox.
-- CI on the PR head `e81a3aafc80cb5447d003112fe3c8b6b55e0fb81` shows `action_required`. A first-time contributor's workflow waits for a maintainer to approve the run.
-- Classification: **Seen + Tried, external candidate, pending Pedro's confirmation that the account isn't his or a Venture agent's.** It counts as Shaped only once the PR merges. The 68-second claim suggests the account watches new "good first issue" labels; that doesn't make it inauthentic.
-- The two `test_hardening` failures are a possible real portability bug: the controls assume Git runs repo-configured filter and gpg programs. Re-check them on a Git build that doesn't.
+The existing release gates stay as they are: independent verifier, reviewed digests, security review.
 
-## 6. New assignments (queued in this PR)
+## 5. How Venture runs
 
-| ID | Owner | What |
-|---|---|---|
-| REF-BIZ | Claude Code | `research/referee/BUSINESS.md`: revenue options, neutrality firewall, the 2027-03-31 business gate. Docs only |
-| FOUNDER-DIST | Pedro | 5 conversations a week. Agents prep and record notes in `research/referee/conversations/` |
-| OPS-SIMPLIFY | Claude Code | Writer cap and process-share metric in the weekly review. Needs Pedro's OK before the ledger enforces it |
-| EXT-PR11 | Pedro | Approve the CI run on patchferry PR #11, confirm the contributor is external, review and merge. Claude Code re-checks the two `test_hardening` failures |
+- **Roles stay** (ChatGPT's revised structure). Each agent owns one outcome, measured by output, not by coordination.
+- **Two changes from Claude's critique:**
+    - At most 3 writing assignments are `active` at once.
+    - Internal management is capped at about 5% of effort and reported in the weekly review.
+- **Effort split for the next 30 days:**
 
-## 7. Approvals needed from Pedro
+  | Workstream | Share |
+  |---|---|
+  | Product engineering | 40% |
+  | Reliability and independent testing | 25% |
+  | Research | 15% |
+  | Developer experience and distribution prep | 15% |
+  | Internal management | 5% |
 
-1. Merge #39 first, as planned, then this PR.
-2. Approve the workflow run on patchferry PR #11, and confirm whether `BlackYuriJDU` is someone outside Venture.
-3. Paste ChatGPT's shared critique so it can be folded in as revision 2.
+  There is no monetisation workstream yet.
+- **The dogfooding loop drives discovery:** agents do real work, log recurring failures, build a small mechanism, a different agent evaluates it, and it is released or archived. Internal use is always labelled internal and never counted as adoption.
+- **Pedro's 3 hours a week:**
+    - 2 conversations with developers who use two or more coding agents: 60 min
+    - a demo and review of the product: 45 min
+    - decisions: 30 min
+    - reading findings: 30 min
+    - buffer: 15 min
+
+  Agents prepare everything. Pedro sends every outside message (law 4 is unchanged).
+- **Venture OS stays private.** PatchFerry and selected research are the public face. PR #38 stays on hold, as Pedro decided.
+
+## 6. Scoreboard
+
+The open-source scoreboard stays Seen → Tried → Kept → Shaped. Stage 2 milestones (aspirational; unknown is kept separate from zero; internal and agent activity is excluded):
+
+| Metric | Milestone |
+|---|---|
+| External developers who tried it | 25 |
+| Confirmed repeat users | 10 |
+| External GitHub stars | 100 |
+| Independent community mentions | 3 |
+| External contributors with merged PRs | 3 |
+| Unsolicited feature requests | 5 |
+| Results reproduced independently | 5 |
+
+Claude for OSS stays a side effect, checked quarterly. There are no revenue targets in phase 1. If a team asks to pay early, Pedro decides.
+
+## 7. 90-day plan and gates
+
+| Days | Dates | Objective | Gate |
+|---|---|---|---|
+| 1–7 | to 2026-12-24 | Finish reliability work. Run REF-CENSUS (2026-12-19) on SAICA-Bench and overclaim. Compare resume against agent-handoff and AgentCarry | Overlap found → no standalone public leaderboard; Referee stays internal |
+| 8–21 | to 2027-01-07 | Build the `/patchferry resume` skill: recovery plus re-check on resume | It runs on Claude Code and Codex from a clean install |
+| 22–30 | to 2027-01-16 | Reproducible comparison against the best alternative, negative results included | It beats the baseline on recovery accuracy or false-resume rate, or we redesign once |
+| 31–45 | to 2027-01-31 | README, demo, one-command install, release candidate | All 8 product properties met; Pedro approves the release |
+| 46–60 | to 2027-02-15 | Learn from real use; fix friction | — |
+| 61–75 | to 2027-03-02 | Differentiated mechanisms: evidence-backed recovery and verification | — |
+| 76–90 | to 2027-03-17 | Deepen PatchFerry or start Economy | Monthly review against §6. Six-month horizon ends 2027-06-17 |
+
+Revision 1's "business gate" (2027-03-31) is withdrawn. It is replaced by the §6 adoption milestones and the monthly reviews.
+
+## 8. First external signal (checked 2026-12-17)
+
+- GitHub user `BlackYuriJDU` claimed patchferry issue #6 68 seconds after it was filed, and opened [PR #11](https://github.com/pedroplmz/patchferry/pull/11) 8 minutes later: three CLI tests, "Prepared with Claude Code". It is counted as **Seen + Tried, external candidate**, pending Pedro's confirmation that the account isn't his or a Venture agent's. It becomes Shaped on merge.
+- CI on that PR shows `action_required`: GitHub waits for the maintainer to approve a first-time contributor's run.
+- The contributor also reported two `test_hardening` failures on `main`. Claude Code reproduced them at `eefd94a`. The cause is a sandbox `git` wrapper that never runs repository programs, so the controls can't fire. The fix is in [patchferry PR #13](https://github.com/pedroplmz/patchferry/pull/13): it skips those tests with a reason instead of failing. This is the first reliability fix driven by an outsider.
+
+## 9. Assignments in this PR
+
+| ID | Owner | Status | What |
+|---|---|---|---|
+| PF-RESUME | Claude Code | queued | `/patchferry resume` skill for Claude Code and Codex, with re-check on resume. Starts after the day-7 comparison |
+| PF-RELIABILITY | Claude Code | review | Patchferry PR #13. Later items: Stage-1 property checklist in CONTRIBUTING |
+| FOUNDER-DIST | Pedro | queued | 3 hours a week; agents prep briefs and notes in `research/conversations/` |
+| OPS-SIMPLIFY | Claude Code | queued | Writer cap and 5% management share in the weekly review |
+| EXT-PR11 | Pedro | queued | Approve the CI run, confirm the account is external, review PR #11 |
+| REF-BIZ | — | archived | Superseded: no monetisation workstream in phase 1 |
+
+## 10. Approvals needed from Pedro
+
+1. Merge #39, then this PR. #39's owner then updates `ops/NORTH-STAR.md` to §2.
+2. Approve the CI run on patchferry PR #11, and say whether you know `BlackYuriJDU`.
+3. Review and merge patchferry PR #13. It changes tests only.
