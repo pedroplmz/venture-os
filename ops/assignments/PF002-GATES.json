@@ -20,9 +20,9 @@
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "M3 trust. Linux, macOS and Windows CI are green at 6090dbd and ChatGPT's source review passed. Last gate: a non-author Windows targeted probe (asked of the local Windows session). Then PYPI-PACKAGING rebases onto 6090dbd, publish 6090dbd to release/v0.1.1-gates, merge, tag v0.1.1 with notes the same hour",
+  "next_action": "M3 trust. Release driver: adoption-thread Claude Code session (non-author). Non-author Win/Linux/macOS probe PASS (PR31 7792109046; claude/pf-indep-probe @30f6e8b). 6090dbd pushed to public release/v0.1.1-gates ~01:35Z before ChatGPT verdict (fix public, untagged); public CI 10/10 incl. macOS. Await ChatGPT PASS at 6090dbd, then merge release/v0.1.1-gates to main and tag v0.1.1 from 6090dbd (tree has no publish workflow), release notes with PF-SA-001/002.",
   "blockers": [
-    "independent Windows targeted git.exe probe at 6090dbd by a non-author session, with a successful job exit and explicit assertions"
+    "ChatGPT final verdict at 6090dbd"
   ],
   "evidence": [
     {
@@ -72,7 +72,7 @@
     },
     {
       "date": "2026-12-16",
-      "claim": "Integrated tree 6090dbd + packaging 04460af merges cleanly (tree 5745861b49e146ae6d84ed02b7ea62b8e84105b1; adds only pyproject.toml, publish.yml, src/patchferry/). python -m build: wheel sha256 a1f61114…022e, sdist 0dcb5fea…45c6; wheel rebuilt from the sdist is byte-identical (a1f61114…022e). Shipped relay.py, __init__.py, __main__.py identical to the tree. Clean 3.12 venv, pip install --no-index --no-deps: patchferry --version and python -m patchferry --version print 0.1.1; 31/31 tests (test_hardening + test_relay) pass against the installed wheel's relay.py in 4.5s; tree unittest 31/31, demo.py done, benchmark relay 10/10 stale_rejected. Linux only, Python 3.12.3, Git 2.43.0, stripped env. Verifier: MD/CTO daily cycle (co-author of 606a082/21d0058, so not independent for those commits)",
+      "claim": "Integrated tree 6090dbd + packaging 04460af merges cleanly (tree 5745861b49e146ae6d84ed02b7ea62b8e84105b1; adds only pyproject.toml, publish.yml, src/patchferry/). python -m build: wheel sha256 a1f61114\u2026022e, sdist 0dcb5fea\u202645c6; wheel rebuilt from the sdist is byte-identical (a1f61114\u2026022e). Shipped relay.py, __init__.py, __main__.py identical to the tree. Clean 3.12 venv, pip install --no-index --no-deps: patchferry --version and python -m patchferry --version print 0.1.1; 31/31 tests (test_hardening + test_relay) pass against the installed wheel's relay.py in 4.5s; tree unittest 31/31, demo.py done, benchmark relay 10/10 stale_rejected. Linux only, Python 3.12.3, Git 2.43.0, stripped env. Verifier: MD/CTO daily cycle (co-author of 606a082/21d0058, so not independent for those commits)",
       "source": "git worktree --detach 6090dbd312341c6ef96612d94d2cc35e97721b3d + merge origin/claude/pypi-packaging 04460af29a6611a8abf399a16400330739429177; python3.12 -m build; env -i PATH=/usr/bin:/bin python -B -m unittest"
     },
     {
@@ -86,5 +86,5 @@
       "source": "https://github.com/pedroplmz/venture-os/actions/runs/49617165709 (jobs 153321900535, 153321900897)"
     }
   ],
-  "updated": "2026-12-16T10:10:00Z"
+  "updated": "2026-12-17T01:55:00Z"
 }

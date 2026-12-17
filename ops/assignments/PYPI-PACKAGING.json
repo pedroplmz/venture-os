@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "blocked",
   "branch": "claude/pypi-packaging",
   "base": "a030de6d8917e1dc490d5f45fc818a9003a7b2fe",
   "scope": [
@@ -18,8 +18,11 @@
     "Trusted Publishing, no stored token; first upload is 0.1.1 from the v0.1.1 tag only after PF002-GATES passes",
     "PR 3 merged before the v0.1.1 tag; publish.yml refuses tags that differ from relay.py --version"
   ],
-  "next_action": "M1 adoption. Rebase PR 3 onto 6090dbd when it is published, record tree and artifact digests (wheel a1f61114… expected from today's integrated build), then upload only from the v0.1.1 tag",
-  "blockers": [],
+  "next_action": "M1 adoption. Paused under Pedro's operating law (registry publish not delegated). publish.yml runs only when Pedro starts it (f91760f). PR 3 is NOT merged into release/v0.1.1-gates; v0.1.1 ships without PyPI. First PyPI version is 0.1.2, after an independent verifier checks the built artifact.",
+  "blockers": [
+    "Pedro starts publish.yml",
+    "independent artifact verifier for 0.1.2"
+  ],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -37,5 +40,5 @@
       "source": "see PF002-GATES evidence 2026-12-16; wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z"
+  "updated": "2026-12-17T01:55:00Z"
 }
