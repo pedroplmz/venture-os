@@ -4,7 +4,9 @@
     "Quickstart works from v0.1.x source in a clean environment",
     "LangGraph example shells out to the CLI, tested in a clean venv"
   ],
-  "blockers": [],
+  "blockers": [
+    "Pedro: approve filing good-first-issues in public pedroplmz/patchferry (agents do not post publicly under operating law 4 unless Pedro says so)"
+  ],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -15,14 +17,19 @@
       "date": "2026-12-16",
       "claim": "1afa7ba (CONTRIBUTING, feature-request template, PR template; merged 5caebea): python3.12 unittest 27/27 OK 4.0s, demo.py done, benchmark relay 10/10 stale_rejected (Linux, Git 2.43.0, stripped env). Public CI runs 49617385791/49617371356: all jobs green except macOS 3.13/3.14 cancelled after 20 min without a runner (capacity, not a test failure)",
       "source": "pedroplmz/patchferry claude/oss002-adoption-docs @ 1afa7ba69748ec3fa1ae4ae9a1715b6c58a8213c; https://github.com/pedroplmz/patchferry/actions/runs/49617385791"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "patchferry PR 2 reported merged at e41fe056a7827dc20b5639c9305a54a748fe4cee after non-author APPROVE and 20/20 green checks (quickstart finish generation fixed). Reported, not verified by this cycle: pedroplmz/patchferry was not attached to this run.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7793163849; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792571648"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z",
+  "updated": "2026-12-17T10:00:00Z",
   "id": "OSS002-ADOPT",
   "title": "Agent quickstart docs and LangGraph example for first outside users (adoption thread)",
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "blocked",
   "branch": "claude/oss002-adoption-docs",
   "base": "0add752c972b35275048b1eba7634d01eda2a530",
   "scope": [
@@ -31,5 +38,5 @@
     "CONTRIBUTING.md",
     ".github/ISSUE_TEMPLATE/"
   ],
-  "next_action": "M2 community. CONTRIBUTING and templates are on PR 2. After the v0.1.1 tag: merge PR 2 and file 5 real good-first-issues in pedroplmz/patchferry"
+  "next_action": "If Pedro approves, file 5 real good-first-issues drafted from the quickstart review; otherwise Pedro files them from drafts."
 }

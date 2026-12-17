@@ -4,7 +4,7 @@
   "issue": 30,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "done",
   "branch": "claude/pf-win-exe-probe",
   "base": "cf3f6d5df5f57a15100a5785d3cd37a7e0485255",
   "scope": [
@@ -15,7 +15,7 @@
     "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
     "The v0.2 wheel gets the same probes once Codex transfers the RC"
   ],
-  "next_action": "M3 trust. 6090dbd verdicts are in; review the v0.2 RC once Codex transfers it to a shared private ref",
+  "next_action": "None. Open a new review record when a v0.2 RC exists on a shared ref.",
   "blockers": [
     "v0.2 RC fc70dab not yet in any ref (PF002-P1)"
   ],
@@ -44,7 +44,12 @@
       "date": "2026-12-16",
       "claim": "Independent verdicts on 6090dbd received: MD/CTO Linux PASS (7745837817), ChatGPT source PASS with publication HOLD on platform evidence (7748759461)",
       "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7748759461"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "6090dbd released unchanged as v0.1.1 (main b7e562338e49a17356a0727d9b7e1b97d026b5c7, relay.py blob eb4594d5b65ddc2a75765cc1b7e3507b042f0979 identical per independent post-release review). Non-author Windows probe run 49951381169 reported 4/4 targeted jobs green. Reported, not re-run by this cycle (no patchferry access). Closed as done to respect the two-active cap; v0.2 RC review will be a new record when Codex transfers it.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792830150; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792109046"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z"
+  "updated": "2026-12-17T10:00:00Z"
 }

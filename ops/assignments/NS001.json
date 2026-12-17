@@ -39,7 +39,12 @@
       "date": "2026-12-17",
       "claim": "S2 partial: PyPI 0.1.1 live and independently verified. Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
       "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Daily cycle 2026-12-17: direction stays ON HOLD (no ops/DECISION-2026-12-16/17 file on main or ledger; PR 39 referee decision is unmerged and authored by a Claude session). Receipts ADR and PF-R1..R10 tickets on claude/adoring-faraday-hdf5qp @ 52e653921f8047e42d9231d8c0a8dc5ed4486320 were created before the hold and are not adopted into this ledger.",
+      "source": "git ls-tree origin/main ops/; https://github.com/pedroplmz/venture-os/pull/39; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792316374"
     }
   ],
-  "updated": "2026-12-17T02:20:00Z"
+  "updated": "2026-12-17T10:00:00Z"
 }

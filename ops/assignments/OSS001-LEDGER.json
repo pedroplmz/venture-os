@@ -26,9 +26,19 @@
       "date": "2026-12-16",
       "claim": "Owner branch head moved to 1f38b27 (Reconcile OSS001 traffic inventory with reported totals, 2026-12-16 05:03 UTC); not reviewed by this cycle",
       "source": "venture-os ecosystem/oss001-adoption-ledger @ 1f38b27205582177788ede4f73e45a4a8bc827f5"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Branch head 5d8264099c446ef217f023f9a6207a116eb966af reviewed: one commit since 1f38b27, +2 lines in ecosystem/oss001/README.md transcribing the Dec 15 bucket (8 views/2 unique, 190 clones/23 unique) as internal-QA-contaminated and not adoption. Matches the ledger evidence of 2026-12-16. Branch predates tools/verify.py and has no tests for this change; nothing to rerun.",
+      "source": "git diff 1f38b27205582177788ede4f73e45a4a8bc827f5 5d8264099c446ef217f023f9a6207a116eb966af"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Metrics window read 2026-12-17T09:55Z. Seen (views): UNKNOWN, patchferry traffic API not readable (this run was not given pedroplmz/patchferry, HTTP 403). Tried: PyPI patchferry 0.1.1 published (wheel 2026-12-17T02:07:51Z, sdist 02:07:52Z), downloads UNKNOWN (pypistats.org blocked by network policy); Venture-originated installs exist (release verification pip installs 2026-12-17) and are internal. Kept: UNKNOWN (dependents not readable). Shaped: UNKNOWN. None of these are zero.",
+      "source": "GET https://pypi.org/pypi/patchferry/json at 2026-12-17T09:54:58Z; gh api repos/pedroplmz/patchferry -> 403; pypistats.org connect_rejected"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z",
+  "updated": "2026-12-17T10:00:00Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",
@@ -37,5 +47,5 @@
   "scope": [
     "ecosystem/oss001/"
   ],
-  "next_action": "On next authorized maintainer read, preserve the raw daily views and clones arrays with UTC timestamp in ecosystem/oss001. Do not reconstruct buckets from totals."
+  "next_action": "Next run with patchferry access: capture raw daily views/clones arrays with UTC time, and PyPI downloads from a permitted source; separate the 2026-12-17 release-verification installs as internal."
 }

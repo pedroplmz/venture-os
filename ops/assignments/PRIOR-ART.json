@@ -1,0 +1,38 @@
+{
+  "id": "PRIOR-ART",
+  "title": "Receipts prior-art kill hunt (research/prior-art/RECEIPTS.md)",
+  "issue": 37,
+  "repo": "pedroplmz/venture-os",
+  "owner": "ChatGPT",
+  "status": "review",
+  "branch": "research/receipts-kill-hunt-2026-12-16",
+  "base": "880a353df11ec2f70e0f16c762bc9134a20d8519",
+  "scope": [
+    "research/prior-art/"
+  ],
+  "acceptance": [
+    "Comparator rows cite public sources with access date",
+    "Verdict on the generic receipts function is stated with evidence grades",
+    "Two rows spot-checked against their public source by a non-author"
+  ],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Verdict as filed by the author (reported, not verified): GAP CLOSED for the generic receipts function (trustbut, agent-done-or-not, claim-check, AgentProof and others already rerun claimed checks and post PR receipts); only owner/generation-fenced, receiver-run, precommitted handoff acceptance survives as an unproven hypothesis. 32 cited comparator rows, desk research only.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/37 @ b0c1a9531043217e94a8c93133236bc140579c4b, research/prior-art/RECEIPTS.md"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "tools/verify.py at b0c1a9531043217e94a8c93133236bc140579c4b: status pass, dirty=false; suites ops/tests 15, p001 3, p002 9, p003 48 (1 skipped), secret/tests 4, tools/tests 12 (1 skipped), report.test.cjs pass, secret/check.py pass. Linux, Python 3.13.18, Git 2.43.0. First run with PATH=/usr/bin:/bin failed only report.test.cjs ('node not on PATH'); rerun with /opt/node22/bin added passed. Diff vs main is one new file (78 lines).",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py in detached worktree at b0c1a9531043217e94a8c93133236bc140579c4b"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Spot-check of rows trustbut and agent-done-or-not: UNVERIFIABLE this cycle. All six pinned GitHub pages were refused by the session's web fetch (permission not granted in an unattended run); gh api is scoped to pedroplmz/venture-os. No external code run. Claims stay graded as the author graded them.",
+      "source": "web-fetch of github.com/isAlmogK/trustbut (action.yml @ 248606877b49b8975aeea4c01c70933058105c2b, PR 19) and github.com/mohamedzhioua/agent-done-or-not (action.yml, docs/pr-receipts.md @ f865d82b3df8d28a64c4dd799bde23ea239e68c4, CHANGELOG.md), 2026-12-17 ~09:50Z"
+    }
+  ],
+  "updated": "2026-12-17T10:00:00Z",
+  "next_action": "Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope."
+}
