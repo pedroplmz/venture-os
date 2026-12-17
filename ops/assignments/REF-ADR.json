@@ -1,0 +1,33 @@
+{
+  "id": "REF-ADR",
+  "title": "Referee harness architecture (ADR 0001) and tickets REF-H1 to REF-H8 (M3 trust, M1 adoption)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "review",
+  "branch": "claude/referee-adr",
+  "base": "b7e562338e49a17356a0727d9b7e1b97d026b5c7",
+  "scope": [
+    "design/"
+  ],
+  "acceptance": [
+    "docs/adr/0001-referee-harness.md defines task schema v1, adapter interface, sandbox (rootless container, no credentials, no network by default, limits), fenced parallel runner on PatchFerry leases, result schema, separate scorer package, budgets",
+    "Tickets REF-H1..H8 recorded in venture-os ops/assignments with scope, tests-first acceptance and a stop condition",
+    "Draft PR only; Claude Code does not implement tickets it will verify"
+  ],
+  "next_action": "Pedro (or a reviewer other than the author) reviews patchferry PR #5; after approval Claude Code records REF-H1..H8 tickets for Codex",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Pedro chose the referee direction in chat",
+      "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "ADR drafted at patchferry 60b824f8f88b569d7300810fbc1ea89e0a1b5cda; docs-only; unittest OK in a stripped env (Python 3.13.18, Git 2.43.0); two control tests fail only with the reviewer host's global Git config, also on main",
+      "source": "https://github.com/pedroplmz/patchferry/pull/5"
+    }
+  ],
+  "updated": "2026-12-17T03:05:00Z"
+}
