@@ -1,0 +1,67 @@
+# Temporary private probe (OSS002/PYPI-PACKAGING, independent of the PF-SA-002 author). Removed after use.
+name: pf-indep-probe
+on:
+  push:
+    branches: [claude/pf-indep-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.14'}
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: macos-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PROBE_SENTINEL: ${{ runner.temp }}/probe-sentinel.txt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {path: probe, persist-credentials: false}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {ref: 6090dbd312341c6ef96612d94d2cc35e97721b3d, path: rc, persist-credentials: false}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {ref: 5caebead7485257790074a15a75b2cf267e836c8, path: old, persist-credentials: false}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {repository: pedroplmz/patchferry, ref: 04460af29a6611a8abf399a16400330739429177, path: pkg, persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '${{ matrix.python }}'}
+      - run: git --version && python --version && git -C rc rev-parse HEAD
+      - name: Fake git (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $src = 'public static class P { public static int Main(string[] a){ System.IO.File.AppendAllText(System.Environment.GetEnvironmentVariable("PROBE_SENTINEL"), "ran " + string.Join(" ", a) + "\n"); return 1; } }'
+          Add-Type -TypeDefinition $src -OutputAssembly "$env:RUNNER_TEMP\fakegit.exe" -OutputType ConsoleApplication
+      - name: Fake git (POSIX)
+        if: runner.os != 'Windows'
+        run: cp probe/engineering/pf-indep-probe/fakegit.sh "$RUNNER_TEMP/fakegit.exe" && chmod +x "$RUNNER_TEMP/fakegit.exe"
+      - name: Unit tests, demo, benchmark at 6090dbd
+        working-directory: rc
+        run: python -B -m unittest -v 2>&1 | tail -5 && python -B demo.py && python -B benchmark.py > /dev/null
+      - name: Build integrated wheel (6090dbd + PR 3 packaging)
+        working-directory: rc
+        run: |
+          cp ../pkg/pyproject.toml . && cp -r ../pkg/src .
+          python -m pip install -q build twine && python -m build && python -m twine check --strict dist/*
+          python -c "import hashlib,glob;[print(hashlib.sha256(open(f,'rb').read()).hexdigest(), f) for f in sorted(glob.glob('dist/*'))]"
+      - name: Install wheel in a clean venv
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          if [ "$RUNNER_OS" = Windows ]; then B="$RUNNER_TEMP/venv/Scripts"; else B="$RUNNER_TEMP/venv/bin"; fi
+          "$B/python" -m pip install --no-index --no-deps rc/dist/*.whl
+          test "$("$B/patchferry" --version)" = "patchferry 0.1.1"
+          echo "PFBIN=$B" >> "$GITHUB_ENV"
+      - name: Probe 6090dbd source (must be fixed)
+        run: python -I probe/engineering/pf-indep-probe/probe_git_resolution.py src-6090dbd fixed "$RUNNER_TEMP/fakegit.exe" -- python -B "$GITHUB_WORKSPACE/rc/relay.py"
+      - name: Probe installed wheel (must be fixed)
+        run: python -I probe/engineering/pf-indep-probe/probe_git_resolution.py wheel-0.1.1 fixed "$RUNNER_TEMP/fakegit.exe" -- "$PFBIN/patchferry"
+      - name: Probe 5caebea baseline (must reproduce)
+        run: python -I probe/engineering/pf-indep-probe/probe_git_resolution.py old-5caebea vulnerable "$RUNNER_TEMP/fakegit.exe" -- python -B "$GITHUB_WORKSPACE/old/relay.py"
