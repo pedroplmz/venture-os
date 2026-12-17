@@ -1,0 +1,28 @@
+{
+  "id": "REF-POLICY",
+  "title": "Referee neutrality policy, maintainer note draft and positioning (M2 community, M3 trust)",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "research/referee/policy/"
+  ],
+  "acceptance": [
+    "One-page neutrality policy: conflict of interest, inclusion rules, version pinning, maintainer configs, 7-day private preview and right of reply, corrections, never pay-to-rank",
+    "Maintainer note draft for Pedro to send himself; agents never contact maintainers",
+    "Positioning in one sentence, one paragraph and one page"
+  ],
+  "next_action": "Pedro pastes the Claude (chat) prompt from the plan doc; output goes to PR #31",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Assigned by the referee decision",
+      "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    }
+  ],
+  "updated": "2026-12-17T02:40:00Z"
+}

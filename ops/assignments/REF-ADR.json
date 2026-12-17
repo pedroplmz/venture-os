@@ -1,0 +1,28 @@
+{
+  "id": "REF-ADR",
+  "title": "Referee harness architecture (ADR 0001) and tickets REF-H1 to REF-H8 (M3 trust, M1 adoption)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "docs/adr/"
+  ],
+  "acceptance": [
+    "docs/adr/0001-referee-harness.md defines task schema v1, adapter interface, sandbox (rootless container, no credentials, no network by default, limits), fenced parallel runner on PatchFerry leases, result schema, separate scorer package, budgets",
+    "Tickets REF-H1..H8 recorded in venture-os ops/assignments with scope, tests-first acceptance and a stop condition",
+    "Draft PR only; Claude Code does not implement tickets it will verify"
+  ],
+  "next_action": "Start after Pedro merges the referee decision: draft the ADR on claude/referee-adr and open a draft PR",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Pedro chose the referee direction in chat",
+      "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    }
+  ],
+  "updated": "2026-12-17T02:40:00Z"
+}

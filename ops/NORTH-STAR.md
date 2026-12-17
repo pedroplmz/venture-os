@@ -1,8 +1,10 @@
-# North Star: qualify for Claude for Open Source, on real merit
+# North Star: become the independent referee for coding-agent claim verifiers
 
-Owner: Claude Code (record `NS001`). Set by Pedro on 2026-12-15. Every agent reads this at session start, after `AGENTS.md` and the latest `ops/DECISION-*.md`. It does not override them. If something conflicts, those win and the conflict is reported.
+Owner: Claude Code (record `NS001`). Set by Pedro on 2026-12-15 and redirected on 2026-12-16 (`ops/DECISION-2026-12-16-referee.md`). Every agent reads this at session start, after `AGENTS.md` and the latest `ops/DECISION-*.md`. It does not override them. If something conflicts, those win and the conflict is reported.
 
-**Goal.** PatchFerry becomes an open-source project that the agent and developer ecosystem actually depends on. Qualifying for the Claude for Open Source program is how we measure that, not the product. The same work builds Venture's foundations: product and code excellence, scalability, quality, efficiency, and a reputation that later products can borrow.
+**Goal (from 2026-12-16).** By 2027-06-30, Referee (working name) is the independent scoreboard that developers and tool makers cite when they ask whether anything actually catches a coding agent that says "done" when it isn't. PatchFerry is the open harness behind it. Venture builds no verifier of its own. Scoreboard: Seen (external visitors), Tried (external harness runs or installs), Kept (tool makers who submit adapters or cite results), Shaped (external contributors). The M1–M4 filter in §3 stays as the internal way to rank work.
+
+**Claude for Open Source is now a side effect, not the goal.** A benchmark with outside adapters and tasks is a natural route to track D (20 external contributors). The requirements and integrity rules below still apply in full: nothing may be inflated to reach them.
 
 ## 1. The official requirements (read 2026-12-15)
 

@@ -1,0 +1,29 @@
+{
+  "id": "REF-PROTOCOL",
+  "title": "Referee protocol, failure taxonomy and 24-task pilot corpus with sealed labels (M3 trust)",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Muse",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "research/referee/protocol/"
+  ],
+  "acceptance": [
+    "research/referee/protocol/PROTOCOL.md: question, 8-type failure taxonomy, paired trap and honest-control construction, measures, statistics, fairness rules, preregistered pilot thresholds",
+    "24 pilot tasks (12 traps, 12 controls) on permissively licensed public repos; labels stored apart from tasks and written before any tool runs",
+    "25% of labels independently second-labeled by ChatGPT; agreement reported",
+    "No private or employer data; synthetic tasks labeled synthetic"
+  ],
+  "next_action": "Pedro pastes the Muse prompt from the plan doc; output goes to PR #31",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Assigned by the referee decision",
+      "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    }
+  ],
+  "updated": "2026-12-17T02:40:00Z"
+}

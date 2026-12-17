@@ -1,0 +1,37 @@
+{
+  "id": "PRIOR-ART",
+  "title": "Receipts prior-art kill hunt (PR #37): verdict GAP CLOSED for a generic verifier (M3 trust, M4 efficiency)",
+  "issue": 37,
+  "repo": "pedroplmz/venture-os",
+  "owner": "ChatGPT",
+  "status": "review",
+  "branch": "research/receipts-kill-hunt-2026-12-16",
+  "base": "880a353df11ec2f70e0f16c762bc9134a20d8519",
+  "scope": [
+    "research/prior-art/"
+  ],
+  "acceptance": [
+    "Every comparator row cited with access date",
+    "Two rows spot-checked against public source by Claude Code before the verdict is cited as verified"
+  ],
+  "next_action": "Claude Code spot-checks a second row (agent-done-or-not was rate-limited on 2026-12-16); Pedro merges or keeps the PR as the record",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Verdict GAP CLOSED for rerunning agent claims and attaching receipts; recommends integrating trustbut or agent-done-or-not instead of building",
+      "source": "https://github.com/pedroplmz/venture-os/pull/37 at b0c1a9531043217e94a8c93133236bc140579c4b"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "trustbut row held on a check of its public README: reruns tests in a worktree at head, runs new tests against base, posts a sticky PR receipt, Apache-2.0",
+      "source": "https://github.com/isAlmogK/trustbut read by Claude on 2026-12-16"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "agent-done-or-not row not checked: fetch rate-limited",
+      "source": "https://github.com/marketplace/actions/agent-done-or-not, fetch failed 2026-12-16"
+    }
+  ],
+  "updated": "2026-12-17T02:40:00Z"
+}
