@@ -28,3 +28,4 @@ jobs:
       # Fail rather than skip: in CI the Lua runtime must be present.
       - run: python -B -c "import lupa.lua51"
       - run: python -B -m unittest discover -s prototypes/game001/tests -v
+      - run: python -B prototypes/game001/eval/demo.py
