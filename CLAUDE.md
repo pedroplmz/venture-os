@@ -10,7 +10,7 @@ Read on demand, not every session: `secret/THESIS.md`, `secret/WORKFLOW.md`, the
 
 ## Start of session
 
-1. Confirm the repo is private: `gh api repos/pedroplmz/venture-os --jq .private`.
+1. Check visibility with `gh api repos/pedroplmz/venture-os --jq .visibility` and write as if it is public: Pedro decided on 2026-12-17 to prepare venture-os to run in public. No secrets, personal data, employer material or unreleased security details in commits, issues or PR comments; embargoed fixes go to a private security advisory fork.
 2. List open PRs and recently pushed branches before choosing work. Each open PR branch has one writer (usually Codex or Dot); do not commit to it. Review it read-only with `git worktree add --detach <scratch-dir> origin/<branch>`.
 3. Treat reports of progress as claims until reproduced at an exact revision.
 4. Read `ops/NORTH-STAR.md` on the ledger branch and rank work by the metric it moves soonest.
