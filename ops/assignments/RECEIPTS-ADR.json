@@ -1,0 +1,42 @@
+{
+  "id": "RECEIPTS-ADR",
+  "title": "ADR 0001: verification receipts (schema, storage, sandbox, security, compatibility, budget)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "blocked",
+  "branch": "claude/receipts-adr",
+  "base": "6090dbd312341c6ef96612d94d2cc35e97721b3d",
+  "scope": [
+    "docs/adr"
+  ],
+  "acceptance": [
+    "Receipt schema v1 with claim type, claimant, repo, exact SHA, command, environment fingerprint, sandbox kind, exit code, test counts, assertion presence, optional mutation sample, output digest, timestamps, verifier identity",
+    "Storage in refs/notes/patchferry plus a GitHub check, no server",
+    "Sandbox interface with worktree (default), container and none (refused unless --unsafe)",
+    "Security model extends SECURITY.md and cites PF-SA-001; compatibility Python 3.10+, Git 2.39+, Linux/macOS/Windows; budget: overhead under 10%, receipt under 8 KiB",
+    "Split into 6-10 Codex tickets with scope, tests first and a stop condition"
+  ],
+  "next_action": "M3 trust and M1 adoption. The ADR is already pushed on its own branch; no further ADR commits until the docs/ overlap is resolved. Then: independent review (ChatGPT or Pedro) at the pushed SHA, and merge to patchferry main after v0.1.1 is tagged. Codex can start PF-R1 and PF-R2 meanwhile; they don't touch docs/adr",
+  "blockers": [
+    "Scope overlap: OSS002-ADOPT (active) owns patchferry docs/, which contains docs/adr. No file collides (its file is docs/agent-quickstart.md), but ops/ledger.py check reports a writer conflict. Needs OSS002-ADOPT narrowed to docs/agent-quickstart.md by its owner, or a Dot/Pedro decision"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "ADR pushed at aef8441c62c2bf7760f3d8c7d85d499da471ae83 on claude/receipts-adr (base 6090dbd312341c6ef96612d94d2cc35e97721b3d); no PR opened",
+      "source": "git ls-remote origin claude/receipts-adr -> aef8441c62c2bf7760f3d8c7d85d499da471ae83"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Design checks on Git 2.43.0: alternates scratch repo + read-tree + checkout-index ran no smudge filter or hook and gave a byte-identical tree; `git worktree add` on the same repo ran smudge, post-checkout and reference-transaction; an empty core.hooksPath stops the update-ref reference-transaction hook; notes merge -s cat_sort_uniq unions JSON-lines receipts",
+      "source": "Claude Code session 013wDukhSmJrqCHrKhnfKZnM, scratch experiment (commands in ADR 0001 §4.1, §5.2, §7.1); internal QA"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Canonical receipt size: 1,326 bytes for the ADR example, 2,869 bytes with every optional field and a 1,024-byte argv",
+      "source": "python3 json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=True) on the ADR §3.1 example, same session"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

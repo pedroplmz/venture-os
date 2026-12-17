@@ -1,0 +1,25 @@
+{
+  "id": "PF-CI-MATRIX",
+  "title": "PatchFerry CI matrix to Python 3.10-3.14 and Git 2.39/2.43 containers, plus OpenSSF Scorecard",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Claude Code",
+  "status": "queued",
+  "branch": "claude/pf-ci-matrix",
+  "base": null,
+  "scope": [
+    ".github/workflows/verify.yml",
+    ".github/workflows/scorecard.yml"
+  ],
+  "acceptance": [
+    "verify.yml: ubuntu-latest, macos-latest, windows-latest x Python 3.10-3.14; container jobs ubuntu:24.04 (asserts Git 2.43.x) and debian:12 (asserts Git 2.39.x); every action pinned by full SHA; permissions contents: read",
+    "scorecard.yml: ossf/scorecard-action pinned by SHA on push to main and weekly, publish_results true, id-token: write and security-events: write scoped to that job only",
+    "Python 3.10 and 3.11 jobs go green only after PF-R1 merges; until then they are listed as expected failures in the PR, not hidden with continue-on-error"
+  ],
+  "next_action": "M3 trust. Start after v0.1.1 is merged and tagged, so the release candidate's verify.yml is not edited mid-release; PF002-GATES owns verify.yml until then",
+  "blockers": [
+    "waits for v0.1.1 merge and tag (PF002-GATES)"
+  ],
+  "evidence": [],
+  "updated": "2026-12-17T11:00:00Z"
+}

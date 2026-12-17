@@ -1,0 +1,38 @@
+{
+  "id": "PF-R8",
+  "title": "Container sandbox backend (podman or docker, digest-pinned image) (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r8-container",
+  "base": null,
+  "scope": [
+    "src/patchferry/container.py",
+    "test_container.py"
+  ],
+  "acceptance": [
+    "test_container: an image given by tag only is refused; the digest is recorded in environment.runtime.image",
+    "test_container: a socket connect to an external address fails inside the container and the receipt says network denied",
+    "test_container: the command runs as a non-root uid with all capabilities dropped and no-new-privileges",
+    "test_container: a planted `docker`/`podman` in the current directory is ignored; the engine is resolved through find_program",
+    "test_container: on timeout the container is gone (engine ps shows none)",
+    "The tests skip without an engine locally, but on the Linux CI job they must run (fail if CI=true and they were skipped)",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: CI cannot run the engine without --privileged or root; the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust. Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch) once PF-R4 merged, then implements ADR 0001 §5.3 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [
+    "waits for PF-R4 merged"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §5.3",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

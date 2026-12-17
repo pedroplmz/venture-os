@@ -1,0 +1,38 @@
+{
+  "id": "PF-R7",
+  "title": "Git notes storage and receipt show/check (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r7-notes",
+  "base": null,
+  "scope": [
+    "src/patchferry/notes.py",
+    "test_notes.py"
+  ],
+  "acceptance": [
+    "test_notes: writing a receipt makes `git notes --ref=patchferry show <sha>` return it as one line; a second receipt appends; an identical receipt is not duplicated",
+    "test_notes: a concurrent update between read and update-ref is retried and both receipts survive; after 3 lost races the call fails and nothing is overwritten",
+    "test_notes: reference-transaction and post-commit hooks in the source repo do not run; commit.gpgSign=true with a sentinel gpg.program writes no sentinel",
+    "test_notes: two divergent notes refs merged with `git notes merge -s cat_sort_uniq` contain the union of receipts",
+    "test_notes: `check` reports an id mismatch for a tampered line and rejects a sandbox kind none receipt under the default policy",
+    "test_notes: the notes commit author and committer are `patchferry <patchferry@invalid>`; `git notes add` and porcelain are not called",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: the plumbing write needs a config key that can start a program (report to Claude Code as a security question); the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust. Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch) once PF-R2 and PF-R3 merged; CLI registration lands with PF-R6 or a follow-up on relay.py, then implements ADR 0001 §4.1, §4.3, §7.2 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [
+    "waits for PF-R2 and PF-R3 merged; CLI registration lands with PF-R6 or a follow-up on relay.py"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §4.1, §4.3, §7.2",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

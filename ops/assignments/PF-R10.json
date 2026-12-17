@@ -1,0 +1,37 @@
+{
+  "id": "PF-R10",
+  "title": "Optional mutation sample (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r10-mutation",
+  "base": null,
+  "scope": [
+    "src/patchferry/mutate.py",
+    "test_mutate.py"
+  ],
+  "acceptance": [
+    "test_mutate: the same commit and seed pick the same sites; a different commit picks different ones",
+    "test_mutate: each operator yields code that `ast.parse` accepts and that differs from the original",
+    "test_mutate: only Python files changed between base and the commit are mutated; other files' hashes are unchanged",
+    "test_mutate: a suite that catches the mutant reports it killed; an assertion-free suite reports it survived",
+    "test_mutate: each mutant runs in its own prepared sandbox and the source checkout is byte-identical afterwards",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: a mutant can write outside its own sandbox worktree; the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust. Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch) once PF-R6 merged, then implements ADR 0001 §6.3 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [
+    "waits for PF-R6 merged"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §6.3",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

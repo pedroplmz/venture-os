@@ -1,0 +1,36 @@
+{
+  "id": "PF-R2",
+  "title": "Receipt schema v1: canonical JSON, id, 8 KiB cap, validator (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r2-receipt-schema",
+  "base": null,
+  "scope": [
+    "src/patchferry/receipt.py",
+    "docs/receipt-v1.schema.json",
+    "test_receipt.py"
+  ],
+  "acceptance": [
+    "test_receipt: the ADR §3.1 example (with real hex values) canonicalizes byte-for-byte to a fixture, and `id` equals sha256 of the canonical form without `id`",
+    "test_receipt: changing any single field changes `id`; `validate()` rejects a receipt whose `id` does not match",
+    "test_receipt: rejects a float anywhere, an unknown schema major, unknown or missing top-level fields, a commit that is not 40/64 lowercase hex, argv over 32 items or 1,024 bytes, non-token claimant/verifier ids, any output-text field, and canonical size over 8,192 bytes",
+    "test_receipt: a receipt with every optional field filled and a 1,024-byte argv stays under 8,192 bytes (ADR measured 2,869)",
+    "test_receipt: the required keys in docs/receipt-v1.schema.json equal the implementation's field sets (read as JSON, no jsonschema dependency)",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: 8 KiB cannot hold the ADR's largest case; the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust. Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch), then implements ADR 0001 §3 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §3",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

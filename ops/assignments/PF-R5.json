@@ -1,0 +1,38 @@
+{
+  "id": "PF-R5",
+  "title": "Test-count parsers and Python assertion-presence scan (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r5-parsers",
+  "base": null,
+  "scope": [
+    "src/patchferry/parsers.py",
+    "test_parsers.py",
+    "testdata/parsers"
+  ],
+  "acceptance": [
+    "test_parsers: unittest text for OK, OK (skipped=1), FAILED (failures=2, errors=1) and 'Ran 0 tests'; two summaries in one output give None",
+    "test_parsers: pytest summaries including 'no tests ran' and '1 failed, 2 passed, 1 skipped, 1 xfailed'",
+    "test_parsers: JUnit XML with nested testsuites is summed; DOCTYPE and files over 1 MiB are refused",
+    "test_parsers: assertion scan returns present / partial / absent / unknown on fixtures; a helper that asserts in the same module counts; `pytest.raises` as a context manager counts; a syntax error gives unknown",
+    "test_parsers: scanned test files are never imported (a module-level sentinel side effect does not run)",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: a parser would need a third-party library; the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust. Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch) once PF-R2 merged, then implements ADR 0001 §6.1, §6.2 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [
+    "waits for PF-R2 merged"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §6.1, §6.2",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}

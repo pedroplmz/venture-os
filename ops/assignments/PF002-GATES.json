@@ -84,7 +84,12 @@
       "date": "2026-12-16",
       "claim": "Private run 49617165709 attempt 2 at 6090dbd: macOS 3.12 and 3.14 green, 31 tests OK each (10.9s/10.6s); with attempt 1 the full matrix is green: minimum-git 2.43, ubuntu/windows/macos x 3.12-3.14",
       "source": "https://github.com/pedroplmz/venture-os/actions/runs/49617165709 (jobs 153321900535, 153321900897)"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Independent re-run by a third Claude Code session (author of neither the fix nor the Windows probe) at 6090dbd312341c6ef96612d94d2cc35e97721b3d, Linux, Git 2.43.0: 31/31 tests OK, demo and benchmark exit 0 on Python 3.12.3 and 3.13.18. Mutation check with python3.13: removing cwd-as-itself (4 fail), checkout check (2), filter rejection (8), absolute-path exec (3), both showSignature layers (1), all three PATH-candidate checks (6) is caught. Single-layer removals of the entry check or the showSignature -c override survive (equivalent: a second layer blocks them). Gap (nit, not blocking): accepting relative PATH entries survives all 31 tests; ticketed in PF-R3. Windows and macOS results are the adoption session's raw logs (run 49951381169), reported, not re-run by me. Python 3.11.18: 18 failures, all from Path.is_junction (expected: 0.1.1 requires 3.12).",
+      "source": "git worktree add --detach <scratch> 6090dbd312341c6ef96612d94d2cc35e97721b3d; PATH=/usr/bin:$PATH python3.1x -B -m unittest; mutants applied to relay.py one at a time (Claude Code session 013wDukhSmJrqCHrKhnfKZnM)"
     }
   ],
-  "updated": "2026-12-16T10:10:00Z"
+  "updated": "2026-12-17T11:00:00Z"
 }

@@ -1,0 +1,34 @@
+{
+  "id": "PF-R1",
+  "title": "Python 3.10+ compatibility: Path.is_junction fallback (ADR 0001)",
+  "issue": null,
+  "repo": "pedroplmz/patchferry",
+  "owner": "Codex",
+  "status": "queued",
+  "branch": "codex/pf-r1-py310",
+  "base": null,
+  "scope": [
+    "relay.py",
+    "test_compat.py"
+  ],
+  "acceptance": [
+    "test_compat: a module-level helper `is_junction(path)` is used everywhere; `Path.is_junction` no longer appears in relay.py (asserted by reading the source)",
+    "test_compat: on POSIX the helper returns False for a regular directory, a symlink to a directory and a missing path",
+    "test_compat (Windows only, not skipped on windows-latest): a junction created with `cmd /c mklink /J` (cmd resolved by absolute path) returns True, and `validate` rejects an action path through it with 'link in action path'",
+    "Full suite, demo and benchmark pass on Python 3.10 and 3.11 (all 18 current failures at 6090dbd on 3.11.18 come from this one call)",
+    "Tests first: the first commit on the branch adds only the acceptance tests below, and CI shows them failing before the implementation commit",
+    "Standard library only. `python -B -m unittest`, `demo.py` and `benchmark.py` pass on the full PF002 CI matrix (Linux, macOS, Windows; Python 3.10-3.14 once PF-R1 is merged; Git 2.39 and 2.43 containers)",
+    "Claude Code verifies from a detached worktree and mutation-tests the new tests; a PR whose tests still pass with a fault injected into the change is rejected",
+    "STOP and set status blocked, with the reason, if: another 3.12+ dependency appears that needs a behavior change; a link check would have to be weakened to pass; the same step fails twice; the change needs a file outside scope; the ADR would have to change (ask Claude Code for an ADR amendment instead)"
+  ],
+  "next_action": "M3 trust (wider support for strangers' machines). Codex claims it per ops/PROCEDURES.md §3 (status active, base = patchferry main after v0.1.1, this branch), then implements ADR 0001 §8 test-first. Claude Code reviews; it does not implement.",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Ticket split from ADR 0001 §8",
+      "source": "pedroplmz/patchferry claude/receipts-adr @ aef8441c62c2bf7760f3d8c7d85d499da471ae83: docs/adr/0001-receipts.md"
+    }
+  ],
+  "updated": "2026-12-17T11:00:00Z"
+}
