@@ -16,8 +16,8 @@ Observation time (UTC): 2026-12-15T13:41:53.108Z
 
 | Asset / metric | Observation | Source, period, caveat |
 |---|---|---|
-| PatchFerry GitHub release | **v0.1.0**, commit `0add752c972b35275048b1eba7634d01eda2a530` | [Published GitHub release](https://github.com/pedroplmz/patchferry/releases/tag/v0.1.0); MIT source release. Separate 0.2 RC is private, not a published version. |
-| Public registry package versions | **Unverified** | PyPI namespace/project query did not establish an accessible matching release; do not claim availability or ownership. |
+| PatchFerry GitHub release | **v0.1.1**, tag `b7e562338e49a17356a0727d9b7e1b97d026b5c7` | [GitHub release](https://github.com/pedroplmz/patchferry/releases/tag/v0.1.1); supersedes v0.1.0. The 0.2 RC is private. |
+| Public registry package versions | **PatchFerry 0.1.1** | [PyPI release](https://pypi.org/project/patchferry/0.1.1/) and [successful publish run](https://github.com/pedroplmz/patchferry/actions/runs/49956475386); verified Dec 17 UTC. The published wheel and sdist SHA-256 values match the reviewed manifest values reported in [PR #31](https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792533371). |
 | Monthly public package downloads | **Unknown** | No verified registry series. Use [registry data](https://packaging.python.org/en/latest/guides/analyzing-pypi-package-downloads/) with exact package ID and fixed UTC calendar month; separately record trailing 30 days only if a program accepts that window. GitHub release assets, site visits, clones, skill installs and private QA are separate. |
 | GitHub views / unique visitors | **0 / 0 reported in the trailing 14-day window on Dec 15; daily series unknown** | [Summary-only checkpoint](traffic/patchferry/2026-12-15-summary.json), copied from an authenticated maintainer read; exact capture time and raw daily rows are unavailable. |
 | GitHub full clones / unique cloners | **0 / 0 reported in the trailing 14-day window on Dec 15; daily series unknown** | Same [summary-only checkpoint](traffic/patchferry/2026-12-15-summary.json). Do not infer installs, downloads or external use from clones. |
@@ -26,7 +26,7 @@ Observation time (UTC): 2026-12-15T13:41:53.108Z
 | Genuine external dependent packages | **None verified; true count unknown** | Track unique independent published package names and pinned source evidence separately from repo dependents. |
 | External contributors | **0 observed matched merged PRs** | Public [merged PR search](https://github.com/pedroplmz/patchferry/pulls?q=is%3Apr+is%3Amerged) returned none; this is observed PR scope, not proof of all contribution activity. Track substantive merged external PRs and deduplicated contributor identities separately over trailing 12 months. |
 | Independent use reports | **None verified** | Confirm non-founder developer, version, real workflow and repeat report/date or evidence link. No unsolicited outreach. |
-| Distribution | **GitHub source release live** | Private installable RC, docs and skill examples staged; registry, marketplace and integration listing not counted live. |
+| Distribution | **GitHub and PyPI live** | Registry publication is not external use. Internal install checks excluded; directories and external integrations are not counted as adoption. |
 | Other assets | **Private / unshipped** | R002 replay: reproducible starter candidate, needs license/privacy review. Muse reproducibility checker: internal pending corrections. Skill applicability benchmark: experiment, no uplift yet. Handoff experiment: bounded research, not a release. Ledgerdesk and private holdouts excluded. |
 
 ## Traffic preservation
