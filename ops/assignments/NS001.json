@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "S1: finish CONTRIBUTING/good-first-issues (OSS002-ADOPT, PR 2 to main needs non-author review) and the OpenSSF Scorecard workflow. S2: PyPI part reached (0.1.1); Claude Code plugin/skill and MCP remain",
+  "next_action": "S1: remaining item is the OpenSSF Scorecard workflow (contributor docs + 5 good-first-issues met). S2: PyPI reached (0.1.1); Claude Code plugin/skill and MCP remain",
   "blockers": [],
   "evidence": [
     {
@@ -44,7 +44,12 @@
       "date": "2026-12-17",
       "claim": "Daily cycle 2026-12-17: direction stays ON HOLD (no ops/DECISION-2026-12-16/17 file on main or ledger; PR 39 referee decision is unmerged and authored by a Claude session). Receipts ADR and PF-R1..R10 tickets on claude/adoring-faraday-hdf5qp @ 52e653921f8047e42d9231d8c0a8dc5ed4486320 were created before the hold and are not adopted into this ledger.",
       "source": "git ls-tree origin/main ops/; https://github.com/pedroplmz/venture-os/pull/39; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792316374"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "S1 contributor docs and 5 good-first-issues met: CONTRIBUTING/quickstart/LangGraph example on main eefd94a; issues #6-#10 open with good first issue label",
+      "source": "api.github.com repos/pedroplmz/patchferry"
     }
   ],
-  "updated": "2026-12-17T10:00:00Z"
+  "updated": "2026-12-17T14:35:00Z"
 }

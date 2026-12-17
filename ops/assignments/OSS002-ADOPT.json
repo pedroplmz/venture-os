@@ -4,9 +4,7 @@
     "Quickstart works from v0.1.x source in a clean environment",
     "LangGraph example shells out to the CLI, tested in a clean venv"
   ],
-  "blockers": [
-    "Pedro: approve filing good-first-issues in public pedroplmz/patchferry (agents do not post publicly under operating law 4 unless Pedro says so)"
-  ],
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -22,14 +20,19 @@
       "date": "2026-12-17",
       "claim": "patchferry PR 2 reported merged at e41fe056a7827dc20b5639c9305a54a748fe4cee after non-author APPROVE and 20/20 green checks (quickstart finish generation fixed). Reported, not verified by this cycle: pedroplmz/patchferry was not attached to this run.",
       "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7793163849; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792571648"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "PR 2 merged to main eefd94a after non-author review and full CI green at e41fe05; good-first-issues #6-#10 open (filed with Pedro's yes 2026-12-17 14:28Z)",
+      "source": "api.github.com repos/pedroplmz/patchferry pulls/2, branches/main, issues?labels=good first issue; PR31 7793163849"
     }
   ],
-  "updated": "2026-12-17T10:00:00Z",
+  "updated": "2026-12-17T14:35:00Z",
   "id": "OSS002-ADOPT",
   "title": "Agent quickstart docs and LangGraph example for first outside users (adoption thread)",
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "blocked",
+  "status": "done",
   "branch": "claude/oss002-adoption-docs",
   "base": "0add752c972b35275048b1eba7634d01eda2a530",
   "scope": [
@@ -38,5 +41,5 @@
     "CONTRIBUTING.md",
     ".github/ISSUE_TEMPLATE/"
   ],
-  "next_action": "If Pedro approves, file 5 real good-first-issues drafted from the quickstart review; otherwise Pedro files them from drafts."
+  "next_action": "Done. Follow-up: respond to anyone who picks up #6-#10"
 }
