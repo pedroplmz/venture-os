@@ -13,7 +13,7 @@ import sys
 
 FIELDS = {"id", "title", "issue", "repo", "owner", "status", "branch", "base", "scope",
           "acceptance", "next_action", "blockers", "evidence", "updated"}
-OWNERS = {"Claude Code", "Codex", "Muse", "Dot", "ChatGPT", "Grok", "Pedro", "unassigned"}
+OWNERS = {"Claude Code", "Claude", "Codex", "Muse", "Dot", "ChatGPT", "Grok", "Pedro", "unassigned"}
 STATUSES = ("active", "review", "blocked", "queued", "done", "archived")
 WRITING = {"active", "review"}
 SHA = re.compile(r"[0-9a-f]{40}")

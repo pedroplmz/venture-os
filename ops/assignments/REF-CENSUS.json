@@ -1,0 +1,28 @@
+{
+  "id": "REF-CENSUS",
+  "title": "Referee contestant census, referee prior-art kill check and name check (M3 trust)",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "ChatGPT",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "research/referee/census/"
+  ],
+  "acceptance": [
+    "research/referee/census/CENSUS.md lists every candidate contestant with link, licence, version and date, install method, what it checks, network, secrets or paid-API needs, and public maintainer route",
+    "Verdict on whether a standing, neutral tool-against-tool comparison of claim verifiers already exists: GAP OPEN, GAP NARROW or GAP CLOSED, with citations",
+    "Five candidate names checked against GitHub, PyPI, npm, arXiv and existing benchmarks; ClaimBench excluded as taken"
+  ],
+  "next_action": "Pedro pastes the ChatGPT prompt from the plan doc; day-3 kill check due 2026-12-19",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-16",
+      "claim": "Assigned by the referee decision",
+      "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    }
+  ],
+  "updated": "2026-12-17T02:40:00Z"
+}

@@ -18,6 +18,21 @@
   "blockers": [],
   "evidence": [
     {
+      "date": "2026-12-16",
+      "claim": "Verdict GAP CLOSED for rerunning agent claims and attaching receipts; recommends integrating trustbut or agent-done-or-not instead of building",
+      "source": "https://github.com/pedroplmz/venture-os/pull/37 at b0c1a9531043217e94a8c93133236bc140579c4b"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "trustbut row held on a check of its public README: reruns tests in a worktree at head, runs new tests against base, posts a sticky PR receipt, Apache-2.0",
+      "source": "https://github.com/isAlmogK/trustbut read by Claude on 2026-12-16"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "agent-done-or-not row not checked: fetch rate-limited",
+      "source": "https://github.com/marketplace/actions/agent-done-or-not, fetch failed 2026-12-16"
+    },
+    {
       "date": "2026-12-17",
       "claim": "Verdict as filed by the author (reported, not verified): GAP CLOSED for the generic receipts function (trustbut, agent-done-or-not, claim-check, AgentProof and others already rerun claimed checks and post PR receipts); only owner/generation-fenced, receiver-run, precommitted handoff acceptance survives as an unproven hypothesis. 32 cited comparator rows, desk research only.",
       "source": "https://github.com/pedroplmz/venture-os/pull/37 @ b0c1a9531043217e94a8c93133236bc140579c4b, research/prior-art/RECEIPTS.md"

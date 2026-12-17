@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "repository": "pedroplmz/patchferry",
+  "captured_at": "2026-12-15T16:22:49+00:00",
+  "internal_logins": [
+    "pedroplmz"
+  ],
+  "metrics": [
+    {
+      "id": "pypi_published",
+      "track": "A",
+      "source": "https://pypi.org/pypi/patchferry/json",
+      "window": "at capture",
+      "value": false,
+      "status": "measured",
+      "note": "pypi.org/pypi/patchferry/json returned 404"
+    },
+    {
+      "id": "pypi_downloads_last_month",
+      "track": "A",
+      "source": "pypistats.org or BigQuery pypi.file_downloads",
+      "window": "previous full UTC calendar month",
+      "value": null,
+      "status": "unknown",
+      "note": "not on PyPI; there are no registry downloads to measure"
+    },
+    {
+      "id": "dependent_repos",
+      "track": "A'",
+      "source": "https://github.com/pedroplmz/patchferry/network/dependents",
+      "window": "at capture",
+      "value": null,
+      "status": "unknown",
+      "note": "GitHub has no REST endpoint for dependents; read the dependency graph page by hand"
+    },
+    {
+      "id": "stars_external",
+      "track": "F",
+      "source": "GET repos/pedroplmz/patchferry/stargazers",
+      "window": "all time",
+      "value": 0,
+      "status": "measured",
+      "note": "external: []; internal or bot excluded: 1"
+    },
+    {
+      "id": "forks_external",
+      "track": "F",
+      "source": "GET repos/pedroplmz/patchferry/forks",
+      "window": "all time",
+      "value": 0,
+      "status": "measured",
+      "note": "external: []; internal or bot excluded: 0"
+    },
+    {
+      "id": "views_14d",
+      "track": "F",
+      "source": "GET repos/pedroplmz/patchferry/traffic/views",
+      "window": "GitHub trailing 14 days",
+      "value": {
+        "count": 0,
+        "uniques": 0
+      },
+      "status": "measured",
+      "note": "includes Venture's own visits and clones; GitHub does not identify visitors"
+    },
+    {
+      "id": "clones_14d",
+      "track": "F",
+      "source": "GET repos/pedroplmz/patchferry/traffic/clones",
+      "window": "GitHub trailing 14 days",
+      "value": {
+        "count": 0,
+        "uniques": 0
+      },
+      "status": "measured",
+      "note": "includes Venture's own visits and clones; GitHub does not identify visitors"
+    },
+    {
+      "id": "referrers_14d",
+      "track": "F",
+      "source": "GET repos/pedroplmz/patchferry/traffic/popular/referrers",
+      "window": "GitHub trailing 14 days",
+      "value": [],
+      "status": "measured",
+      "note": ""
+    },
+    {
+      "id": "external_contributors_merged_12m",
+      "track": "D",
+      "source": "GET repos/pedroplmz/patchferry/pulls?state=all (merged_at)",
+      "window": "trailing 365 days",
+      "value": 0,
+      "status": "measured",
+      "note": "external: []; internal or bot excluded: 0"
+    },
+    {
+      "id": "external_issue_or_pr_authors",
+      "track": "D",
+      "source": "GET repos/pedroplmz/patchferry/issues?state=all",
+      "window": "all time",
+      "value": 0,
+      "status": "measured",
+      "note": "external: []; internal or bot excluded: 2"
+    },
+    {
+      "id": "median_first_response_hours",
+      "track": "D",
+      "source": "GET repos/pedroplmz/patchferry/issues/*/comments",
+      "window": "all time",
+      "value": null,
+      "status": "unknown",
+      "note": "no external issue or PR has a reply yet"
+    },
+    {
+      "id": "releases",
+      "track": "E",
+      "source": "GET repos/pedroplmz/patchferry/releases",
+      "window": "all time",
+      "value": [
+        {
+          "tag": "v0.1.0",
+          "published_at": "2026-12-15T04:28:42Z"
+        }
+      ],
+      "status": "measured",
+      "note": ""
+    },
+    {
+      "id": "maintainer_merged_prs_elsewhere_12m",
+      "track": "C",
+      "value": 0,
+      "status": "lower_bound",
+      "source": "GET search/issues q=is:pr is:merged author:pedroplmz -user:pedroplmz merged:>=2025-12-15",
+      "window": "trailing 365 days",
+      "note": "search only covers repositories this token can see; confirm on github.com"
+    }
+  ]
+}

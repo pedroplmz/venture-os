@@ -1,0 +1,27 @@
+{
+  "id": "OPS-SIMPLIFY",
+  "title": "Max 3 active writers; internal management about 5% of effort; one weekly review page",
+  "owner": "Claude Code",
+  "status": "queued",
+  "scope": [
+    "ops/reviews/"
+  ],
+  "acceptance": [
+    "M4: weekly review reports effort split vs 40/25/15/15/5",
+    "Writer cap enforced in the ledger only after Pedro approves"
+  ],
+  "next_action": "Draft the first weekly review page after #39 merges",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
+      "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    }
+  ],
+  "updated": "2026-12-17T16:30:00Z"
+}
