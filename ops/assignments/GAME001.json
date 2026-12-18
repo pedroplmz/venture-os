@@ -17,7 +17,7 @@
     "Eval plan compares against an unmodified agent and the strongest alternative, run by an agent other than the builder, before any superiority claim",
     "Does not take capacity from PatchFerry commitments (PF-RESUME, PF-RELIABILITY)"
   ],
-  "next_action": "Pedro or Muse runs eval/README.md scenarios in real Roblox Studio (Windows/macOS); Claude Code fixes what breaks",
+  "next_action": "Pedro reviews PR #44 (installer + faster save/restore; verified at 13c4c77 except Lune paths). Native-tools baseline in real Roblox Studio (issue #42) still needs a confirmed runtime and independent scorer before any further implementation",
   "blockers": [],
   "evidence": [
     {
@@ -29,7 +29,12 @@
       "date": "2026-12-17",
       "claim": "Official Roblox Studio agent plugin has no checkpoint/undo feature and advises manual version saves; RoClicks, awesome-gamedev-agent-skills and Tencent GCA have none either",
       "source": "github.com/Roblox/roblox-studio-agent-plugin, roclicks.gg/skills, github.com/Tencent/Game-Creation-Agents (read 2026-12-17)"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Verified PR #44 head 13c4c7732b6dbd90650d887bb1b385f9e1d3f338 in a stripped env: tools/verify.py status pass, dirty=false (node from /opt/node22 added to PATH; without it only the p003 node suite fails on 'node not on PATH'). game001 suite 27 tests: 16 skipped without lupa/lune; with lupa==2.6 in a scratch venv 25 pass, 2 skipped (Lune absent, so the Lune round-trip and scenario are NOT verified). Fault injection: disabling the ownership check at prototypes/game001/install.py:60 makes test_install.test_never_overwrites_someone_elses_skill fail. Verdict APPROVE for the tested scope; independence limited (same agent type authored it). PR #43 (030d863) merged to main 2026-12-18T03:17Z.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/44"
     }
   ],
-  "updated": "2026-12-17T17:10:00Z"
+  "updated": "2026-12-18T09:54:19Z"
 }

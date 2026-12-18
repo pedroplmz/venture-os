@@ -36,9 +36,14 @@
       "date": "2026-12-17",
       "claim": "Metrics window read 2026-12-17T09:55Z. Seen (views): UNKNOWN, patchferry traffic API not readable (this run was not given pedroplmz/patchferry, HTTP 403). Tried: PyPI patchferry 0.1.1 published (wheel 2026-12-17T02:07:51Z, sdist 02:07:52Z), downloads UNKNOWN (pypistats.org blocked by network policy); Venture-originated installs exist (release verification pip installs 2026-12-17) and are internal. Kept: UNKNOWN (dependents not readable). Shaped: UNKNOWN. None of these are zero.",
       "source": "GET https://pypi.org/pypi/patchferry/json at 2026-12-17T09:54:58Z; gh api repos/pedroplmz/patchferry -> 403; pypistats.org connect_rejected"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Metrics window read 2026-12-18T09:54:19Z: Seen, Tried, Kept, Shaped all UNKNOWN for this window. pedroplmz/patchferry is not attached to the scheduled task (HTTP 403), so traffic views/clones and dependents were not readable; PyPI downloads not fetched (no permitted source this run). Reported by Dot, not verified: patchferry 0.1.1 still on PyPI; external PR #11 open, not a verified Shaped outcome.",
+      "source": "gh api repos/pedroplmz/patchferry (403); venture-os PR #31 comment 7826397174"
     }
   ],
-  "updated": "2026-12-17T10:00:00Z",
+  "updated": "2026-12-18T09:54:19Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",

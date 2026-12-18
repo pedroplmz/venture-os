@@ -15,14 +15,19 @@
     "Verdict on whether a standing, neutral tool-against-tool comparison of claim verifiers already exists: GAP OPEN, GAP NARROW or GAP CLOSED, with citations",
     "Five candidate names checked against GitHub, PyPI, npm, arXiv and existing benchmarks; ClaimBench excluded as taken"
   ],
-  "next_action": "Pedro pastes the ChatGPT prompt from the plan doc; day-3 kill check due 2026-12-19",
+  "next_action": "Pedro pastes today's REF-CENSUS prompt (PR #31) into ChatGPT; verdict due 2026-12-19. If a standing neutral comparison of claim verifiers exists, propose contributing to it instead",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-16",
       "claim": "Assigned by the referee decision",
       "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "No ChatGPT census output found on PR #31, #37 or #39 since 2026-12-17T09:55Z; day-3 gate is 2026-12-19",
+      "source": "venture-os PR #31 comments through 7826397174"
     }
   ],
-  "updated": "2026-12-17T02:40:00Z"
+  "updated": "2026-12-18T09:54:19Z"
 }
