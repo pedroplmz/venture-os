@@ -4,9 +4,9 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "queued",
-  "branch": null,
-  "base": null,
+  "status": "review",
+  "branch": "claude/project-thread-uh8n8j",
+  "base": "652676dc2600824096ff2900782e545f506e29fa",
   "scope": [
     "skills/patchferry-resume/"
   ],
@@ -15,7 +15,7 @@
     "Receiver re-runs recorded acceptance checks before continuing; mismatches are reported, not trusted",
     "Reproducible comparison vs agent-handoff/AgentCarry with negative results"
   ],
-  "next_action": "Pedro answers the trust-boundary question; then a non-builder agent installs the top 3 baselines and checks the 'not described' rows; then build",
+  "next_action": "ChatGPT or Codex security-reviews patchferry PR #14; then the /patchferry-resume skill for Claude Code and Codex",
   "blockers": [],
   "evidence": [
     {
@@ -27,7 +27,12 @@
       "date": "2026-12-18",
       "claim": "Day 1-7 baseline: 8 handoff tools move context; none described re-checking state or re-running claimed tests on resume (desk research, not reproduced). First spec with trust boundary written",
       "source": "research/pf-resume/BASELINES-AND-SPEC.md"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Pedro approved repo-declared, opt-in check execution (decision card 2026-12-18T16:33Z). First piece built: patchferry check at d5a635cc1b029efd617db6b3c72668b499f1632d, 10 new tests; awaiting non-builder security review",
+      "source": "https://github.com/pedroplmz/patchferry/pull/14"
     }
   ],
-  "updated": "2026-12-18T16:45:00Z"
+  "updated": "2026-12-18T17:20:00Z"
 }
