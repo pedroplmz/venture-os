@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "branch": "claude/project-thread-uh8n8j",
   "base": "eefd94af5f8c7a549de64d027e5604a4da0b5b53",
   "scope": [
@@ -14,14 +14,19 @@
     "M3: python -B -m unittest -v passes with real Git (20/20) and skips 2 with a reason under a no-programs git wrapper",
     "Non-author review before merge"
   ],
-  "next_action": "Pedro reviews and merges patchferry PR #13",
+  "next_action": "",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-17",
       "claim": "Reproduced the 2 failures reported in PR #11 at eefd94a; cause is a sandbox git wrapper; fix at 7ba9d3912995bc10405e2366dd85c938c27c78bc",
       "source": "https://github.com/pedroplmz/patchferry/pull/13"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Merged on Pedro's explicit approval at patchferry main 652676dc2600824096ff2900782e545f506e29fa (19/20 checks green; macOS 3.14 never got a runner)",
+      "source": "https://github.com/pedroplmz/patchferry/pull/13"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-18T17:20:00Z"
 }
