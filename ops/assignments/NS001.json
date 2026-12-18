@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "S1: OpenSSF Scorecard workflow remains. Good-first-issue quota (5) needs patchferry access; issues #6-#10 were reported filed before the 2026-12-17 ruling, so check whether they already use the quota before filing any more",
+  "next_action": "S1: OpenSSF Scorecard workflow remains. Good-first-issue quota is used up (issues #6-#10); file no more without Pedro",
   "blockers": [],
   "evidence": [
     {
@@ -54,7 +54,12 @@
       "date": "2026-12-18",
       "claim": "Pedro, writing as himself: direction is Referee (option c; a, b, d closed); agents may file up to 5 good-first-issues in pedroplmz/patchferry from the Referee ADR or known bugs, labeled, with 'Filed by Venture's AI agents' in the body, no other public posts; PR #38 waits and venture-os stays private",
       "source": "venture-os PR #31 comment 7809122413"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Pedro confirmed patchferry issues #6-#10 count toward the 5 good-first-issue limit: quota used, no more agent-filed issues",
+      "source": "Pedro in the Claude Code session of 2026-12-18, live reply approving the three questions on PR #31 comment 7836891185"
     }
   ],
-  "updated": "2026-12-18T09:54:19Z"
+  "updated": "2026-12-18T16:30:46Z"
 }
