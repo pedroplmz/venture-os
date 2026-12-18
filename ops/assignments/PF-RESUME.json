@@ -15,14 +15,19 @@
     "Receiver re-runs recorded acceptance checks before continuing; mismatches are reported, not trusted",
     "Reproducible comparison vs agent-handoff/AgentCarry with negative results"
   ],
-  "next_action": "Start after the day-7 comparison against existing handoff tools",
+  "next_action": "Pedro answers the trust-boundary question; then a non-builder agent installs the top 3 baselines and checks the 'not described' rows; then build",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-17",
       "claim": "Primary product in the joint strategy revision 2",
       "source": "ops/STRATEGY-2026-12-17-joint.md revision 2 (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Day 1-7 baseline: 8 handoff tools move context; none described re-checking state or re-running claimed tests on resume (desk research, not reproduced). First spec with trust boundary written",
+      "source": "research/pf-resume/BASELINES-AND-SPEC.md"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-18T16:45:00Z"
 }
