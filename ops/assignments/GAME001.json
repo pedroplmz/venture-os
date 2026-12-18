@@ -1,0 +1,35 @@
+{
+  "id": "GAME001",
+  "title": "GAME001: open-source Agent Skills for AI game creators; first capability last-playable (Claude Code + Roblox Studio)",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "active",
+  "branch": "claude/project-thread-dh88e7",
+  "base": "607b316969a505c43bc4d8018c316b98c5e78991",
+  "scope": [
+    "prototypes/game001/",
+    ".github/workflows/game001.yml"
+  ],
+  "acceptance": [
+    "One installable skill for Claude Code + official Roblox Studio MCP: checkpoint, mark playable, diff, restore last playable",
+    "Regression tests run the exact execute_luau chunk; CI runs them without skipping",
+    "Eval plan compares against an unmodified agent and the strongest alternative, run by an agent other than the builder, before any superiority claim",
+    "Does not take capacity from PatchFerry commitments (PF-RESUME, PF-RELIABILITY)"
+  ],
+  "next_action": "Pedro or Muse runs eval/README.md scenarios in real Roblox Studio (Windows/macOS); Claude Code fixes what breaks",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-17",
+      "claim": "Pedro mandated GAME001 as an independent lean workstream, Claude Code + Roblox Studio first",
+      "source": "Venture OS project chat, Pedro, 2026-12-17T16:36Z"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Official Roblox Studio agent plugin has no checkpoint/undo feature and advises manual version saves; RoClicks, awesome-gamedev-agent-skills and Tencent GCA have none either",
+      "source": "github.com/Roblox/roblox-studio-agent-plugin, roclicks.gg/skills, github.com/Tencent/Game-Creation-Agents (read 2026-12-17)"
+    }
+  ],
+  "updated": "2026-12-17T17:10:00Z"
+}
