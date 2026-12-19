@@ -34,7 +34,12 @@
       "date": "2026-12-18",
       "claim": "Pedro, writing as himself, ruled that ChatGPT's review of patchferry PR #5 counts as the non-author ADR approval. Not reproduced: this run could not read PR #5 or the ADR text.",
       "source": "venture-os PR #31 comment 7809122413"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Fourth scheduled run without pedroplmz/patchferry attached (HTTP 403 on 2026-12-19); REF-H1..H8 still not recorded, no security review of trustbut/agent-done-or-not",
+      "source": "gh api repos/pedroplmz/patchferry -> 403"
     }
   ],
-  "updated": "2026-12-18T09:54:19Z"
+  "updated": "2026-12-19T09:58:00Z"
 }

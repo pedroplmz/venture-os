@@ -15,8 +15,10 @@
     "Verdict on whether a standing, neutral tool-against-tool comparison of claim verifiers already exists: GAP OPEN, GAP NARROW or GAP CLOSED, with citations",
     "Five candidate names checked against GitHub, PyPI, npm, arXiv and existing benchmarks; ClaimBench excluded as taken"
   ],
-  "next_action": "Pedro pastes today's REF-CENSUS prompt (PR #31) into ChatGPT; verdict due 2026-12-19. If a standing neutral comparison of claim verifiers exists, propose contributing to it instead",
-  "blockers": [],
+  "next_action": "Pedro pastes the REF-CENSUS prompt (PR #31, 2026-12-19) into ChatGPT, or reassigns it; census must cover SAICA-Bench (saica.ai) and OverclaimBench explicitly and state GAP OPEN/NARROW/CLOSED. Pedro then decides: contribute to SAICA-Bench, or keep Referee internal per strategy rev 2",
+  "blockers": [
+    "Founder relay to ChatGPT outstanding since 2026-12-17 (about 48 h); day-3 gate date passed"
+  ],
   "evidence": [
     {
       "date": "2026-12-16",
@@ -27,7 +29,17 @@
       "date": "2026-12-18",
       "claim": "No ChatGPT census output found on PR #31, #37 or #39 since 2026-12-17T09:55Z; day-3 gate is 2026-12-19",
       "source": "venture-os PR #31 comments through 7826397174"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Day-3 gate (2026-12-19): no ChatGPT census output on venture-os PR #31, #37, #39 or any branch through comment 7851423777. Gate MISSED by the owner, not failed.",
+      "source": "venture-os PR #31 comments 7836891185..7851423777; gh api pulls?state=all"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Input for the gate, NOT the census (Claude Code CTO pre-check, 2 sources read 2026-12-19). Merged joint strategy rev 2 names SAICA-Bench and 'overclaim' as the overlap candidates. SAICA-Bench (V. Rakivnenko, 2026-12-03, v3, leaderboard, 'a benchmark for tools and LLMs that catch coding agents' failure modes') is STANDING and partly overlaps: it scores MyPy, Pyright and LLM reviewers, not done/tests-pass claim verifiers such as trustbut or agent-done-or-not; licence not stated. OverclaimBench (Tara Research, LessWrong 2026-11-05, arXiv 2609.20812) is a one-off study of 12 agents, not of verifier tools. Reading: GAP NARROW, pending ChatGPT's full census.",
+      "source": "https://pub.towardsai.net/saica-bench-is-the-most-expensive-model-the-best-code-reviewer-69bdac0ee3f8 ; https://www.lesswrong.com/posts/HjDuFZnQrr7rimHmg/frontier-coding-agents-claim-work-they-didn-t-do ; ops/STRATEGY-2026-12-17-joint.md lines 32 and 108"
     }
   ],
-  "updated": "2026-12-18T09:54:19Z"
+  "updated": "2026-12-19T09:58:00Z"
 }
