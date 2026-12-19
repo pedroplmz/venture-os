@@ -4,9 +4,9 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
-  "branch": "claude/project-thread-uh8n8j",
-  "base": "652676dc2600824096ff2900782e545f506e29fa",
+  "status": "queued",
+  "branch": null,
+  "base": null,
   "scope": [
     "skills/patchferry-resume/"
   ],
@@ -15,7 +15,7 @@
     "Receiver re-runs recorded acceptance checks before continuing; mismatches are reported, not trusted",
     "Reproducible comparison vs agent-handoff/AgentCarry with negative results"
   ],
-  "next_action": "ChatGPT or Codex security-reviews patchferry PR #14; then the /patchferry-resume skill for Claude Code and Codex",
+  "next_action": "Pedro answers PR #46's question (may PatchFerry run the repository's own declared checks, opt-in?); then a security review before any build. PR #46 author should drop its ops/assignments edits and let the ledger record them",
   "blockers": [],
   "evidence": [
     {
@@ -24,15 +24,10 @@
       "source": "ops/STRATEGY-2026-12-17-joint.md revision 2 (branch claude/project-thread-uh8n8j)"
     },
     {
-      "date": "2026-12-18",
-      "claim": "Day 1-7 baseline: 8 handoff tools move context; none described re-checking state or re-running claimed tests on resume (desk research, not reproduced). First spec with trust boundary written",
-      "source": "research/pf-resume/BASELINES-AND-SPEC.md"
-    },
-    {
-      "date": "2026-12-18",
-      "claim": "Pedro approved repo-declared, opt-in check execution (decision card 2026-12-18T16:33Z). First piece built: patchferry check at d5a635cc1b029efd617db6b3c72668b499f1632d, 10 new tests; awaiting non-builder security review",
-      "source": "https://github.com/pedroplmz/patchferry/pull/14"
+      "date": "2026-12-19",
+      "claim": "PR #46 (claude/project-thread-uh8n8j @ 5c92b614ba3fa63fbe3222acaa8b866bcf438882, draft) delivers the day 1-7 baselines: 8 transfer tools, none described as re-checking state; spec for a resume report. Verified by Claude Code (not the author): tools/verify.py pass, dirty=false in stripped env; spot-check CONFIRMED: agentswap on PyPI is 0.1.0, MIT, uploaded 2026-08-07T20:38:25Z. Second fact (baton, 26 stars) not checked: no github.com fetch this run. Risk: the PR edits ops/assignments/PF-RESUME.json and PF-RELIABILITY.json off the ledger branch, which will conflict with the ledger.",
+      "source": "env -i ... python3 -B tools/verify.py at 5c92b61; https://pypi.org/pypi/agentswap/json"
     }
   ],
-  "updated": "2026-12-18T17:20:00Z"
+  "updated": "2026-12-19T09:58:00Z"
 }

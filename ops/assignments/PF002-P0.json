@@ -10,9 +10,7 @@
     "Full inventory of relay's git subprocess calls and their effective local/worktree/included config recorded, with sentinel tests for each program-spawning path found",
     "README and SECURITY.md state the trust boundary (trusted, quiescent local checkout; no untrusted-repo isolation claim) and match the fixed behavior"
   ],
-  "blockers": [
-    "Muse's raw Linux failure output (stdout, stderr, exit code, env) not supplied"
-  ],
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -53,17 +51,22 @@
       "date": "2026-12-15",
       "claim": "Independent Linux verification of 28d9aaf (Ubuntu 24.04, Python 3.12.3 and 3.13, Git 2.43.0, stripped env): 26/26 pass, demo and benchmark exit 0; new signature test fails on 0add752 sources and passes on 28d9aaf; independent sentinel probe with signed HEAD validates (exit 0) and gpg.program does not run",
       "source": "audit thread session_013wDukh5ryJP3vJqp3L4D8C; python3.12 -B -m unittest discover; /tmp probe"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Remaining P0 items (--no-show-signature, unsigned/config-unchanged control) completed on release/v0.1.1-gates by PF002-GATES; relay.py and test_hardening.py transferred to PF002-GATES until v0.1.1 merges",
+      "source": "pedroplmz/patchferry 0f9d8b5"
     }
   ],
-  "updated": "2026-12-15T16:50:00Z",
+  "updated": "2026-12-15T16:40:00Z",
   "id": "PF002-P0",
   "title": "PatchFerry Linux filter regression: reproduce or rule out, then widen CI",
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "blocked",
+  "status": "done",
   "scope": [
     "test_hardening.py",
     "relay.py"
   ],
-  "next_action": "Claude Code (Windows): add --no-show-signature on the history call and an unsigned-commit control test on claude/pf002-p0-filter-cases; docs, CI matrix and subprocess inventory moved to PF002-GATES"
+  "next_action": ""
 }

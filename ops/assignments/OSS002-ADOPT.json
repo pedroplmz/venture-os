@@ -5,18 +5,41 @@
     "LangGraph example shells out to the CLI, tested in a clean venv"
   ],
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T16:30:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Draft PR pedroplmz/patchferry#2 at 0ae8dd5 (stacked on a030de6): docs/agent-quickstart.md and examples/langgraph/; 26 unittest OK; LangGraph example exit 0 with langgraph 1.3.3; quickstart reproduced in a scratch repo; Windows/macOS example unverified",
+      "source": "adoption thread report, https://github.com/pedroplmz/patchferry/pull/2"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "1afa7ba (CONTRIBUTING, feature-request template, PR template; merged 5caebea): python3.12 unittest 27/27 OK 4.0s, demo.py done, benchmark relay 10/10 stale_rejected (Linux, Git 2.43.0, stripped env). Public CI runs 49617385791/49617371356: all jobs green except macOS 3.13/3.14 cancelled after 20 min without a runner (capacity, not a test failure)",
+      "source": "pedroplmz/patchferry claude/oss002-adoption-docs @ 1afa7ba69748ec3fa1ae4ae9a1715b6c58a8213c; https://github.com/pedroplmz/patchferry/actions/runs/49617385791"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "patchferry PR 2 reported merged at e41fe056a7827dc20b5639c9305a54a748fe4cee after non-author APPROVE and 20/20 green checks (quickstart finish generation fixed). Reported, not verified by this cycle: pedroplmz/patchferry was not attached to this run.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7793163849; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792571648"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "PR 2 merged to main eefd94a after non-author review and full CI green at e41fe05; good-first-issues #6-#10 open (filed with Pedro's yes 2026-12-17 14:28Z)",
+      "source": "api.github.com repos/pedroplmz/patchferry pulls/2, branches/main, issues?labels=good first issue; PR31 7793163849"
+    }
+  ],
+  "updated": "2026-12-17T14:35:00Z",
   "id": "OSS002-ADOPT",
   "title": "Agent quickstart docs and LangGraph example for first outside users (adoption thread)",
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "done",
   "branch": "claude/oss002-adoption-docs",
   "base": "0add752c972b35275048b1eba7634d01eda2a530",
   "scope": [
     "docs/",
-    "examples/"
+    "examples/",
+    "CONTRIBUTING.md",
+    ".github/ISSUE_TEMPLATE/"
   ],
-  "next_action": "Adoption thread writes docs/ and examples/; does not touch relay.py, README.md, pyproject.toml, skills/ or CI"
+  "next_action": "Done. Follow-up: respond to anyone who picks up #6-#10"
 }

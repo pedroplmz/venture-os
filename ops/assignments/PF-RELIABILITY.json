@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "done",
+  "status": "review",
   "branch": "claude/project-thread-uh8n8j",
   "base": "eefd94af5f8c7a549de64d027e5604a4da0b5b53",
   "scope": [
@@ -14,7 +14,7 @@
     "M3: python -B -m unittest -v passes with real Git (20/20) and skips 2 with a reason under a no-programs git wrapper",
     "Non-author review before merge"
   ],
-  "next_action": "",
+  "next_action": "Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified",
   "blockers": [],
   "evidence": [
     {
@@ -23,10 +23,10 @@
       "source": "https://github.com/pedroplmz/patchferry/pull/13"
     },
     {
-      "date": "2026-12-17",
-      "claim": "Merged on Pedro's explicit approval at patchferry main 652676dc2600824096ff2900782e545f506e29fa (19/20 checks green; macOS 3.14 never got a runner)",
-      "source": "https://github.com/pedroplmz/patchferry/pull/13"
+      "date": "2026-12-18",
+      "claim": "Reported by Dot (not verified this run, no patchferry access): patchferry PR #13 merged at head 7ba9d391; external PR #11 still open at e81a3aa with 2 cancelled macOS jobs",
+      "source": "venture-os PR #31 comment 7826397174"
     }
   ],
-  "updated": "2026-12-18T17:20:00Z"
+  "updated": "2026-12-18T09:54:19Z"
 }

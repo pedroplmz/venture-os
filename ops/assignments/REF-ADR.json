@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "blocked",
   "branch": "claude/referee-adr",
   "base": "b7e562338e49a17356a0727d9b7e1b97d026b5c7",
   "scope": [
@@ -15,8 +15,10 @@
     "Tickets REF-H1..H8 recorded in venture-os ops/assignments with scope, tests-first acceptance and a stop condition",
     "Draft PR only; Claude Code does not implement tickets it will verify"
   ],
-  "next_action": "Pedro (or a reviewer other than the author) reviews patchferry PR #5; after approval Claude Code records REF-H1..H8 tickets for Codex",
-  "blockers": [],
+  "next_action": "Approval condition met per Pedro. First run with patchferry access: read the ADR at PR #5 head, record REF-H1..H8 (owner Codex, queued, tests-first acceptance, stop condition) and post Codex prompts on PR #31; security review of pinned trustbut and agent-done-or-not before REF-H5",
+  "blockers": [
+    "pedroplmz/patchferry not attached to the scheduled task (HTTP 403 on 2026-12-18); REF-H1..H8 scope must be taken from the ADR text, so tickets are not recorded from memory"
+  ],
   "evidence": [
     {
       "date": "2026-12-16",
@@ -27,7 +29,17 @@
       "date": "2026-12-16",
       "claim": "ADR drafted at patchferry 60b824f8f88b569d7300810fbc1ea89e0a1b5cda; docs-only; unittest OK in a stripped env (Python 3.13.18, Git 2.43.0); two control tests fail only with the reviewer host's global Git config, also on main",
       "source": "https://github.com/pedroplmz/patchferry/pull/5"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Pedro, writing as himself, ruled that ChatGPT's review of patchferry PR #5 counts as the non-author ADR approval. Not reproduced: this run could not read PR #5 or the ADR text.",
+      "source": "venture-os PR #31 comment 7809122413"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Fourth scheduled run without pedroplmz/patchferry attached (HTTP 403 on 2026-12-19); REF-H1..H8 still not recorded, no security review of trustbut/agent-done-or-not",
+      "source": "gh api repos/pedroplmz/patchferry -> 403"
     }
   ],
-  "updated": "2026-12-17T03:05:00Z"
+  "updated": "2026-12-19T09:58:00Z"
 }
