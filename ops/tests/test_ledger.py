@@ -138,6 +138,27 @@ class LedgerCLI(unittest.TestCase):
         self.assertIn("Run the suite on Git 2.43.0", out)
         self.assertIn("| Q1 |", out)
 
+    def test_board_shows_focus_allocation_and_targets_first(self):
+        self.put(entry())
+        focus = self.dir.parent / "focus.json"
+        focus.write_text(json.dumps({"period": {"start": "2026-12-19", "end": "2027-01-18"},
+                                     "thesis": "Reliability lab", "decision": "ops/D.md",
+                                     "allocation": [{"stream": "PatchFerry", "share": 55, "focus": "core"}],
+                                     "targets": [{"metric": "Verified external users", "target": 10,
+                                                  "current": "unknown"}],
+                                     "not_progress": "Commits are inputs"}))
+        out = self.run_cli("board", "--focus", str(focus)).stdout
+        self.assertLess(out.index("## Focus 2026-12-19 to 2027-01-18"), out.index("## active"))
+        self.assertIn("| PatchFerry | 55% | core |", out)
+        self.assertIn("| Verified external users | 10 | unknown |", out)
+        self.assertIn("**Not progress:** Commits are inputs", out)
+
+    def test_board_without_focus_file_still_works(self):
+        self.put(entry())
+        result = self.run_cli("board", "--focus", str(self.dir / "missing.json"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("## Focus", result.stdout)
+
     def test_board_refuses_invalid_ledger(self):
         self.put(entry(status="doing"))
         self.assertEqual(self.run_cli("board").returncode, 1)

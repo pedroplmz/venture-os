@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Muse",
-  "status": "queued",
+  "status": "blocked",
   "branch": null,
   "base": null,
   "scope": [
@@ -18,6 +18,7 @@
   ],
   "next_action": "Pedro pastes the Muse prompt (protocol v0 plus the 7 gates in PR #45 §3 as acceptance); an independent reviewer then checks v0 against those gates at an exact revision",
   "blockers": [
+    "Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision",
     "Founder relay to Muse outstanding since 2026-12-17"
   ],
   "evidence": [
@@ -30,7 +31,12 @@
       "date": "2026-12-19",
       "claim": "PR #45 (research/claimbench-method-review-2026-12-18 @ 52bf3f478dcc66cfc41143aff4ae1ad000b2a8a1, draft) is an independent method review of the protocol assignment, not Muse's protocol. Verdict BLOCKED: no Muse dossier found. Gives 7 pre-run gates (sampling, leakage, ceiling, labels, semantics, cost cap 120 scored runs, decision rule). Verified by Claude Code: tools/verify.py pass, dirty=false in stripped env; spot-check 1 CONFIRMED: strategy rev 2 keeps Referee internal and ties a public leaderboard to the 12-19 overlap check (ops/STRATEGY-2026-12-17-joint.md:32,108); spot-check 2 CONFIRMED: one-sided 95% bound for 0/12 = 1-0.05^(1/12) = 0.2209. Caveat: the memo says 'private repository visibility'; the repo is public as of 2026-12-19.",
       "source": "env -i PATH=/usr/bin:/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 52bf3f4; gh api repos/pedroplmz/venture-os --jq .visibility -> public"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Referee paused as a standalone product; methods kept for internal evidence that our own products beat alternatives",
+      "source": "ops/DECISION-2026-12-19-focus.md; Pedro in project chat 2026-12-19T19:45:28Z"
     }
   ],
-  "updated": "2026-12-19T09:58:00Z"
+  "updated": "2026-12-19T19:55:00Z"
 }

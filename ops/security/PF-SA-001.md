@@ -2,7 +2,7 @@
 
 Severity: low · CWE-15 · affected <= 0.1.0 · fixed 0.1.1
 
-Status: private. GitHub advisory API is blocked from the agent proxy and the agent browser is not signed in to GitHub, so the GHSA draft is not filed. Disclosure path decided below.
+Status: public, fixed in v0.1.1 (released 2026-12-17). The GitHub advisory API is blocked from the agent proxy, so no GHSA has been filed by an agent. Disclosure path decided below.
 
 ### Impact
 In PatchFerry v0.1.0, `relay.py validate` inspects commit history with `git log`. If the checkout's own `.git/config` sets `log.showSignature=true` and a `gpg.program` (or another signing program), and the checked-out history contains a signed commit, Git runs that program during validation. Someone who can write the checkout's `.git/config` can therefore cause a program of their choosing to run when the checkpoint is validated.

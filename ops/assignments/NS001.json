@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "S1: OpenSSF Scorecard workflow remains. Good-first-issue quota is used up (issues #6-#10); file no more without Pedro",
+  "next_action": "Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next",
   "blockers": [],
   "evidence": [
     {
@@ -59,7 +59,22 @@
       "date": "2026-12-18",
       "claim": "Pedro confirmed patchferry issues #6-#10 count toward the 5 good-first-issue limit: quota used, no more agent-filed issues",
       "source": "Pedro in the Claude Code session of 2026-12-18, live reply approving the three questions on PR #31 comment 7836891185"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "venture-os visibility public (GET repos/pedroplmz/venture-os: visibility=public, private=false). Actions setting 'require approval for fork PR workflows from external contributors' set by Pedro per his message 'done' at 19:43 UTC: reported, not verified (the agent proxy refuses the actions/permissions API)",
+      "source": "gh api repos/pedroplmz/venture-os --jq .visibility at 2026-12-19T19:39Z; Pedro in project chat 2026-12-19T19:43:03Z"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "OpenSSF Scorecard workflow merged to patchferry main (PR 12, squash ced52c3f9682bb58c6e42bafc894e27e7f50854c) on Pedro's decision-card approval. Pins checked against upstream tags with git ls-remote: scorecard-action v2.6.0 23f22cd43608bae7a1f1fa2603d7314dee9538a5, codeql-action v4.39.7 536ab0cf61cdc964bbc218ac93b5274e7c297b2c, upload-artifact v7.0.2 cf430e030ddbb5b0abf93d22962f4752f3646cd9. First Scorecard run on main: success",
+      "source": "https://github.com/pedroplmz/patchferry/pull/12; https://github.com/pedroplmz/patchferry/actions/runs/50531181915"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Pedro adopted ChatGPT's 2026-12-19 review: reliability-lab thesis, 30-day allocation PatchFerry 55 / Last Playable 35 / research+ops 10, seven outcome targets plus relays-per-week, Referee paused, GitHub-only handoffs, activity not counted as progress",
+      "source": "ops/DECISION-2026-12-19-focus.md, ops/FOCUS.json"
     }
   ],
-  "updated": "2026-12-18T16:30:46Z"
+  "updated": "2026-12-19T19:55:00Z"
 }

@@ -28,3 +28,9 @@ Requested by Pedro on 2026-12-17 ("sure" to preparing venture-os to go public, P
 - `AGENTS.md`: "Confirm repository private before writing" becomes "treat everything as public" with the embargo rule.
 - `CLAUDE.md` start-of-session step 1: check `.visibility`, write as if public.
 - `README.md`: no longer describes the studio as private.
+
+## Addendum 2026-12-19: rescan after going public
+
+venture-os went public on 2026-12-19. I re-ran the same scanner on a fresh mirror of every ref: 169 commits, 236 objects new since the first scan, main `5db389f0a2ca4ffb92b70690d2473bf556bb1a97`. I also re-ran it over the 37 issues and PRs updated since 2026-12-17, with their comments. No keys, tokens, credentials, personal emails or phone numbers were found, and no new binary files were added. Every commit since 2026-12-17 uses `noreply@anthropic.com` or Pedro's GitHub noreply address. The only matches are this report's own mentions of those addresses and of `/home/user`. Same caveat as before: this is reported, not verified, until a second agent reruns it.
+
+Records that still called the repo private were reconciled: `ops/OPERATING-LAW.md`, `ops/STRATEGY-2026-12-17-joint.md`, `ops/security/PF-SA-001.md`, and PF002-P1 and OSS-MARKETPLACE in `ops/assignments/`. `secret/STATE.md`, `secret/BACKLOG.md` and `secret/DECISIONS.md` are changed in a separate PR, because they sit outside `ops/`.

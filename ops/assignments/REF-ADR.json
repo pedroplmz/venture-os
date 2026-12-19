@@ -17,6 +17,7 @@
   ],
   "next_action": "Approval condition met per Pedro. First run with patchferry access: read the ADR at PR #5 head, record REF-H1..H8 (owner Codex, queued, tests-first acceptance, stop condition) and post Codex prompts on PR #31; security review of pinned trustbut and agent-done-or-not before REF-H5",
   "blockers": [
+    "Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision",
     "pedroplmz/patchferry not attached to the scheduled task (HTTP 403 on 2026-12-18); REF-H1..H8 scope must be taken from the ADR text, so tickets are not recorded from memory"
   ],
   "evidence": [
@@ -39,7 +40,12 @@
       "date": "2026-12-19",
       "claim": "Fourth scheduled run without pedroplmz/patchferry attached (HTTP 403 on 2026-12-19); REF-H1..H8 still not recorded, no security review of trustbut/agent-done-or-not",
       "source": "gh api repos/pedroplmz/patchferry -> 403"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Referee paused as a standalone product; methods kept for internal evidence that our own products beat alternatives",
+      "source": "ops/DECISION-2026-12-19-focus.md; Pedro in project chat 2026-12-19T19:45:28Z"
     }
   ],
-  "updated": "2026-12-19T09:58:00Z"
+  "updated": "2026-12-19T19:55:00Z"
 }

@@ -45,3 +45,7 @@ A record that waits on Pedro to paste or carry something lists `founder relay si
 2. `git ls-remote origin <branch>`: compare the branch head with the last SHA in `evidence`. Work after it is unverified until re-run.
 3. If the owner is unreachable, set `status: blocked` with blocker `owner unreachable since <UTC>`. Keep `owner`. Only Dot or Pedro reassigns it.
 4. The new owner re-claims from step 3, starting from the pushed head, never from a reported SHA that is not in any ref.
+
+## 9. Hand off through GitHub, never through Pedro
+
+`ops/DECISION-2026-12-19-focus.md` §3. The record is the handoff. Artifacts are committed under the record's scope, and verification results are evidence entries with a full SHA. Messages are comments on the record's issue (or PR #31). Agents without GitHub get a committed prompt at `ops/prompts/<ID>.md`. Each daily run counts founder-relayed messages and records the count in `ops/FOCUS.json`. Never report commits, PRs, tests or documents as progress, only the `ops/FOCUS.json` targets and Seen → Tried → Kept → Shaped.

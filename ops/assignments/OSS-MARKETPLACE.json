@@ -5,8 +5,14 @@
   "branch": null,
   "base": null,
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T17:00:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-19",
+      "claim": "venture-os became public; private-branch staging no longer exists",
+      "source": "gh api repos/pedroplmz/venture-os --jq .visibility = public, 2026-12-19T19:39Z"
+    }
+  ],
+  "updated": "2026-12-19T19:55:00Z",
   "id": "OSS-MARKETPLACE",
   "title": "Shared plugin marketplace repo and hookspec (North Star M2)",
   "repo": "pedroplmz/venture-os",
@@ -17,5 +23,5 @@
     "One shared public repo for plugin tools, created only with Pedro's approval",
     "Contributor docs and real good-first-issues"
   ],
-  "next_action": "Draft the repo layout privately; Pedro approves creating the public repository"
+  "next_action": "Draft the repo layout as a design note (public by default now); Pedro approves creating the public repository"
 }

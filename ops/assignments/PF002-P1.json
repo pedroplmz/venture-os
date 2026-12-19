@@ -32,9 +32,14 @@
       "date": "2026-12-16",
       "claim": "Still no rc/patchferry-0.2 branch in venture-os and no new patchferry branch; fc70dab unreachable",
       "source": "GET repos/pedroplmz/venture-os/branches and repos/pedroplmz/patchferry/branches at 2026-12-16T09:50Z"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "venture-os became public; private-branch staging no longer exists",
+      "source": "gh api repos/pedroplmz/venture-os --jq .visibility = public, 2026-12-19T19:39Z"
     }
   ],
-  "updated": "2026-12-16T10:05:00Z",
+  "updated": "2026-12-19T19:55:00Z",
   "id": "PF002-P1",
   "title": "PatchFerry installable package, console entry point and portable skill",
   "repo": "pedroplmz/patchferry",
@@ -45,5 +50,5 @@
     "README.md",
     "skills/"
   ],
-  "next_action": "Codex pushes RC fc70dabe to private venture-os branch rc/patchferry-0.2 (not to the public patchferry repo); Claude Code then runs the clean-venv wheel, CLI demo and skill-discovery review"
+  "next_action": "Codex pushes RC fc70dabe as a branch of pedroplmz/patchferry with a draft PR (venture-os is public now, so no private staging; nothing in it is embargoed after v0.1.1). Claude Code then runs the clean-venv wheel, CLI demo and skill-discovery review"
 }
