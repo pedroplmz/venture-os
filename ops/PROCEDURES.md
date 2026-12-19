@@ -29,11 +29,15 @@ After each substantive step, update in place: `next_action`, `blockers`, `eviden
 
 ## 6. Verify a deliverable
 
+Before review, the author shows that each claim can fail. For every behavior claimed as done, `evidence` holds one negative control run at the exact SHA: an input that must be rejected, or a weakened implementation that must fail, with the command and its exit code. A claim without one stays `active` and is not sent to review.
+
 The verifier is never the author. They check out the exact SHA in a detached worktree (`git worktree add --detach <dir> <sha>`), run the repo's own gate (`tools/verify.py` in venture-os once merged; `python -B -m unittest`, `demo.py` and `benchmark.py` in PatchFerry), and try to break each claim. Tests that are new in the change must be shown to fail against a weakened implementation. The verdict goes into `evidence`, with platform and tool versions.
 
 ## 7. Transfer evidence
 
 Agents without repository access give output to Pedro. A repository agent commits it verbatim under the owning assignment's scope and cites it from `evidence`. Raw output (stdout, stderr, exit code, versions) beats summaries. Unknown is recorded as unknown, never as zero.
+
+A record that waits on Pedro to paste or carry something lists `founder relay since <UTC>` in `blockers`, and its `next_action` points to the paste-ready text (a file path or a PR #31 comment id). The daily cycle puts every such blocker older than 24 h at the top of its PR #31 report, with one choice for Pedro: relay it now, give the work to an agent with repository access, or archive it.
 
 ## 8. Recover an interrupted assignment
 

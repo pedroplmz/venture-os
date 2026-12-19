@@ -6,11 +6,9 @@ One JSON file per assignment in `ops/assignments/`. This replaces long prose iss
 
 1. **Read** `python3 ops/ledger.py board` before starting. Work only on an assignment whose `owner` is you.
 2. **Claim** by setting `owner`, `status: active`, `branch`, exact 40-char `base` and `next_action` in one commit. Run `python3 ops/ledger.py check`. A `writer conflict` error means someone else already writes that scope or branch: stop.
-3. **Checkpoint** after each substantive step: update `next_action`, `blockers`, `evidence` (date, claim, source URL or command) and `updated` (UTC). A claim without a source does not go in `evidence`.
+3. **Checkpoint** as in `ops/PROCEDURES.md` §5.
 4. **Hand off** by setting `status: review` (needs a different reviewer) or `blocked` (must name blockers). Never leave `active` work without a `next_action`.
 5. **Finish** with `done` or `archived`. Negative results are `done` with the evidence, not deleted.
-
-Agents without repository access (Muse, ChatGPT, Grok) hand results to Pedro, who pastes them into the issue; Dot or Claude Code then records the evidence here. This is the only remaining manual relay.
 
 Runnable procedures (load, select, claim, delegate, checkpoint, verify, transfer, recover): `ops/PROCEDURES.md`. Subagent roles: `ops/ROLES.md`.
 
