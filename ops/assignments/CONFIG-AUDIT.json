@@ -1,0 +1,31 @@
+{
+  "id": "CONFIG-AUDIT",
+  "title": "agent-config-audit v0 (Muse 2026-12-19 quick win): archived as a negative result before build",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "unassigned",
+  "status": "archived",
+  "branch": null,
+  "base": null,
+  "scope": [
+    "prototypes/agent-config-audit/"
+  ],
+  "acceptance": [
+    "Muse's proposed gate: at least 90% of fixture drift/attack patterns caught, at most 10% false warnings on benign repos, else archive"
+  ],
+  "next_action": "None. Reopen only on a Pedro decision with verified demand for deny-rule effectiveness checks that ctxlint, AgentShield, audr and clauditor do not meet",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-19",
+      "claim": "Pedro chose 'Build v0 now' at 22:14 UTC; the prior-art check run before any code found ctxlint (MIT, 16 agents, cross-file contradictions, MCP secrets), AgentShield (MIT, about 1.4k stars, 147 rules on hooks, permissions, MCP, instructions), audr and clauditor already covering most of v0. Only deny-rule effectiveness against bypass shapes appears uncovered",
+      "source": "ops/INTAKE-2026-12-19-research.md section 8, sources read 2026-12-19"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Pedro chose 'Archive as a negative result' at 22:40 UTC",
+      "source": "Venture OS project thread, decision card answered 2026-12-19T22:40:25Z"
+    }
+  ],
+  "updated": "2026-12-19T22:42:00Z"
+}

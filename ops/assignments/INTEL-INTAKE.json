@@ -17,7 +17,7 @@
     "Raw reports committed under ops/intake/ so Pedro never relays them again",
     "Handoffs to GAME001, PF-RESUME and DEMAND-DAILY named, not written into their records"
   ],
-  "next_action": "Pedro reads ops/INTAKE-2026-12-19-research.md and answers two things: agent-config-audit no-go until 2027-01-18 (recommended), and the research-feed consolidation in section 6. Then GAME001's owner adds the section 2 experiment changes, PF-RESUME adopts the core-flow go/no-go, and DEMAND-DAILY imports Muse/Grok output into signals.jsonl",
+  "next_action": "Pedro reads ops/INTAKE-2026-12-19-research.md and decides the research-feed consolidation in section 6 (agent-config-audit settled: archived, record CONFIG-AUDIT). Then GAME001's owner adds the section 2 experiment changes, PF-RESUME adopts the core-flow go/no-go, and DEMAND-DAILY imports Muse/Grok output into signals.jsonl",
   "blockers": [],
   "evidence": [
     {
@@ -36,5 +36,5 @@
       "source": "https://arxiv.org/abs/2612.27948"
     }
   ],
-  "updated": "2026-12-19T22:45:00Z"
+  "updated": "2026-12-19T22:42:00Z"
 }

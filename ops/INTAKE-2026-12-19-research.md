@@ -114,3 +114,5 @@ Also seen but not read: instruction-lint (PyPI), agentlint, ailint, Codacy agent
 **What is left uncovered:** none of the pages read says it checks whether a deny rule actually holds against known bypass shapes (compound commands, `env`/`command` prefixes, subshells, variable indirection, long chains as in CVE-2026-25724). AgentShield explicitly lists deny rules as "recognized defenses" and never penalises them. That narrow residue is a claim-versus-evidence check ("this rule says curl is blocked; these variants are not"), which fits Venture's thesis. It is unproven demand: one verified issue (#114391) is about friction, not bypass.
 
 **Recommendation:** do not build the full v0, because it would duplicate ctxlint and AgentShield. Pedro decides between archiving it as a negative result and a narrow deny-rule effectiveness check.
+
+**Decided by Pedro on 2026-12-19 at 22:40 UTC: archive `agent-config-audit` as a negative result.** No code was written. Ledger record `CONFIG-AUDIT` is `archived` with this evidence. Reopening needs a Pedro decision and new evidence: verified demand for deny-rule effectiveness checks that the tools above don't meet.

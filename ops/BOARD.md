@@ -37,7 +37,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
 | FRONT-DOOR | Claude Code | pedroplmz/venture-os `claude/project-thread-b6wm9n` | Pedro or a different agent reviews the PR and runs the tour on a clean machine; Pedro decides on a license for venture-os | - | 2026-12-19T20:00:00Z |
-| INTEL-INTAKE | Claude Code | pedroplmz/venture-os `claude/project-thread-j1w26c` | Pedro reads ops/INTAKE-2026-12-19-research.md and answers two things: agent-config-audit no-go until 2027-01-18 (recommended), and the research-feed consolidation in section 6. Then GAME001's owner adds the section 2 experiment changes, PF-RESUME adopts the core-flow go/no-go, and DEMAND-DAILY imports Muse/Grok output into signals.jsonl | - | 2026-12-19T22:45:00Z |
+| INTEL-INTAKE | Claude Code | pedroplmz/venture-os `claude/project-thread-j1w26c` | Pedro reads ops/INTAKE-2026-12-19-research.md and decides the research-feed consolidation in section 6 (agent-config-audit settled: archived, record CONFIG-AUDIT). Then GAME001's owner adds the section 2 experiment changes, PF-RESUME adopts the core-flow go/no-go, and DEMAND-DAILY imports Muse/Grok output into signals.jsonl | - | 2026-12-19T22:42:00Z |
 | OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | Next run with patchferry access: capture raw daily views/clones arrays with UTC time, and PyPI downloads from a permitted source; separate the 2026-12-17 release-verification installs as internal. | - | 2026-12-19T09:58:00Z |
 | PF-RELIABILITY | Claude Code | pedroplmz/patchferry `claude/project-thread-uh8n8j` | Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified | - | 2026-12-18T09:54:19Z |
 | PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope. | - | 2026-12-17T10:00:00Z |
@@ -88,6 +88,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
 | COMMERCIAL-2026-12 | unassigned | pedroplmz/venture-os | - | - | 2026-12-15T15:00:00Z |
+| CONFIG-AUDIT | unassigned | pedroplmz/venture-os | None. Reopen only on a Pedro decision with verified demand for deny-rule effectiveness checks that ctxlint, AgentShield, audr and clauditor do not meet | - | 2026-12-19T22:42:00Z |
 | I001-RELAY | unassigned | pedroplmz/venture-os | - | - | 2026-12-15T15:00:00Z |
 | PF-EVAL | Muse | pedroplmz/venture-os | - | - | 2026-12-18T09:54:19Z |
 | PF-VERIFY | unassigned | pedroplmz/patchferry | - | - | 2026-12-18T09:54:19Z |
