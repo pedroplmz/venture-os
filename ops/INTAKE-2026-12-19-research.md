@@ -97,3 +97,20 @@ Recommended:
 | **Dot** | Headless Studio (no undo) and a concrete blind-scored experiment for Last Playable; the transfer preprint; MCP-served skills GA | Experiment design, headless no-undo test case, kill rule, held-out-variant rule, two-client skill smoke test | Nothing material; pricing and policy items were already "no change" |
 | **Muse** | Breadth of dated pain signals; a well-scoped audit idea with a falsifiable gate | Wrong-place-write scenario for Last Playable; mechanical-enforcement principle; dedupe of false-completion signal | `agent-config-audit` and merge preflight parked (no-go now); Unity rejected; CVE ID wrong |
 | **Grok** | Clear go/no-go and pivot criteria for the handoff flow; Orca as a competitor to watch | Core-flow go/no-go, Orca on the watch list, receipts folded into the PatchFerry resume report | Skill security auditor rejected; most numbers unsourced; its main "gap" is PatchFerry itself, so it is not independent confirmation |
+
+## 8. Addendum 22:20 UTC: Pedro chose "Build v0 now"; the prior-art check comes back negative
+
+Pedro picked "Build v0 now" for `agent-config-audit` on 2026-12-19 at 22:14 UTC. Before any code was written, the prior-art check that section 4 named as the first kill test was run. Open tools already cover most of the v0 scope:
+
+| Tool | Licence | Covers | Source (read 2026-12-19) |
+|---|---|---|---|
+| ctxlint (YawLabs) | MIT, npm, v0.27.2 | Instruction files for 16 agents (CLAUDE.md, AGENTS.md, Cursor, Copilot, Gemini, Windsurf…), **contradictions between files** ("use Jest" vs "use Vitest"), MCP config with hardcoded keys and cross-client inconsistency, secrets in context files, dead hooks | https://raw.githubusercontent.com/YawLabs/ctxlint/HEAD/README.md |
+| AgentShield | MIT, about 1.4k stars | Claude Code `.claude/`: secrets, 17 permission rules (`Bash(*)`, skip-permissions), 40 hook rules (injection, exfiltration), 49 MCP rules (`npx -y`, hardcoded tokens), 41 instruction rules; light adapters for Codex, Gemini and others | https://github.com/affaan-m/agentshield |
+| audr | FSL-1.1-MIT | Claude Code, Cursor, Codex, Windsurf: hook shell RCE, permission allowlists, Codex `approval_policy`, MCP plaintext keys and unpinned `npx` | https://github.com/harshmaur/audr |
+| clauditor | Apache-2.0, 0.5.5 | Claude Code settings: bypass mode, deny rules, managed settings | https://pypi.org/project/clauditor/ |
+
+Also seen but not read: instruction-lint (PyPI), agentlint, ailint, Codacy agentlinter.
+
+**What is left uncovered:** none of the pages read says it checks whether a deny rule actually holds against known bypass shapes (compound commands, `env`/`command` prefixes, subshells, variable indirection, long chains as in CVE-2026-25724). AgentShield explicitly lists deny rules as "recognized defenses" and never penalises them. That narrow residue is a claim-versus-evidence check ("this rule says curl is blocked; these variants are not"), which fits Venture's thesis. It is unproven demand: one verified issue (#114391) is about friction, not bypass.
+
+**Recommendation:** do not build the full v0, because it would duplicate ctxlint and AgentShield. Pedro decides between archiving it as a negative result and a narrow deny-rule effectiveness check.
