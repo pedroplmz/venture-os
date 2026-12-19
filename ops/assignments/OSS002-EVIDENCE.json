@@ -4,17 +4,33 @@
     "Keeps downloads, views, clones, dependents, external contributors and Pedro's upstream PR count separate; unknown is never zero"
   ],
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T16:30:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Draft PR venture-os#35 at 54f7bf8; snapshot 2026-12-15T16:22:49Z: not on PyPI, 0 external stars (1 star is owner), 0 forks, views 0/0, clones 0/0, 0 external contributors; dependents and downloads unknown",
+      "source": "adoption thread report, https://github.com/pedroplmz/venture-os/pull/35"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "0094228: tools/verify.py pass (oss002 5 tests plus all repo suites; node from /opt/node22 added to the stripped PATH). COO asks the next snapshot to keep the raw views/clones arrays with the exact capture time",
+      "source": "venture-os claude/project-thread-up7aru @ 0094228b8ca2fcbe580e27e0ce665d7bdbfd7c81; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7764795666"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "PR #35 merged 2026-12-17T14:29Z at 0094228. Only follow-up left: return raw daily views/clones arrays (collector still reduces to totals, per Dot). Moved to queued to keep Claude Code at two active assignments (GAME001, NS001)",
+      "source": "https://github.com/pedroplmz/venture-os/pull/35; venture-os PR #31 comment 7826397174"
+    }
+  ],
+  "updated": "2026-12-18T09:54:19Z",
   "id": "OSS002-EVIDENCE",
   "title": "Read-only eligibility and adoption snapshot script and evidence log (adoption thread)",
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "active",
-  "branch": "claude/project-thread-up7aru",
-  "base": "9e6832a1f5f802f5aa9bf96692d967b0744d459f",
+  "status": "queued",
+  "branch": null,
+  "base": null,
   "scope": [
     "ecosystem/oss002/"
   ],
-  "next_action": "Adoption thread builds the snapshot tool; Dot's ecosystem/oss001/ stays untouched"
+  "next_action": "M1 adoption. New branch from main: adoption_snapshot.py keeps the raw daily views/clones arrays with UTC capture time for OSS001 import"
 }

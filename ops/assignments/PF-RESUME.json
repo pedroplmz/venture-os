@@ -15,14 +15,19 @@
     "Receiver re-runs recorded acceptance checks before continuing; mismatches are reported, not trusted",
     "Reproducible comparison vs agent-handoff/AgentCarry with negative results"
   ],
-  "next_action": "Start after the day-7 comparison against existing handoff tools",
+  "next_action": "Pedro answers PR #46's question (may PatchFerry run the repository's own declared checks, opt-in?); then a security review before any build. PR #46 author should drop its ops/assignments edits and let the ledger record them",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-17",
       "claim": "Primary product in the joint strategy revision 2",
       "source": "ops/STRATEGY-2026-12-17-joint.md revision 2 (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "PR #46 (claude/project-thread-uh8n8j @ 5c92b614ba3fa63fbe3222acaa8b866bcf438882, draft) delivers the day 1-7 baselines: 8 transfer tools, none described as re-checking state; spec for a resume report. Verified by Claude Code (not the author): tools/verify.py pass, dirty=false in stripped env; spot-check CONFIRMED: agentswap on PyPI is 0.1.0, MIT, uploaded 2026-08-07T20:38:25Z. Second fact (baton, 26 stars) not checked: no github.com fetch this run. Risk: the PR edits ops/assignments/PF-RESUME.json and PF-RELIABILITY.json off the ledger branch, which will conflict with the ledger.",
+      "source": "env -i ... python3 -B tools/verify.py at 5c92b61; https://pypi.org/pypi/agentswap/json"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-19T09:58:00Z"
 }

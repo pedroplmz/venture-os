@@ -3,18 +3,24 @@
   "branch": null,
   "base": null,
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T16:00:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-18",
+      "claim": "Archived: superseded by the merged Referee decision (venture-os PR #39, ops/DECISION-2026-12-16-referee.md): Venture builds no claim verifier and PatchFerry becomes the Referee harness. No work product was recorded on this assignment.",
+      "source": "ops/DECISION-2026-12-16-referee.md; venture-os PR #31 comment 7809122413"
+    }
+  ],
+  "updated": "2026-12-18T09:54:19Z",
   "repo": "pedroplmz/patchferry",
   "id": "PF-VERIFY",
   "title": "PatchFerry receiver re-runs the sender's declared check in a clean copy (salvaged from the repro checker)",
   "owner": "unassigned",
-  "status": "queued",
+  "status": "archived",
   "scope": [
     "verify/"
   ],
   "acceptance": [
     "Admitted only after v0.2 is on PyPI and at least one external user or PF-EVAL shows false 'tests pass' claims in real handoffs"
   ],
-  "next_action": "Wait for PF002-P1 release and PF-EVAL result"
+  "next_action": ""
 }

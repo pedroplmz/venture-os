@@ -1,0 +1,55 @@
+{
+  "id": "PF002-REVIEW",
+  "title": "Independent security review of PatchFerry v0.1.1 and v0.2 candidates (separate session from the writers) — cloud session_013wDukiCmUGJvSinaNSKsHs",
+  "issue": 30,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "done",
+  "branch": "claude/pf-win-exe-probe",
+  "base": "cf3f6d5df5f57a15100a5785d3cd37a7e0485255",
+  "scope": [
+    "engineering/pf002-review/"
+  ],
+  "acceptance": [
+    "Every security gate checked on the exact fixed SHA with executed evidence and positive controls",
+    "PF-SA-002 regression reruns on Linux and the private Windows probe after the fix",
+    "The v0.2 wheel gets the same probes once Codex transfers the RC"
+  ],
+  "next_action": "None. Open a new review record when a v0.2 RC exists on a shared ref.",
+  "blockers": [
+    "v0.2 RC fc70dab not yet in any ref (PF002-P1)"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-15",
+      "claim": "Review evidence and HOLD posted",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7741810766"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "606a082 verified: Linux 29/29 (Python 3.12.3/3.13, Git 2.43.0), Windows suite OK with the end-to-end test skipped (3.12/3.14), spawn matrix 0 failures; the committed-git attack runs on 5caebea and not on 606a082 on both OSes. Open: an absolute PATH entry pointing at the checkout (direct or symlink) still runs it on Linux and Windows; the POSIX end-to-end test ignores the validate result",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7743357888; private run https://github.com/pedroplmz/venture-os/actions/runs/49599236757; claude/pf-win-exe-probe 6cdc1af"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "21d0058: Linux security cases pass (empty, dot, absolute and symlinked entries into the clone all skipped; 29/29; spawn matrix 0 failures). Functional regression: cwd=/ or a cwd that contains the only Git install (e.g. ~ with ~/.local/bin) fails with 'Git not found in a trusted absolute PATH entry'",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7743405029"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Wrote and handed back the cwd-equality fix 0149e68 + 6090dbd at Pedro's instruction; evidence recorded, temporary Windows probe workflow removed",
+      "source": "claude/pf-win-exe-probe 097c5dd engineering/pf002-review/README.md"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Independent verdicts on 6090dbd received: MD/CTO Linux PASS (7745837817), ChatGPT source PASS with publication HOLD on platform evidence (7748759461)",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7748759461"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "6090dbd released unchanged as v0.1.1 (main b7e562338e49a17356a0727d9b7e1b97d026b5c7, relay.py blob eb4594d5b65ddc2a75765cc1b7e3507b042f0979 identical per independent post-release review). Non-author Windows probe run 49951381169 reported 4/4 targeted jobs green. Reported, not re-run by this cycle (no patchferry access). Closed as done to respect the two-active cap; v0.2 RC review will be a new record when Codex transfers it.",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792830150; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792109046"
+    }
+  ],
+  "updated": "2026-12-17T10:00:00Z"
+}

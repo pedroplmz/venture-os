@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "Finish S1 on patchferry: PF002-P0 CI matrix, then v0.1.1 per the 2026-12-15 decision, then CONTRIBUTING/issue templates/good-first-issues and the OpenSSF Scorecard workflow",
+  "next_action": "S1: OpenSSF Scorecard workflow remains. Good-first-issue quota is used up (issues #6-#10); file no more without Pedro",
   "blockers": [],
   "evidence": [
     {
@@ -29,7 +29,37 @@
       "date": "2026-12-15",
       "claim": "North Star rule live for all agents: AGENTS.md and CLAUDE.md on main point to ops/NORTH-STAR.md; CLAUDE.md merge limits aligned with the standing decision. Merged on Pedro's explicit instruction; CI verify passed",
       "source": "https://github.com/pedroplmz/venture-os/pull/34, main 8ced612"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "main 880a353 (PR 33 merged): tools/verify.py pass, all suites (stripped env plus node). Ledger branch had diverged; merged main into it, no rebase",
+      "source": "venture-os main @ 880a353df11ec2f70e0f16c762bc9134a20d8519"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "S2 partial: PyPI 0.1.1 live and independently verified. Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
+      "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Daily cycle 2026-12-17: direction stays ON HOLD (no ops/DECISION-2026-12-16/17 file on main or ledger; PR 39 referee decision is unmerged and authored by a Claude session). Receipts ADR and PF-R1..R10 tickets on claude/adoring-faraday-hdf5qp @ 52e653921f8047e42d9231d8c0a8dc5ed4486320 were created before the hold and are not adopted into this ledger.",
+      "source": "git ls-tree origin/main ops/; https://github.com/pedroplmz/venture-os/pull/39; https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7792316374"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "S1 contributor docs and 5 good-first-issues met: CONTRIBUTING/quickstart/LangGraph example on main eefd94a; issues #6-#10 open with good first issue label",
+      "source": "api.github.com repos/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Pedro, writing as himself: direction is Referee (option c; a, b, d closed); agents may file up to 5 good-first-issues in pedroplmz/patchferry from the Referee ADR or known bugs, labeled, with 'Filed by Venture's AI agents' in the body, no other public posts; PR #38 waits and venture-os stays private",
+      "source": "venture-os PR #31 comment 7809122413"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Pedro confirmed patchferry issues #6-#10 count toward the 5 good-first-issue limit: quota used, no more agent-filed issues",
+      "source": "Pedro in the Claude Code session of 2026-12-18, live reply approving the three questions on PR #31 comment 7836891185"
     }
   ],
-  "updated": "2026-12-15T17:45:00Z"
+  "updated": "2026-12-18T16:30:46Z"
 }

@@ -14,14 +14,19 @@
     "M3: python -B -m unittest -v passes with real Git (20/20) and skips 2 with a reason under a no-programs git wrapper",
     "Non-author review before merge"
   ],
-  "next_action": "Pedro reviews and merges patchferry PR #13",
+  "next_action": "Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-17",
       "claim": "Reproduced the 2 failures reported in PR #11 at eefd94a; cause is a sandbox git wrapper; fix at 7ba9d3912995bc10405e2366dd85c938c27c78bc",
       "source": "https://github.com/pedroplmz/patchferry/pull/13"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Reported by Dot (not verified this run, no patchferry access): patchferry PR #13 merged at head 7ba9d391; external PR #11 still open at e81a3aa with 2 cancelled macOS jobs",
+      "source": "venture-os PR #31 comment 7826397174"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-18T09:54:19Z"
 }

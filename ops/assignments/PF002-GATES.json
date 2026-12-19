@@ -4,28 +4,90 @@
   "issue": 30,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "branch": "release/v0.1.1-gates",
   "base": "28d9aafc8faf2b6b53236d46079a61e493f7dc2c",
   "scope": [
-    "SECURITY.md",
-    "README.md",
+    ".github/workflows/verify.yml",
     "CHANGELOG.md",
-    ".github/workflows/"
+    "README.md",
+    "SECURITY.md",
+    "relay.py",
+    "test_hardening.py"
   ],
   "acceptance": [
     "SECURITY.md and README state the trusted-local-checkout boundary and list every git call with its program-spawning controls",
     "CI green on ubuntu:24.04 container (Git 2.43.0), ubuntu-latest, windows-latest, macos-latest across Python 3.12/3.13/3.14",
     "CHANGELOG 0.1.1 security note matches the advisory text in ops/security/PF-SA-001.md"
   ],
-  "next_action": "Merge P0 (28d9aaf) + gates (a030de6) to patchferry main, tag v0.1.1 and publish release notes; blocked until Pedro approves main merges (auto mode)",
+  "next_action": "Done: v0.1.1 merged to main b7e5623 (PR 4) and tagged by Pedro; release notes disclose PF-SA-001/002",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
       "claim": "Gates branch a030de6 CI green: 9 matrix jobs (ubuntu/windows/macos x Python 3.12/3.13/3.14) and minimum-git job on ubuntu:24.04 (Git 2.43.0)",
       "source": "https://github.com/pedroplmz/patchferry/actions/runs/49586364297"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Independent Linux run of a030de6: 26/26 tests, demo and benchmark exit 0 (Python 3.12.3 and 3.13, Git 2.43.0, stripped env); signature regression fails on 0add752 relay.py and passes on the candidate",
+      "source": "env -i PATH=/usr/bin:/bin python3.12 -B -m unittest (Claude Code cloud session_013wDukiCmUGJvSinaNSKsHs)"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "Repo-config spawn matrix on 5caebea: 15 cases (gpg/ssh/x509 signing, diff.external, textconv, diff command, core.pager, pager.log, fsmonitor, hooks and core.hooksPath, sshCommand/askPass/credential, alternateRefsCommand, include.path), 0 sentinel runs, correct validate results, every triggerable case's positive control fires. On 0add752 the gpg, ssh, x509 and include.path signing cases ran",
+      "source": "pedroplmz/venture-os claude/pf-win-exe-probe 4665889 engineering/pf002-review/probe_spawn.py (sha256 0a637811...) and probe-spawn-5caebea-linux.txt"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "PF-SA-002 reproduced: Windows (Git 2.56.1, Python 3.12.10 and 3.14.10) at a030de6, a committed git.exe in a cloned repo runs with relay's full argv when relay is invoked from inside the clone; NoDefaultCurrentDirectoryInExePath=1 prevents it; shutil.which returns .\\git.EXE. Linux at 5caebea: PATH with an empty or '.' entry runs a committed git; a normal PATH does not",
+      "source": "private Actions run https://github.com/pedroplmz/venture-os/actions/runs/49587942416; local Linux probe"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "5caebea adds --no-show-signature on the history call (sentinel absent with the wrapper override removed), unsigned-history control with .git/config unchanged, README boundary wording; 27/27 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0",
+      "source": "pedroplmz/patchferry 5caebea; python3.12 -B -m unittest discover"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "MD/CTO confirms PF-SA-002 hold. Fix 606a082: find_git() resolves Git from absolute PATH entries only (git.exe/git.com on Windows) and every call uses that absolute path. New tests fail on 5caebea (sentinel ran with '' and '.' PATH entries) and pass on 606a082; 29/29 on Python 3.12.3 and 3.13, Git 2.43.0; demo and benchmark exit 0. Fix kept on a private branch until release",
+      "source": "venture-os branch pf-private/v0.1.1-rc @ 606a08211f3bd5a003cdf01722cac0b0d73507d3"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "21d0058 answers ChatGPT HOLD 7741930033: find_git rejects PATH entries (and real candidate paths) inside the checkout or cwd, links followed, normcase on Windows; e2e asserts exit 0 + expected head with a positive control; demo/benchmark/test helper use the resolver; SECURITY.md states the trusted-PATH assumption. 29/29 on Python 3.12.3 and 3.13 (Git 2.43.0); new tests fail against 606a082's resolver (5 failures) and pass at 21d0058; demo and benchmark exit 0",
+      "source": "venture-os branch pf-private/v0.1.1-rc @ 21d0058a69bb41c25525fa148a0af588ad788c09"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "6090dbd: find_git skips PATH entries in the checkout subtree and an entry equal to cwd (not its descendants). Linux 31/31 on 3.12/3.13; committed-git cases absent; cwd=/, ~ with Git only in ~/.local/bin, and /usr reach real Git; four mutations each caught. Private matrix run 49617165709: minimum-git 2.43, ubuntu 3.12-3.14, windows 3.12-3.14, macos 3.13 green (31 tests); macos 3.12 cancelled (runner not acquired), 3.14 queued. Windows git.exe probe at 0149e68 (run 49613216826): A/D/E ran on 5caebea, absent on fix; F reaches real Git. Author: cloud session, not independent",
+      "source": "venture-os pf-private/v0.1.1-rc @ 6090dbd312341c6ef96612d94d2cc35e97721b3d; https://github.com/pedroplmz/venture-os/actions/runs/49617165709; https://github.com/pedroplmz/venture-os/actions/runs/49613216826"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "ChatGPT independent review at 6090dbd: source PASS, publication HOLD on platform evidence (macOS 3.12/3.14, independent Windows targeted probe) and package provenance; accepts macOS harness diagnosis as reported",
+      "source": "https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7748759461"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Integrated tree 6090dbd + packaging 04460af merges cleanly (tree 5745861b49e146ae6d84ed02b7ea62b8e84105b1; adds only pyproject.toml, publish.yml, src/patchferry/). python -m build: wheel sha256 a1f61114\u2026022e, sdist 0dcb5fea\u202645c6; wheel rebuilt from the sdist is byte-identical (a1f61114\u2026022e). Shipped relay.py, __init__.py, __main__.py identical to the tree. Clean 3.12 venv, pip install --no-index --no-deps: patchferry --version and python -m patchferry --version print 0.1.1; 31/31 tests (test_hardening + test_relay) pass against the installed wheel's relay.py in 4.5s; tree unittest 31/31, demo.py done, benchmark relay 10/10 stale_rejected. Linux only, Python 3.12.3, Git 2.43.0, stripped env. Verifier: MD/CTO daily cycle (co-author of 606a082/21d0058, so not independent for those commits)",
+      "source": "git worktree --detach 6090dbd312341c6ef96612d94d2cc35e97721b3d + merge origin/claude/pypi-packaging 04460af29a6611a8abf399a16400330739429177; python3.12 -m build; env -i PATH=/usr/bin:/bin python -B -m unittest"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Re-requested the two cancelled private macOS jobs (3.12, 3.14) of run 49617165709 at 6090dbd; attempt 2 queued",
+      "source": "POST repos/pedroplmz/venture-os/actions/runs/49617165709/rerun-failed-jobs"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Private run 49617165709 attempt 2 at 6090dbd: macOS 3.12 and 3.14 green, 31 tests OK each (10.9s/10.6s); with attempt 1 the full matrix is green: minimum-git 2.43, ubuntu/windows/macos x 3.12-3.14",
+      "source": "https://github.com/pedroplmz/venture-os/actions/runs/49617165709 (jobs 153321900535, 153321900897)"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "v0.1.1 released: main b7e562338e49a17356a0727d9b7e1b97d026b5c7, tag v0.1.1, publish run 49956475386 success. Independent (non-builder) verification 2026-12-17 by MD/CTO session: PyPI patchferry 0.1.1 wheel sha256 a1f611140cf2d03d77c7d30431f70dc37f53ec6fc7c4d1cd1327d979abac022e and sdist 0dcb5fea390b9a7fc036c1074d1965a9ad367137b450a60dc5bf1aa72b2845c6 match pip download and reviewed digests; clean venv (Python 3.13) pip install OK, `patchferry --version` = 0.1.1; installed relay.py byte-identical to tag v0.1.1 relay.py; tag v0.1.1 = main b7e5623; tests at tag 31/31 with system git 2.43.0",
+      "source": "pypi.org/pypi/patchferry/0.1.1/json; pip download/install; github tag v0.1.1; PR31"
     }
   ],
-  "updated": "2026-12-15T16:30:00Z"
+  "updated": "2026-12-17T02:20:00Z"
 }

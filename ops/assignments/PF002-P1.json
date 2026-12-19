@@ -10,28 +10,37 @@
     "Signing sentinel regression and the P0 filter suite re-run against the exact built wheel (not only the source branch) on Linux Git 2.43, Windows and macOS"
   ],
   "blockers": [
-    "PatchFerry 0.2 RC fc70dabe\u2026 exists only inside a Codex task; GitHub returns 422 for that SHA in both repos"
+    "PatchFerry 0.2 RC fc70dabe… exists only inside a Codex task; GitHub returns 422 for that SHA in both repos"
   ],
   "evidence": [
     {
       "date": "2026-12-15",
-      "claim": "Writer identified as Codex; RC reported at fc70dabe\u2026 but not pushed anywhere reachable",
+      "claim": "Writer identified as Codex; RC reported at fc70dabe… but not pushed anywhere reachable",
       "source": "https://github.com/pedroplmz/venture-os/pull/32 (engineering/C001-engineering-acceleration-cycle-1.md at 7898f4f)"
     },
     {
       "date": "2026-12-15",
       "claim": "Finding for the v0.2 writer (relay.py, predates v0.2): validate runs a repo-configured gpg.program when log.showSignature=true and HEAD has a gpgsig header (reproduced, rc=0, sentinel written). Likely via the git log call after check_worktree. Fix: -c log.showSignature=false on that call, or reject gpg.*/log.showsignature keys. Re-check in the RC before release",
       "source": "Claude Code venture-reviewer run against 0add752 relay.py, 2026-12-15"
+    },
+    {
+      "date": "2026-12-15",
+      "claim": "pyproject.toml and PyPI publishing moved to PYPI-PACKAGING (v0.1.1 from the tag); Codex's v0.2 RC may replace that pyproject when it surfaces",
+      "source": "Pedro's approval of PyPI publishing, 2026-12-15 18:14 UTC (adoption thread)"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Still no rc/patchferry-0.2 branch in venture-os and no new patchferry branch; fc70dab unreachable",
+      "source": "GET repos/pedroplmz/venture-os/branches and repos/pedroplmz/patchferry/branches at 2026-12-16T09:50Z"
     }
   ],
-  "updated": "2026-12-15T16:30:00Z",
+  "updated": "2026-12-16T10:05:00Z",
   "id": "PF002-P1",
   "title": "PatchFerry installable package, console entry point and portable skill",
   "repo": "pedroplmz/patchferry",
   "owner": "Codex",
   "status": "blocked",
   "scope": [
-    "pyproject.toml",
     "relay.py",
     "README.md",
     "skills/"

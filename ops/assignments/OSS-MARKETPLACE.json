@@ -1,0 +1,21 @@
+{
+  "issue": 29,
+  "owner": "unassigned",
+  "status": "queued",
+  "branch": null,
+  "base": null,
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-15T17:00:00Z",
+  "id": "OSS-MARKETPLACE",
+  "title": "Shared plugin marketplace repo and hookspec (North Star M2)",
+  "repo": "pedroplmz/venture-os",
+  "scope": [
+    "products/marketplace/"
+  ],
+  "acceptance": [
+    "One shared public repo for plugin tools, created only with Pedro's approval",
+    "Contributor docs and real good-first-issues"
+  ],
+  "next_action": "Draft the repo layout privately; Pedro approves creating the public repository"
+}

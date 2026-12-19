@@ -16,9 +16,39 @@
       "date": "2026-12-15",
       "claim": "Preserved 0 views/0 unique and 0 clones/0 unique as reported window totals from the authenticated read in this assignment. No raw per-day rows, exact capture time or independent Dot read.",
       "source": "https://github.com/pedroplmz/venture-os/blob/ecosystem/oss001-adoption-ledger/ecosystem/oss001/traffic/patchferry/2026-12-15-summary.json"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Traffic read at 2026-12-16T09:51:01Z (14-day window 2026-12-02..2026-12-15, daily buckets). Views: 0/0 every day 12-02..12-14; 2026-12-15 8 views, 2 unique. Clones: 0/0 every day 12-02..12-14; 2026-12-15 190 clones, 23 unique. 1 star (owner), 0 forks, 0 watchers. 2026-12-15 is the day Venture agents and CI cloned the repo heavily (10+ CI runs, review sessions), so these are presumed QA, not adoption; the external share is unknown, not zero. PyPI downloads: not published. Dependents: unknown",
+      "source": "GET repos/pedroplmz/patchferry/traffic/views and /traffic/clones at 2026-12-16T09:51:01Z (raw arrays reproduced in this claim); GET repos/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-16",
+      "claim": "Owner branch head moved to 1f38b27 (Reconcile OSS001 traffic inventory with reported totals, 2026-12-16 05:03 UTC); not reviewed by this cycle",
+      "source": "venture-os ecosystem/oss001-adoption-ledger @ 1f38b27205582177788ede4f73e45a4a8bc827f5"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Branch head 5d8264099c446ef217f023f9a6207a116eb966af reviewed: one commit since 1f38b27, +2 lines in ecosystem/oss001/README.md transcribing the Dec 15 bucket (8 views/2 unique, 190 clones/23 unique) as internal-QA-contaminated and not adoption. Matches the ledger evidence of 2026-12-16. Branch predates tools/verify.py and has no tests for this change; nothing to rerun.",
+      "source": "git diff 1f38b27205582177788ede4f73e45a4a8bc827f5 5d8264099c446ef217f023f9a6207a116eb966af"
+    },
+    {
+      "date": "2026-12-17",
+      "claim": "Metrics window read 2026-12-17T09:55Z. Seen (views): UNKNOWN, patchferry traffic API not readable (this run was not given pedroplmz/patchferry, HTTP 403). Tried: PyPI patchferry 0.1.1 published (wheel 2026-12-17T02:07:51Z, sdist 02:07:52Z), downloads UNKNOWN (pypistats.org blocked by network policy); Venture-originated installs exist (release verification pip installs 2026-12-17) and are internal. Kept: UNKNOWN (dependents not readable). Shaped: UNKNOWN. None of these are zero.",
+      "source": "GET https://pypi.org/pypi/patchferry/json at 2026-12-17T09:54:58Z; gh api repos/pedroplmz/patchferry -> 403; pypistats.org connect_rejected"
+    },
+    {
+      "date": "2026-12-18",
+      "claim": "Metrics window read 2026-12-18T09:54:19Z: Seen, Tried, Kept, Shaped all UNKNOWN for this window. pedroplmz/patchferry is not attached to the scheduled task (HTTP 403), so traffic views/clones and dependents were not readable; PyPI downloads not fetched (no permitted source this run). Reported by Dot, not verified: patchferry 0.1.1 still on PyPI; external PR #11 open, not a verified Shaped outcome.",
+      "source": "gh api repos/pedroplmz/patchferry (403); venture-os PR #31 comment 7826397174"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Metrics window read 2026-12-19T09:54:30Z: Seen, Tried, Kept, Shaped UNKNOWN from this run (patchferry 403; pypistats.org blocked by the session network allowlist). PyPI JSON shows only patchferry 0.1.1 (uploaded 2026-12-17T02:07:51Z), no downloads figure. Reported by a builder session 2026-12-18, not verified: Tried 1 (BlackYuriJDU, PR #11), Kept 0, Shaped 0 merged (1 candidate).",
+      "source": "https://pypi.org/pypi/patchferry/json; venture-os PR #31 comment 7846803475"
     }
   ],
-  "updated": "2026-12-15T16:21:24.638Z",
+  "updated": "2026-12-19T09:58:00Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",
@@ -27,5 +57,5 @@
   "scope": [
     "ecosystem/oss001/"
   ],
-  "next_action": "On next authorized maintainer read, preserve the raw daily views and clones arrays with UTC timestamp in ecosystem/oss001. Do not reconstruct buckets from totals."
+  "next_action": "Next run with patchferry access: capture raw daily views/clones arrays with UTC time, and PyPI downloads from a permitted source; separate the 2026-12-17 release-verification installs as internal."
 }
