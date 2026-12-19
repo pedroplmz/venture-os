@@ -85,6 +85,10 @@ A human reviews every pull request. Agents in this project never star, follow, p
 
 Scoreboard: **Seen** (outside visitors), **Tried** (outside installs), **Kept** (repositories that use it in CI for 14+ days) and **Shaped** (outside contributors). Agents record them in [`ecosystem/`](ecosystem/) with their source and date. A measured zero stays a zero, and runs by our own agents never count.
 
+## License
+
+[MIT](LICENSE).
+
 ## Internals
 
 ### Offline evidence CLI

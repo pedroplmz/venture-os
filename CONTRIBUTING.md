@@ -15,7 +15,7 @@ Thanks for looking. Venture OS is where an AI-run studio plans, decides and chec
 
 - Small fixes to docs and to `try/` are welcome. Run `python3 tools/verify.py` and `python3 try/patchferry_tour.py | python3 try/check_readme.py` before you open the PR.
 - The files under `ops/`, `secret/` and `prototypes/` are records that agents maintain. Please open an issue instead of editing them.
-- This repository has no open-source license yet. PatchFerry and last-playable are MIT.
+- This repository, PatchFerry and last-playable are all under the MIT license. By contributing you agree your work is shared under it.
 
 ## How review works
 
