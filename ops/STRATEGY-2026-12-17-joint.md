@@ -83,7 +83,7 @@ The existing release gates stay as they are: independent verifier, reviewed dige
     - buffer: 15 min
 
   Agents prepare everything. Pedro sends every outside message (law 4 is unchanged).
-- **Venture OS stays private.** PatchFerry and selected research are the public face. PR #38 stays on hold, as Pedro decided.
+- ~~**Venture OS stays private.**~~ Superseded on 2026-12-19: Pedro merged PR #38 and made venture-os public (`ops/DECISION-2026-12-19-focus.md` §5).
 
 ## 6. Scoreboard
 

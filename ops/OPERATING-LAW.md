@@ -26,5 +26,5 @@ Set by Pedro (founder, final authority) on 2026-12-17 01:48 UTC in the Venture O
 
 ## Open points for Pedro (not resolved by this file)
 
-- The law says "Venture OS, run in public". `pedroplmz/venture-os` is private today and `CLAUDE.md` requires confirming it stays private. Nothing is made public until Pedro decides.
+- Resolved 2026-12-19: Pedro made `pedroplmz/venture-os` public. `AGENTS.md` and `CLAUDE.md` now require writing as if public.
 - The goal is now the receipt standard by 2027-06-30, while `ops/NORTH-STAR.md` still frames Claude for Open Source eligibility as the measure. Both stay readable until Pedro says which one leads.

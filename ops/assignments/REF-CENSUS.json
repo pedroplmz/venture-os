@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "ChatGPT",
-  "status": "queued",
+  "status": "blocked",
   "branch": null,
   "base": null,
   "scope": [
@@ -17,6 +17,7 @@
   ],
   "next_action": "Pedro pastes the REF-CENSUS prompt (PR #31, 2026-12-19) into ChatGPT, or reassigns it; census must cover SAICA-Bench (saica.ai) and OverclaimBench explicitly and state GAP OPEN/NARROW/CLOSED. Pedro then decides: contribute to SAICA-Bench, or keep Referee internal per strategy rev 2",
   "blockers": [
+    "Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision",
     "Founder relay to ChatGPT outstanding since 2026-12-17 (about 48 h); day-3 gate date passed"
   ],
   "evidence": [
@@ -39,7 +40,12 @@
       "date": "2026-12-19",
       "claim": "Input for the gate, NOT the census (Claude Code CTO pre-check, 2 sources read 2026-12-19). Merged joint strategy rev 2 names SAICA-Bench and 'overclaim' as the overlap candidates. SAICA-Bench (V. Rakivnenko, 2026-12-03, v3, leaderboard, 'a benchmark for tools and LLMs that catch coding agents' failure modes') is STANDING and partly overlaps: it scores MyPy, Pyright and LLM reviewers, not done/tests-pass claim verifiers such as trustbut or agent-done-or-not; licence not stated. OverclaimBench (Tara Research, LessWrong 2026-11-05, arXiv 2609.20812) is a one-off study of 12 agents, not of verifier tools. Reading: GAP NARROW, pending ChatGPT's full census.",
       "source": "https://pub.towardsai.net/saica-bench-is-the-most-expensive-model-the-best-code-reviewer-69bdac0ee3f8 ; https://www.lesswrong.com/posts/HjDuFZnQrr7rimHmg/frontier-coding-agents-claim-work-they-didn-t-do ; ops/STRATEGY-2026-12-17-joint.md lines 32 and 108"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Referee paused as a standalone product; methods kept for internal evidence that our own products beat alternatives",
+      "source": "ops/DECISION-2026-12-19-focus.md; Pedro in project chat 2026-12-19T19:45:28Z"
     }
   ],
-  "updated": "2026-12-19T09:58:00Z"
+  "updated": "2026-12-19T19:55:00Z"
 }

@@ -1,0 +1,21 @@
+{
+  "decision": "ops/DECISION-2026-12-19-focus.md",
+  "period": {"start": "2026-12-19", "end": "2027-01-18"},
+  "thesis": "Open-source AI reliability lab: make AI-created work recoverable, verifiable and reliable",
+  "allocation": [
+    {"stream": "PatchFerry", "share": 55, "focus": "Core flow: install, interrupt a Claude Code session, resume with Codex, recover exact code state and acceptance criteria, independently check what works. Check execution (#14) stays blocked until its security findings are resolved; wider MCP and cross-machine sync deferred."},
+    {"stream": "Last Playable", "share": 35, "focus": "Creator adoption and a real Roblox Studio experiment: native Studio tools vs existing Roblox skills plus manual saving vs Last Playable (recovery time, work lost, successful playtests, human intervention). No absolute 'never lose a working game' promise until Studio validation."},
+    {"stream": "Research and operations", "share": 10, "focus": "Referee methods as internal evidence only, competitor intelligence, coordination through GitHub."}
+  ],
+  "targets": [
+    {"metric": "Stable, independently reviewed products", "target": 2, "current": "unknown"},
+    {"metric": "Verified external users", "target": 10, "current": "unknown"},
+    {"metric": "Confirmed repeat users", "target": 3, "current": "unknown"},
+    {"metric": "Genuine external merged contributors", "target": 2, "current": "0 verified (patchferry PR #11 is a candidate, independence unconfirmed)"},
+    {"metric": "Demonstrable advantages over competitors", "target": 2, "current": "0"},
+    {"metric": "Paid API expenditure", "target": "R$ 0", "current": "R$ 0 reported"},
+    {"metric": "Additional speculative product launches", "target": 0, "current": "0"},
+    {"metric": "Founder-relayed agent messages per week", "target": 0, "current": "11-24 in the 2026-12-18 review window"}
+  ],
+  "not_progress": "Commits, PRs, tests and research documents are engineering inputs, never reported as progress. Progress is only the targets above and Seen -> Tried -> Kept -> Shaped, each with a source."
+}

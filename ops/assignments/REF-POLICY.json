@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude",
-  "status": "queued",
+  "status": "blocked",
   "branch": null,
   "base": null,
   "scope": [
@@ -16,13 +16,20 @@
     "Positioning in one sentence, one paragraph and one page"
   ],
   "next_action": "Pedro pastes the Claude (chat) prompt from the plan doc; output goes to PR #31",
-  "blockers": [],
+  "blockers": [
+    "Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision"
+  ],
   "evidence": [
     {
       "date": "2026-12-16",
       "claim": "Assigned by the referee decision",
       "source": "ops/DECISION-2026-12-16-referee.md (PR claude/plan-referee)"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Referee paused as a standalone product; methods kept for internal evidence that our own products beat alternatives",
+      "source": "ops/DECISION-2026-12-19-focus.md; Pedro in project chat 2026-12-19T19:45:28Z"
     }
   ],
-  "updated": "2026-12-17T02:40:00Z"
+  "updated": "2026-12-19T19:55:00Z"
 }
