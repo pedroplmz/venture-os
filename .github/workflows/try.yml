@@ -1,0 +1,32 @@
+name: Tour
+# Re-runs the README's five-minute tour and checks the README still shows its real output.
+# PatchFerry is installed from its Git tag, not PyPI, so CI never adds to download counts.
+on:
+  pull_request:
+    paths: ['try/**', 'README.md', '.github/workflows/try.yml']
+  push:
+    branches: [main]
+    paths: ['try/**', 'README.md', '.github/workflows/try.yml']
+permissions:
+  contents: read
+jobs:
+  tour:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "patchferry @ git+https://github.com/pedroplmz/patchferry@v0.1.1"
+      - run: python try/patchferry_tour.py > tour.out
+      - run: python try/check_readme.py < tour.out
