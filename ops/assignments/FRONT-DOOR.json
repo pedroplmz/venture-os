@@ -1,0 +1,30 @@
+{
+  "id": "FRONT-DOOR",
+  "title": "Make public venture-os easy for strangers: README front door, 5-minute PatchFerry tour, CONTRIBUTING, always-be-moving skill",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "review",
+  "branch": "claude/project-thread-b6wm9n",
+  "base": "e60ca33a45b2e93481ae52ee1c821c5155f75a8d",
+  "scope": [
+    "README.md",
+    "CONTRIBUTING.md",
+    "try",
+    ".github/workflows/try.yml",
+    ".claude/skills/always-be-moving",
+    "ops/assignments/FRONT-DOOR.json"
+  ],
+  "acceptance": [
+    "M1 adoption (Seen -> Tried): a stranger can tell what venture-os is in 10 seconds and run PatchFerry in under 5 minutes from the README",
+    "The README shows the real, byte-reproducible output of try/patchferry_tour.py against PatchFerry 0.1.1, and CI fails if it drifts (Linux, Windows, macOS)",
+    "CI installs PatchFerry from its Git tag, never from PyPI, so it adds nothing to download counts",
+    "CONTRIBUTING.md routes contributors to PatchFerry and last-playable good first issues",
+    "Operating law 9 (always be moving) is a project skill any agent can load",
+    "A different agent or Pedro runs the tour on a clean machine and confirms the output matches"
+  ],
+  "next_action": "Pedro or a different agent reviews the PR and runs the tour on a clean machine; Pedro decides on a license for venture-os",
+  "blockers": [],
+  "evidence": [],
+  "updated": "2026-12-19T20:00:00Z"
+}
