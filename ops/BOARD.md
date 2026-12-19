@@ -29,6 +29,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
+| DEMAND-DAILY | Claude Code | pedroplmz/venture-os `claude/demand-research` | Daily run 05:37 America/Sao_Paulo writes research/demand/daily/<date>.md on claude/demand-research and keeps one draft PR open for Pedro | - | 2026-12-19T22:30:00Z |
 | GAME001 | Claude Code | pedroplmz/venture-os `claude/project-thread-dh88e7` | Native-tools baseline in real Roblox Studio (issue #42): needs a confirmed runtime and an independent scorer; Lune paths of last-playable still unverified | - | 2026-12-18T16:30:46Z |
 | NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-19T19:55:00Z |
 
@@ -36,6 +37,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
+| FRONT-DOOR | Claude Code | pedroplmz/venture-os `claude/project-thread-b6wm9n` | Pedro or a different agent reviews the PR and runs the tour on a clean machine; Pedro decides on a license for venture-os | - | 2026-12-19T20:00:00Z |
 | OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | Next run with patchferry access: capture raw daily views/clones arrays with UTC time, and PyPI downloads from a permitted source; separate the 2026-12-17 release-verification installs as internal. | - | 2026-12-19T09:58:00Z |
 | PF-RELIABILITY | Claude Code | pedroplmz/patchferry `claude/project-thread-uh8n8j` | Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified | - | 2026-12-18T09:54:19Z |
 | PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope. | - | 2026-12-17T10:00:00Z |
