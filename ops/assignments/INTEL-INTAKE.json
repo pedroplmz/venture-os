@@ -1,0 +1,45 @@
+{
+  "id": "INTEL-INTAKE",
+  "title": "Fold the 2026-12-19 Muse, Grok and Dot research into strategy (recommendation, no new build)",
+  "issue": null,
+  "repo": "pedroplmz/venture-os",
+  "owner": "Claude Code",
+  "status": "done",
+  "branch": "claude/project-thread-j1w26c",
+  "base": "9d6311fededcbd6777bf7eb346c00bc7690ba556",
+  "scope": [
+    "ops/INTAKE-2026-12-19-research.md",
+    "ops/intake/"
+  ],
+  "acceptance": [
+    "Research and operations (10%); serves M3 trust and M4 efficiency. Each cited claim labelled verified, reported or wrong with its source",
+    "No change to ops/FOCUS.json allocation or targets; no new product started",
+    "Raw reports committed under ops/intake/ so Pedro never relays them again",
+    "Handoffs to GAME001, PF-RESUME and DEMAND-DAILY named, not written into their records"
+  ],
+  "next_action": "Done. Handoffs: GAME001 owner adds the section 2 experiment changes; PF-RESUME adopts the core-flow go/no-go; DEMAND-DAILY imports Muse/Grok output into signals.jsonl and is the single daily brief; Pedro sets Grok to weekly and tells Muse to read signals.jsonl first (agents without GitHub access)",
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-19",
+      "claim": "Headless Roblox Studio MCP early access (2026-12-18): Windows/macOS only, survey-gated, ChangeHistoryService disabled so no undo",
+      "source": "https://devforum.roblox.com/t/early-access-program-headless-roblox-studio-mcp/5038555 (read 2026-12-19)"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "Muse's CVE-2026-150232 not found; the documented Claude Code deny-rule bypass is CVE-2026-25724 (subcommand chains)",
+      "source": "web search for the exact ID, 2026-12-19; https://osv.dev/vulnerability/CVE-2026-25724"
+    },
+    {
+      "date": "2026-12-19",
+      "claim": "arXiv 2612.27948 (2026-12-17): rule cut violations 6/6 to 0/6 on the incident task, held-out task stayed 6/6",
+      "source": "https://arxiv.org/abs/2612.27948"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "Pedro approved merging PR 53 and one daily research brief instead of four",
+      "source": "Venture OS project chat, Pedro 'yes for all', 2026-12-20T01:17:15Z, replying to the coordinator summary of 2026-12-19T23:06:57Z"
+    }
+  ],
+  "updated": "2026-12-20T01:20:00Z"
+}
