@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "branch": "claude/project-thread-j1w26c",
   "base": "9d6311fededcbd6777bf7eb346c00bc7690ba556",
   "scope": [
@@ -17,7 +17,7 @@
     "Raw reports committed under ops/intake/ so Pedro never relays them again",
     "Handoffs to GAME001, PF-RESUME and DEMAND-DAILY named, not written into their records"
   ],
-  "next_action": "Pedro reads ops/INTAKE-2026-12-19-research.md and decides the research-feed consolidation in section 6 (agent-config-audit settled: archived, record CONFIG-AUDIT). Then GAME001's owner adds the section 2 experiment changes, PF-RESUME adopts the core-flow go/no-go, and DEMAND-DAILY imports Muse/Grok output into signals.jsonl",
+  "next_action": "Done. Handoffs: GAME001 owner adds the section 2 experiment changes; PF-RESUME adopts the core-flow go/no-go; DEMAND-DAILY imports Muse/Grok output into signals.jsonl and is the single daily brief; Pedro sets Grok to weekly and tells Muse to read signals.jsonl first (agents without GitHub access)",
   "blockers": [],
   "evidence": [
     {
@@ -34,7 +34,12 @@
       "date": "2026-12-19",
       "claim": "arXiv 2612.27948 (2026-12-17): rule cut violations 6/6 to 0/6 on the incident task, held-out task stayed 6/6",
       "source": "https://arxiv.org/abs/2612.27948"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "Pedro approved merging PR 53 and one daily research brief instead of four",
+      "source": "Venture OS project chat, Pedro 'yes for all', 2026-12-20T01:17:15Z, replying to the coordinator summary of 2026-12-19T23:06:57Z"
     }
   ],
-  "updated": "2026-12-19T22:42:00Z"
+  "updated": "2026-12-20T01:20:00Z"
 }

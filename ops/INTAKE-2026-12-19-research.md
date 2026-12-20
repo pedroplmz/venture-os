@@ -1,6 +1,6 @@
 # Research intake · 2026-12-19 · Muse, Grok and Dot
 
-**Status: recommendation, not a decision.** Pedro asked on 2026-12-19 (project thread, 22:06 UTC) to analyse three research reports and fold what makes sense into the strategy. This file records what was checked, what changes inside the existing 30-day focus (`ops/DECISION-2026-12-19-focus.md`), and what needs his call. It does not change the allocation, the targets or the Referee pause. Assignment: `INTEL-INTAKE`. Raw reports: `ops/intake/2026-12-19/`.
+**Status: sections 2, 6 and 8 adopted by Pedro (2026-12-19/20); the rest is the analysis behind them.** Pedro asked on 2026-12-19 (project thread, 22:06 UTC) to analyse three research reports and fold what makes sense into the strategy. This file records what was checked, what changes inside the existing 30-day focus (`ops/DECISION-2026-12-19-focus.md`), and what needs his call. It does not change the allocation, the targets or the Referee pause. Assignment: `INTEL-INTAKE`. Raw reports: `ops/intake/2026-12-19/`.
 
 ## Bottom line
 
@@ -80,7 +80,9 @@ Each item names the assignment that owns it. This record does not edit other own
 - Grok's unsourced numbers (58% reviewing, JetBrains/Sonar, Discord complaints): stay reported. Grok reports are not evidence until they carry URLs.
 - Dot's pricing, Mistral and Anthropic policy items: no change, as Dot itself concluded.
 
-## 6. Research operations (recommendation for Pedro)
+## 6. Research operations (adopted by Pedro, 2026-12-20 01:17 UTC)
+
+**Decided:** Pedro answered "yes for all" to the project-chat summary that recommended one brief instead of four (project thread, 2026-12-20T01:17Z). The four points below are now the rule.
 
 Four daily feeds now exist: Claude's demand-miner and demand-gaps (`DEMAND-DAILY`, PRs #51 and #52, 05:37), Dot (19:00), Muse (from 2026-12-20, 10:42) and Grok. Research has 10% of capacity and the focus target for founder relays is 0.
 
