@@ -24,8 +24,13 @@
       "date": "2026-12-19",
       "claim": "daily brief written: 14 signals, 4 open gaps",
       "source": "research/demand/daily/2026-12-19.md"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "daily brief written: 14 signals, 6 open gaps",
+      "source": "research/demand/daily/2026-12-20.md"
     }
   ],
   "next_action": "Daily run 05:37 America/Sao_Paulo writes research/demand/daily/<date>.md on claude/demand-research and keeps one draft PR open for Pedro",
-  "updated": "2026-12-19T21:00:00Z"
+  "updated": "2026-12-20T09:00:00Z"
 }
