@@ -46,9 +46,14 @@
       "date": "2026-12-19",
       "claim": "Metrics window read 2026-12-19T09:54:30Z: Seen, Tried, Kept, Shaped UNKNOWN from this run (patchferry 403; pypistats.org blocked by the session network allowlist). PyPI JSON shows only patchferry 0.1.1 (uploaded 2026-12-17T02:07:51Z), no downloads figure. Reported by a builder session 2026-12-18, not verified: Tried 1 (BlackYuriJDU, PR #11), Kept 0, Shaped 0 merged (1 candidate).",
       "source": "https://pypi.org/pypi/patchferry/json; venture-os PR #31 comment 7846803475"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "Metrics window read 2026-12-20T09:59Z: Seen, Tried, Kept, Shaped UNKNOWN from this run. patchferry repository not attached to this scheduled run (gh api 403), so traffic views/clones and dependents unread; pypistats.org blocked by the session network allowlist (HTTP 403). PyPI JSON still lists only release 0.1.1. Venture-originated: one pip install of patchferry==0.1.1 at 2026-12-20T09:59:28Z from this cycle's FRONT-DOOR tour check (QA, never adoption; subtract from any download count covering that day).",
+      "source": "https://pypi.org/pypi/patchferry/json; gh api repos/pedroplmz/patchferry (403)"
     }
   ],
-  "updated": "2026-12-19T09:58:00Z",
+  "updated": "2026-12-20T10:05:00Z",
   "id": "OSS001-LEDGER",
   "title": "Private OSS distribution and adoption evidence ledger",
   "repo": "pedroplmz/venture-os",
@@ -57,5 +62,5 @@
   "scope": [
     "ecosystem/oss001/"
   ],
-  "next_action": "Next run with patchferry access: capture raw daily views/clones arrays with UTC time, and PyPI downloads from a permitted source; separate the 2026-12-17 release-verification installs as internal."
+  "next_action": "A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z."
 }
