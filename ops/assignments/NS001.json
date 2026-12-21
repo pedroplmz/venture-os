@@ -79,7 +79,12 @@
       "date": "2026-12-20",
       "claim": "Verifier (Claude Code daily cycle): main 356d037159dba669f7de42e429ceaba72e08ddef passes tools/verify.py, exit 0, 10 suites, 125 tests, 17 skipped (Linux, Python 3.13.18, node 22.23.5). With node absent from PATH the p003 node suite fails as 'node not on PATH' (environment, not code). FOCUS.json targets unchanged this run: no new external evidence; patchferry metrics unreadable (see OSS001-LEDGER). Founder-relayed messages: 0 new PR #31 comments since 2026-12-19T09:55Z; chat relays not observable from the repository, so weekly count UNKNOWN.",
       "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 356d037159dba669f7de42e429ceaba72e08ddef"
+    },
+    {
+      "date": "2026-12-21",
+      "claim": "Verifier: main unchanged at 356d037 (verified 2026-12-20). PR #52 head 3a32bd5: tools/verify.py exit 0, dirty=false, 11 suites, 132 tests, 17 skipped (PATH must include node; without it the p003 suite fails 'node not on PATH', environment only). patchferry main 09d0d5e: 64 tests, demo and benchmark pass. Target 'Genuine external merged contributors' now 0 verified, 1 merged candidate. Founder-relayed messages: 0 new PR #31 comments since 2026-12-20T10:00Z; chat relays not observable.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 3a32bd5; git clone https://github.com/pedroplmz/patchferry (public, read-only; gh api still 403)"
     }
   ],
-  "updated": "2026-12-20T10:05:00Z"
+  "updated": "2026-12-21T07:20:00Z"
 }

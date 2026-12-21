@@ -17,7 +17,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | Stable, independently reviewed products | 2 | unknown |
 | Verified external users | 10 | unknown |
 | Confirmed repeat users | 3 | unknown |
-| Genuine external merged contributors | 2 | 0 verified (patchferry PR #11 is a candidate, independence unconfirmed) |
+| Genuine external merged contributors | 2 | 0 verified; 1 merged candidate (patchferry PR #11, merged 2026-12-19, independence awaiting Pedro) |
 | Demonstrable advantages over competitors | 2 | 0 |
 | Paid API expenditure | R$ 0 | R$ 0 reported |
 | Additional speculative product launches | 0 | 0 |
@@ -30,15 +30,15 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
 | GAME001 | Claude Code | pedroplmz/venture-os `claude/project-thread-dh88e7` | Native-tools baseline in real Roblox Studio (issue #42): needs a confirmed runtime and an independent scorer; Lune paths of last-playable still unverified | - | 2026-12-18T16:30:46Z |
-| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-20T10:05:00Z |
+| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-21T07:20:00Z |
 
 ## review
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
+| EXT-PR11 | Pedro | pedroplmz/patchferry `fix/6-name-checkpoint-keys` | Pedro confirms the BlackYuriJDU account is outside Venture (not a Venture agent or alternate identity); then count 1 Shaped and 1 genuine external merged contributor. Reply/thanks on PR #11 is Pedro's call. | - | 2026-12-21T07:20:00Z |
 | FRONT-DOOR | Claude Code | pedroplmz/venture-os `claude/project-thread-b6wm9n` | Only the last acceptance item remains: Pedro or a non-Claude agent runs the tour on his own machine (python3 -m pip install patchferry; python3 try/patchferry_tour.py) and confirms it matches; then done. | - | 2026-12-20T10:05:00Z |
-| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z. | - | 2026-12-20T10:05:00Z |
-| PF-RELIABILITY | Claude Code | pedroplmz/patchferry `claude/project-thread-uh8n8j` | Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified | - | 2026-12-18T09:54:19Z |
+| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z. | - | 2026-12-21T07:20:00Z |
 | PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope. | - | 2026-12-17T10:00:00Z |
 
 ## blocked
@@ -55,7 +55,6 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| EXT-PR11 | Pedro | pedroplmz/patchferry | Pedro approves the CI run on PR #11 and reviews it | - | 2026-12-17T16:00:00Z |
 | FAILFIRST | unassigned | pedroplmz/venture-os | Start after v0.1.1 is tagged; design note first under products/failfirst/ | - | 2026-12-15T17:00:00Z |
 | FOUNDER-DIST | Pedro | pedroplmz/venture-os | Agents prepare the first two briefs once the resume prototype demo exists | - | 2026-12-17T16:30:00Z |
 | OPS-SIMPLIFY | Claude Code | pedroplmz/venture-os | Draft the first weekly review page after #39 merges | - | 2026-12-17T16:30:00Z |
@@ -77,6 +76,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | LD-STACK | Codex | pedroplmz/venture-os `local/ld-report` | - | - | 2026-12-15T16:55:00Z |
 | OPS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | - | - | 2026-12-15T17:00:00Z |
 | OSS002-ADOPT | Claude Code | pedroplmz/patchferry `claude/oss002-adoption-docs` | Done. Follow-up: respond to anyone who picks up #6-#10 | - | 2026-12-17T14:35:00Z |
+| PF-RELIABILITY | Claude Code | pedroplmz/patchferry `claude/project-thread-uh8n8j` | Done. | - | 2026-12-21T07:20:00Z |
 | PF002-GATES | Claude Code | pedroplmz/patchferry `release/v0.1.1-gates` | Done: v0.1.1 merged to main b7e5623 (PR 4) and tagged by Pedro; release notes disclose PF-SA-001/002 | - | 2026-12-17T02:20:00Z |
 | PF002-P0 | Claude Code | pedroplmz/patchferry `claude/pf002-p0-filter-cases` | - | - | 2026-12-15T16:40:00Z |
 | PF002-REVIEW | Claude Code | pedroplmz/venture-os `claude/pf-win-exe-probe` | None. Open a new review record when a v0.2 RC exists on a shared ref. | v0.2 RC fc70dab not yet in any ref (PF002-P1) | 2026-12-17T10:00:00Z |
