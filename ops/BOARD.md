@@ -29,7 +29,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| DEMAND-DAILY | Claude Code | pedroplmz/venture-os `claude/demand-research` | Daily run 05:37 America/Sao_Paulo writes research/demand/daily/<date>.md on claude/demand-research and keeps one draft PR open for Pedro | - | 2026-12-20T09:00:00Z |
+| DEMAND-DAILY | Claude Code | pedroplmz/venture-os `claude/demand-research` | Daily run 05:37 America/Sao_Paulo writes research/demand/daily/<date>.md on claude/demand-research and keeps one draft PR open for Pedro | - | 2026-12-21T08:41:46Z |
 | GAME001 | Claude Code | pedroplmz/venture-os `claude/project-thread-dh88e7` | Native-tools baseline in real Roblox Studio (issue #42): needs a confirmed runtime and an independent scorer; Lune paths of last-playable still unverified | - | 2026-12-18T16:30:46Z |
 | NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-19T19:55:00Z |
 
