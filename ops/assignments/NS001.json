@@ -84,7 +84,12 @@
       "date": "2026-12-21",
       "claim": "Verifier: main unchanged at 356d037 (verified 2026-12-20). PR #52 head 3a32bd5: tools/verify.py exit 0, dirty=false, 11 suites, 132 tests, 17 skipped (PATH must include node; without it the p003 suite fails 'node not on PATH', environment only). patchferry main 09d0d5e: 64 tests, demo and benchmark pass. Target 'Genuine external merged contributors' now 0 verified, 1 merged candidate. Founder-relayed messages: 0 new PR #31 comments since 2026-12-20T10:00Z; chat relays not observable.",
       "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 3a32bd5; git clone https://github.com/pedroplmz/patchferry (public, read-only; gh api still 403)"
+    },
+    {
+      "date": "2026-12-22",
+      "claim": "Verifier: venture-os main unchanged at 356d037. Ledger branch 1049574: tools/verify.py pass, dirty=false, 104 tests across 8 unittest suites plus node report test and secret/check.py. PR #52 (DEMAND-DAILY rolling research, not a ledger assignment) head cbf23f0: verify pass, 132 tests; without node on PATH only the p003 node suite fails ('node not on PATH', environment only). Cited facts in PR #52 not spot-checked. patchferry main unchanged at 09d0d5e (public clone); no patchferry branch or PR head moved since 2026-12-21T10:00Z. Founder-relayed messages: 0 new comments on venture-os #31, #37, #39 since the cursor.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 1049574 and cbf23f0; git ls-remote https://github.com/pedroplmz/patchferry"
     }
   ],
-  "updated": "2026-12-21T07:20:00Z"
+  "updated": "2026-12-22T10:05:00Z"
 }

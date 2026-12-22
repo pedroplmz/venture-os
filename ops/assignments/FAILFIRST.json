@@ -1,12 +1,18 @@
 {
   "issue": 29,
   "owner": "unassigned",
-  "status": "queued",
+  "status": "archived",
   "branch": null,
   "base": null,
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T17:00:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-22",
+      "claim": "Archived: queued with no activity since 2026-12-15 (7+ days stale) and outside the 30-day allocation in ops/FOCUS.json (PatchFerry 55%, Last Playable 35%, research and ops 10%). Reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; executive cycle 2026-12-22"
+    }
+  ],
+  "updated": "2026-12-22T10:05:00Z",
   "id": "FAILFIRST",
   "title": "failfirst: prove a test fails before the fix and passes after (North Star M1 + M3)",
   "repo": "pedroplmz/venture-os",
@@ -17,5 +23,5 @@
     "Built on the PatchFerry engine; red/green proof on exact revisions",
     "Named outside user within 60 days of release or archived"
   ],
-  "next_action": "Start after v0.1.1 is tagged; design note first under products/failfirst/"
+  "next_action": ""
 }
