@@ -89,7 +89,17 @@
       "date": "2026-12-22",
       "claim": "Verifier: venture-os main unchanged at 356d037. Ledger branch 1049574: tools/verify.py pass, dirty=false, 104 tests across 8 unittest suites plus node report test and secret/check.py. PR #52 (DEMAND-DAILY rolling research, not a ledger assignment) head cbf23f0: verify pass, 132 tests; without node on PATH only the p003 node suite fails ('node not on PATH', environment only). Cited facts in PR #52 not spot-checked. patchferry main unchanged at 09d0d5e (public clone); no patchferry branch or PR head moved since 2026-12-21T10:00Z. Founder-relayed messages: 0 new comments on venture-os #31, #37, #39 since the cursor.",
       "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 1049574 and cbf23f0; git ls-remote https://github.com/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Targets unchanged with sources: no new external users, contributors or advantages recorded; venture-os main 356d037 and patchferry main 09d0d5e unchanged; no patchferry branch moved since 2026-12-20T01:21Z (public clone). Relay count this window: 0 new agent messages on PR #31.",
+      "source": "gh api issues/31/comments since cursor 7946165238 (none); git ls-remote https://github.com/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Verified the DEMAND-DAILY GAP-003 claim (PR #52, research/demand/daily/2026-12-23.md) at patchferry main 09d0d5e in a stripped env: in a repo with a 5 MB gitignored ckpt/model.bin, `relay.py draft` and `relay.py validate` both exit 0 and never mention the ignored file; a stray untracked non-ignored file is refused as 'dirty checkout'. The gap is real; building it in patchferry needs Pedro's go-ahead (PR #52 asks) and a writer.",
+      "source": "local reproduction 2026-12-23T07:05Z, patchferry 09d0d5e, env -i PATH=/usr/bin:/bin"
     }
   ],
-  "updated": "2026-12-22T10:05:00Z"
+  "updated": "2026-12-23T07:10:00Z"
 }
