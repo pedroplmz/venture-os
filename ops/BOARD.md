@@ -29,7 +29,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-23T07:10:00Z |
+| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-24T09:55:00Z |
 
 ## review
 
@@ -37,7 +37,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 |---|---|---|---|---|---|
 | EXT-PR11 | Pedro | pedroplmz/patchferry `fix/6-name-checkpoint-keys` | Pedro confirms the BlackYuriJDU account is outside Venture (not a Venture agent or alternate identity); then count 1 Shaped and 1 genuine external merged contributor. Reply/thanks on PR #11 is Pedro's call. | - | 2026-12-21T07:20:00Z |
 | FRONT-DOOR | Claude Code | pedroplmz/venture-os `claude/project-thread-b6wm9n` | Only the last acceptance item remains: Pedro or a non-Claude agent runs the tour on his own machine (python3 -m pip install patchferry; python3 try/patchferry_tour.py) and confirms it matches; then done. | - | 2026-12-20T10:05:00Z |
-| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z. | - | 2026-12-23T07:10:00Z |
+| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z. | - | 2026-12-24T09:55:00Z |
 | PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope. | - | 2026-12-17T10:00:00Z |
 
 ## blocked
