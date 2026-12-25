@@ -104,7 +104,12 @@
       "date": "2026-12-24",
       "claim": "No PR #31 comments since cursor 7988039923; no assignment branch head moved since its last evidence, so nothing was re-verified. Main unchanged at 356d037; ledger branch 8 commits ahead, 0 behind. DEMAND-DAILY 2026-12-24 (PR #52, edefc12) reports, unverified, that tagteam 0.9.9 (npm) re-runs the test command a hand-off claims passed, the step PatchFerry keeps blocked (#14). Reported, not verified: patchferry is not attached to this run.",
       "source": "gh api issues/31/comments; gh api commits/<branch>; research/demand/daily/2026-12-24.md on claude/demand-research"
+    },
+    {
+      "date": "2026-12-25",
+      "claim": "No PR #31 comments since cursor 8028990769, none on #37 or #39; no assignment branch head moved, so nothing re-verified. Main unchanged at 356d037; ledger branch 10 commits ahead, 0 behind. DEMAND-DAILY head moved to cb41ad8 (PR #52): tools/verify.py passes in a stripped env with node 22.24.0 added to PATH (11 suites, 132 tests, exit 0); with PATH=/usr/bin:/bin only, the node suite fails because node is not on that PATH, an environment limit, not a code fault. Brief 2026-12-25 claims (37% of 435 agent reports false, arXiv 2611.25760; Handoff Check 1.2 on agensi.io) are reported, not verified: both web fetches needed a permission nobody was present to grant. GAP-003 is the top quick win for a third day and waits on Pedro.",
+      "source": "python3 -B tools/verify.py at cb41ad8b3bb455707c05649d2ac8833667bd558d (detached worktree, env -i PATH=/opt/node22/bin:/usr/bin:/bin)"
     }
   ],
-  "updated": "2026-12-24T09:55:00Z"
+  "updated": "2026-12-25T10:05:00Z"
 }
