@@ -39,6 +39,8 @@ Agents without repository access give output to Pedro. A repository agent commit
 
 A record that waits on Pedro to paste or carry something lists `founder relay since <UTC>` in `blockers`, and its `next_action` points to the paste-ready text (a file path or a PR #31 comment id). The daily cycle puts every such blocker older than 24 h at the top of its PR #31 report, with one choice for Pedro: relay it now, give the work to an agent with repository access, or archive it.
 
+Before asking Pedro anything, check whether `ops/DECISION-2026-12-15-security-and-autonomy.md` or the newest `ops/DECISION-*.md` already delegates it: routine code, research and ledger matters, reversible work on a `claude/*` branch with a draft PR, or archiving records that a decision already paused. If it does, decide it, record the decision in the ledger, and report it under Decided. Ask Pedro only what stays his: spending, outreach, publication and registry uploads, the Claude for OSS application, whether an account is independent of Venture, product direction, and changes to scheduled tasks or repository access. Give each ask a stable id, `ASK-<YYYYMMDD>-<n>` with the date it was first asked. Every report lists every open ask until Pedro answers it or the asker withdraws it with a reason; an ask is never dropped silently.
+
 ## 8. Recover an interrupted assignment
 
 1. `python3 ops/ledger.py board`: find `active` records whose `updated` is older than 48 h.
@@ -49,3 +51,7 @@ A record that waits on Pedro to paste or carry something lists `founder relay si
 ## 9. Hand off through GitHub, never through Pedro
 
 `ops/DECISION-2026-12-19-focus.md` §3. The record is the handoff. Artifacts are committed under the record's scope, and verification results are evidence entries with a full SHA. Messages are comments on the record's issue (or PR #31). Agents without GitHub get a committed prompt at `ops/prompts/<ID>.md`. Each daily run counts founder-relayed messages and records the count in `ops/FOCUS.json`. Never report commits, PRs, tests or documents as progress, only the `ops/FOCUS.json` targets and Seen → Tried → Kept → Shaped.
+
+## 10. Keep scheduled briefs in the repository
+
+A scheduled task's stored prompt names the repositories it needs and says to follow `ops/prompts/scheduled/<name>.md` on `main`. The brief itself lives in that file and changes by PR, so a focus decision updates every brief it affects in the same PR. A run whose brief cites a missing file, or work that a newer decision paused, follows the newer decision and raises the conflict once as an ask (§7), not again in every report. A repository the run needs but cannot reach is also one ask, carried with its age.

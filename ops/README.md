@@ -4,11 +4,10 @@ One JSON file per assignment in `ops/assignments/`. This replaces long prose iss
 
 ## Protocol for every agent with repository access
 
-1. **Read** `python3 ops/ledger.py board` before starting. Work only on an assignment whose `owner` is you.
-2. **Claim** by setting `owner`, `status: active`, `branch`, exact 40-char `base` and `next_action` in one commit. Run `python3 ops/ledger.py check`. A `writer conflict` error means someone else already writes that scope or branch: stop.
-3. **Checkpoint** as in `ops/PROCEDURES.md` §5.
-4. **Hand off** by setting `status: review` (needs a different reviewer) or `blocked` (must name blockers). Never leave `active` work without a `next_action`.
-5. **Finish** with `done` or `archived`. Negative results are `done` with the evidence, not deleted.
+1. **Read, select and claim** as in `ops/PROCEDURES.md` §1–3.
+2. **Checkpoint** as in `ops/PROCEDURES.md` §5.
+3. **Hand off** by setting `status: review` (needs a different reviewer) or `blocked` (must name blockers). Never leave `active` work without a `next_action`.
+4. **Finish** with `done` or `archived`. Negative results are `done` with the evidence, not deleted.
 
 Runnable procedures (load, select, claim, delegate, checkpoint, verify, transfer, recover): `ops/PROCEDURES.md`. Subagent roles: `ops/ROLES.md`.
 
@@ -30,4 +29,4 @@ A scheduled Claude Code run (about 06:51 America/Sao_Paulo) acts as MD/CTO. It r
 
 **Operating law (Pedro, 2026-12-17):** read `ops/OPERATING-LAW.md` at the start of every session, after this file. Every session, including the daily cycle, ends with its report format: assignment ID, branch, exact SHA, what changed, commands run with results, verified versus reported, blockers, approvals needed, next action, tokens or time used if known.
 
-**Focus and handoffs (Pedro, 2026-12-19):** `ops/DECISION-2026-12-19-focus.md`. The board opens with the 30-day allocation and targets from `ops/FOCUS.json`. Each daily run updates the targets' `current` values with sources and counts founder-relayed messages. It never reports commits, PRs, tests or documents as progress. Handoffs go through ledger records, committed artifacts and GitHub comments (`ops/PROCEDURES.md` §9).
+**Focus and handoffs (Pedro, 2026-12-19):** `ops/DECISION-2026-12-19-focus.md`. The board opens with the 30-day allocation and targets from `ops/FOCUS.json`; reporting and handoff rules are in `ops/PROCEDURES.md` §9.

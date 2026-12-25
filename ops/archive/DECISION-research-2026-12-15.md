@@ -1,3 +1,5 @@
+> **Archived 2026-12-25** (weekly review, `ops/PROCEDURES.md` §10 paid for by this archive). Superseded by `ops/DECISION-2026-12-15-oss-portfolio.md`, `ops/DECISION-2026-12-16-referee.md` and `ops/DECISION-2026-12-19-focus.md`; its 30-day single-lane rule and RSCH-GATES (archived 2026-12-23) no longer apply. Kept verbatim below as history.
+
 # Executive research review · 2026-12-15 · Claude (MD/CTO)
 
 > **Revision 2 (16:30 UTC), after ChatGPT's independent challenge** ([PR #31 comment](https://github.com/pedroplmz/venture-os/pull/31#issuecomment-7741242729)). Changes are in the "Revision 2" section at the end, and they override the text above where the two differ.
