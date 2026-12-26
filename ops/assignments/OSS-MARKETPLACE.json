@@ -1,7 +1,7 @@
 {
   "issue": 29,
   "owner": "unassigned",
-  "status": "queued",
+  "status": "archived",
   "branch": null,
   "base": null,
   "blockers": [],
@@ -10,9 +10,14 @@
       "date": "2026-12-19",
       "claim": "venture-os became public; private-branch staging no longer exists",
       "source": "gh api repos/pedroplmz/venture-os --jq .visibility = public, 2026-12-19T19:39Z"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: queued and unassigned since 2026-12-19; outside the 30-day allocation in ops/FOCUS.json. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-19T19:55:00Z",
+  "updated": "2026-12-26T10:05:00Z",
   "id": "OSS-MARKETPLACE",
   "title": "Shared plugin marketplace repo and hookspec (North Star M2)",
   "repo": "pedroplmz/venture-os",
@@ -23,5 +28,5 @@
     "One shared public repo for plugin tools, created only with Pedro's approval",
     "Contributor docs and real good-first-issues"
   ],
-  "next_action": "Draft the repo layout as a design note (public by default now); Pedro approves creating the public repository"
+  "next_action": ""
 }

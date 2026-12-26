@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude",
-  "status": "blocked",
+  "status": "archived",
   "branch": null,
   "base": null,
   "scope": [
@@ -15,10 +15,8 @@
     "Maintainer note draft for Pedro to send himself; agents never contact maintainers",
     "Positioning in one sentence, one paragraph and one page"
   ],
-  "next_action": "Pedro pastes the Claude (chat) prompt from the plan doc; output goes to PR #31",
-  "blockers": [
-    "Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision"
-  ],
+  "next_action": "",
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-16",
@@ -29,7 +27,12 @@
       "date": "2026-12-19",
       "claim": "Referee paused as a standalone product; methods kept for internal evidence that our own products beat alternatives",
       "source": "ops/DECISION-2026-12-19-focus.md; Pedro in project chat 2026-12-19T19:45:28Z"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2) and no activity since 2026-12-19. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-19T19:55:00Z"
+  "updated": "2026-12-26T10:05:00Z"
 }

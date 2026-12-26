@@ -23,8 +23,14 @@
     "Operating law 9 (always be moving) is a project skill any agent can load",
     "A different agent or Pedro runs the tour on a clean machine and confirms the output matches"
   ],
-  "next_action": "Pedro or a different agent reviews the PR and runs the tour on a clean machine; Pedro decides on a license for venture-os",
+  "next_action": "Only the last acceptance item remains: Pedro or a non-Claude agent runs the tour on his own machine (python3 -m pip install patchferry; python3 try/patchferry_tour.py) and confirms it matches; then done.",
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-19T20:00:00Z"
+  "evidence": [
+    {
+      "date": "2026-12-20",
+      "claim": "Clean-environment run on main 356d037 (merged via PR #48): fresh venv, pip install patchferry==0.1.1 from PyPI, python3 -B try/patchferry_tour.py under env -i, exit 0; tour reports status done, receiver re-ran both tests (pass) and three false claims rejected (stale checkpoint revision, stale lease generation, finish with pending criterion). try/check_readme.py on that output: 'README tour output matches (30 lines)', exit 0. Negative control: changing one word of one rejection line makes check_readme exit 1. Checked by a different Claude Code session than the author, so not the independent-agent check the last acceptance item asks for. License: MIT merged (662b097).",
+      "source": "env -i PATH=<venv>/bin:/usr/bin:/bin HOME=$(mktemp -d) python3 -B try/patchferry_tour.py | python3 -B try/check_readme.py at 356d037159dba669f7de42e429ceaba72e08ddef; Linux, Python 3.13.18, git 2.43.0"
+    }
+  ],
+  "updated": "2026-12-20T10:05:00Z"
 }

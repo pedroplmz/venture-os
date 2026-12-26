@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next",
+  "next_action": "Hold the ops/FOCUS.json allocation. Open asks: ASK-20261220-1 scheduled tasks with patchferry, ASK-20261221-1 BlackYuriJDU independence, ASK-20261220-2 PR #46 opt-in checks, ASK-20261221-3 pypistats, plus merge of PR #55 and PR #54.",
   "blockers": [],
   "evidence": [
     {
@@ -74,7 +74,47 @@
       "date": "2026-12-19",
       "claim": "Pedro adopted ChatGPT's 2026-12-19 review: reliability-lab thesis, 30-day allocation PatchFerry 55 / Last Playable 35 / research+ops 10, seven outcome targets plus relays-per-week, Referee paused, GitHub-only handoffs, activity not counted as progress",
       "source": "ops/DECISION-2026-12-19-focus.md, ops/FOCUS.json"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "Verifier (Claude Code daily cycle): main 356d037159dba669f7de42e429ceaba72e08ddef passes tools/verify.py, exit 0, 10 suites, 125 tests, 17 skipped (Linux, Python 3.13.18, node 22.23.5). With node absent from PATH the p003 node suite fails as 'node not on PATH' (environment, not code). FOCUS.json targets unchanged this run: no new external evidence; patchferry metrics unreadable (see OSS001-LEDGER). Founder-relayed messages: 0 new PR #31 comments since 2026-12-19T09:55Z; chat relays not observable from the repository, so weekly count UNKNOWN.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 356d037159dba669f7de42e429ceaba72e08ddef"
+    },
+    {
+      "date": "2026-12-21",
+      "claim": "Verifier: main unchanged at 356d037 (verified 2026-12-20). PR #52 head 3a32bd5: tools/verify.py exit 0, dirty=false, 11 suites, 132 tests, 17 skipped (PATH must include node; without it the p003 suite fails 'node not on PATH', environment only). patchferry main 09d0d5e: 64 tests, demo and benchmark pass. Target 'Genuine external merged contributors' now 0 verified, 1 merged candidate. Founder-relayed messages: 0 new PR #31 comments since 2026-12-20T10:00Z; chat relays not observable.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 3a32bd5; git clone https://github.com/pedroplmz/patchferry (public, read-only; gh api still 403)"
+    },
+    {
+      "date": "2026-12-22",
+      "claim": "Verifier: venture-os main unchanged at 356d037. Ledger branch 1049574: tools/verify.py pass, dirty=false, 104 tests across 8 unittest suites plus node report test and secret/check.py. PR #52 (DEMAND-DAILY rolling research, not a ledger assignment) head cbf23f0: verify pass, 132 tests; without node on PATH only the p003 node suite fails ('node not on PATH', environment only). Cited facts in PR #52 not spot-checked. patchferry main unchanged at 09d0d5e (public clone); no patchferry branch or PR head moved since 2026-12-21T10:00Z. Founder-relayed messages: 0 new comments on venture-os #31, #37, #39 since the cursor.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at 1049574 and cbf23f0; git ls-remote https://github.com/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Targets unchanged with sources: no new external users, contributors or advantages recorded; venture-os main 356d037 and patchferry main 09d0d5e unchanged; no patchferry branch moved since 2026-12-20T01:21Z (public clone). Relay count this window: 0 new agent messages on PR #31.",
+      "source": "gh api issues/31/comments since cursor 7946165238 (none); git ls-remote https://github.com/pedroplmz/patchferry"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Verified the DEMAND-DAILY GAP-003 claim (PR #52, research/demand/daily/2026-12-23.md) at patchferry main 09d0d5e in a stripped env: in a repo with a 5 MB gitignored ckpt/model.bin, `relay.py draft` and `relay.py validate` both exit 0 and never mention the ignored file; a stray untracked non-ignored file is refused as 'dirty checkout'. The gap is real; building it in patchferry needs Pedro's go-ahead (PR #52 asks) and a writer.",
+      "source": "local reproduction 2026-12-23T07:05Z, patchferry 09d0d5e, env -i PATH=/usr/bin:/bin"
+    },
+    {
+      "date": "2026-12-24",
+      "claim": "No PR #31 comments since cursor 7988039923; no assignment branch head moved since its last evidence, so nothing was re-verified. Main unchanged at 356d037; ledger branch 8 commits ahead, 0 behind. DEMAND-DAILY 2026-12-24 (PR #52, edefc12) reports, unverified, that tagteam 0.9.9 (npm) re-runs the test command a hand-off claims passed, the step PatchFerry keeps blocked (#14). Reported, not verified: patchferry is not attached to this run.",
+      "source": "gh api issues/31/comments; gh api commits/<branch>; research/demand/daily/2026-12-24.md on claude/demand-research"
+    },
+    {
+      "date": "2026-12-25",
+      "claim": "No PR #31 comments since cursor 8028990769, none on #37 or #39; no assignment branch head moved, so nothing re-verified. Main unchanged at 356d037; ledger branch 10 commits ahead, 0 behind. DEMAND-DAILY head moved to cb41ad8 (PR #52): tools/verify.py passes in a stripped env with node 22.24.0 added to PATH (11 suites, 132 tests, exit 0); with PATH=/usr/bin:/bin only, the node suite fails because node is not on that PATH, an environment limit, not a code fault. Brief 2026-12-25 claims (37% of 435 agent reports false, arXiv 2611.25760; Handoff Check 1.2 on agensi.io) are reported, not verified: both web fetches needed a permission nobody was present to grant. GAP-003 is the top quick win for a third day and waits on Pedro.",
+      "source": "python3 -B tools/verify.py at cb41ad8b3bb455707c05649d2ac8833667bd558d (detached worktree, env -i PATH=/opt/node22/bin:/usr/bin:/bin)"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Verifier, stripped env (env -i PATH=/usr/bin:/bin:/opt/node22/bin), python3 -B tools/verify.py: ledger branch a5de7d3 pass, dirty=false, 125 tests; PR #55 head a09820b (weekly review, docs only) pass, 125 tests, reproduced but written by a Claude Code session, so not independent; PR #52 head be426c5 (DEMAND-DAILY 2026-12-26) pass, 132 tests. Two cited facts in research/demand/daily/2026-12-26.md (anthropics/claude-code#120599; Roblox DevForum save_place post) NOT spot-checked: web fetch permission unanswered. Main unchanged at 356d037. PR #31: one new comment (8074851503, the weekly review by Claude Code), no other agent reports and no founder words since the cursor. Archived 9 records stale 7+ days (REF-CENSUS, REF-POLICY, REF-PROTOCOL, PRIOR-ART, FOUNDER-DIST, OPS-SIMPLIFY, OSS002-EVIDENCE, PF002-P1, OSS-MARKETPLACE).",
+      "source": "verify.json in scratch worktrees; gh api issues/31/comments since 2026-12-25T10:00Z; git ls-remote origin"
     }
   ],
-  "updated": "2026-12-19T19:55:00Z"
+  "updated": "2026-12-26T10:05:00Z"
 }
