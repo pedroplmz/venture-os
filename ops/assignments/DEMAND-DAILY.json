@@ -1,0 +1,66 @@
+{
+  "id": "DEMAND-DAILY",
+  "title": "Daily demand mining and demand-gap research (two agents, one scheduled run)",
+  "owner": "Claude Code",
+  "status": "active",
+  "repo": "pedroplmz/venture-os",
+  "branch": "claude/demand-research",
+  "base": "9d6311fededcbd6777bf7eb346c00bc7690ba556",
+  "issue": null,
+  "scope": [
+    "research/demand/",
+    ".claude/agents/demand-miner.md",
+    ".claude/agents/demand-gaps.md"
+  ],
+  "acceptance": [
+    "Serves Research and operations (competitor intelligence) in ops/FOCUS.json; quick wins name the FOCUS target or Seen->Tried->Kept->Shaped step they move",
+    "Each daily run appends only schema-valid signals (research/demand/tests) with a public URL, origin key and date, and no personal data",
+    "Each gap is labelled confirmed (2+ origins, 1 strong) or hunch, with substitutes checked; new-product ideas are parked for Pedro",
+    "No contact, posting, spending or assignment claims by the agents; research output is never reported as progress"
+  ],
+  "blockers": [],
+  "evidence": [
+    {
+      "date": "2026-12-19",
+      "claim": "daily brief written: 14 signals, 4 open gaps",
+      "source": "research/demand/daily/2026-12-19.md"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "daily brief written: 14 signals, 6 open gaps",
+      "source": "research/demand/daily/2026-12-20.md"
+    },
+    {
+      "date": "2026-12-21",
+      "claim": "daily brief written: 13 signals, 8 open gaps",
+      "source": "research/demand/daily/2026-12-21.md"
+    },
+    {
+      "date": "2026-12-22",
+      "claim": "daily brief written: 15 signals, 9 open gaps",
+      "source": "research/demand/daily/2026-12-22.md"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "daily brief written: 15 signals, 9 open gaps",
+      "source": "research/demand/daily/2026-12-23.md"
+    },
+    {
+      "date": "2026-12-24",
+      "claim": "daily brief written: 14 signals, 9 open gaps",
+      "source": "research/demand/daily/2026-12-24.md"
+    },
+    {
+      "date": "2026-12-25",
+      "claim": "daily brief written: 15 signals, 9 open gaps",
+      "source": "research/demand/daily/2026-12-25.md"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "daily brief written: 15 signals, 10 open gaps",
+      "source": "research/demand/daily/2026-12-26.md"
+    }
+  ],
+  "next_action": "Daily run 05:37 America/Sao_Paulo writes research/demand/daily/<date>.md on claude/demand-research and keeps one draft PR open for Pedro",
+  "updated": "2026-12-26T08:43:49Z"
+}
