@@ -17,7 +17,7 @@
     "S2 Installable reached (PyPI, Claude Code plugin/skill, MCP) after founder publication approval",
     "One eligibility track met or a Track F case backed by external evidence; Pedro submits"
   ],
-  "next_action": "Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next",
+  "next_action": "Hold the ops/FOCUS.json allocation. Open asks: ASK-20261220-1 scheduled tasks with patchferry, ASK-20261221-1 BlackYuriJDU independence, ASK-20261220-2 PR #46 opt-in checks, ASK-20261221-3 pypistats, plus merge of PR #55 and PR #54.",
   "blockers": [],
   "evidence": [
     {
@@ -109,7 +109,12 @@
       "date": "2026-12-25",
       "claim": "No PR #31 comments since cursor 8028990769, none on #37 or #39; no assignment branch head moved, so nothing re-verified. Main unchanged at 356d037; ledger branch 10 commits ahead, 0 behind. DEMAND-DAILY head moved to cb41ad8 (PR #52): tools/verify.py passes in a stripped env with node 22.24.0 added to PATH (11 suites, 132 tests, exit 0); with PATH=/usr/bin:/bin only, the node suite fails because node is not on that PATH, an environment limit, not a code fault. Brief 2026-12-25 claims (37% of 435 agent reports false, arXiv 2611.25760; Handoff Check 1.2 on agensi.io) are reported, not verified: both web fetches needed a permission nobody was present to grant. GAP-003 is the top quick win for a third day and waits on Pedro.",
       "source": "python3 -B tools/verify.py at cb41ad8b3bb455707c05649d2ac8833667bd558d (detached worktree, env -i PATH=/opt/node22/bin:/usr/bin:/bin)"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Verifier, stripped env (env -i PATH=/usr/bin:/bin:/opt/node22/bin), python3 -B tools/verify.py: ledger branch a5de7d3 pass, dirty=false, 125 tests; PR #55 head a09820b (weekly review, docs only) pass, 125 tests, reproduced but written by a Claude Code session, so not independent; PR #52 head be426c5 (DEMAND-DAILY 2026-12-26) pass, 132 tests. Two cited facts in research/demand/daily/2026-12-26.md (anthropics/claude-code#120599; Roblox DevForum save_place post) NOT spot-checked: web fetch permission unanswered. Main unchanged at 356d037. PR #31: one new comment (8074851503, the weekly review by Claude Code), no other agent reports and no founder words since the cursor. Archived 9 records stale 7+ days (REF-CENSUS, REF-POLICY, REF-PROTOCOL, PRIOR-ART, FOUNDER-DIST, OPS-SIMPLIFY, OSS002-EVIDENCE, PF002-P1, OSS-MARKETPLACE).",
+      "source": "verify.json in scratch worktrees; gh api issues/31/comments since 2026-12-25T10:00Z; git ls-remote origin"
     }
   ],
-  "updated": "2026-12-25T10:05:00Z"
+  "updated": "2026-12-26T10:05:00Z"
 }

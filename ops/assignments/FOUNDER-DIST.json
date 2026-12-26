@@ -2,7 +2,7 @@
   "id": "FOUNDER-DIST",
   "title": "Founder time: 3 hours a week with developers who use two or more coding agents",
   "owner": "Pedro",
-  "status": "queued",
+  "status": "archived",
   "scope": [
     "research/conversations/"
   ],
@@ -11,7 +11,7 @@
     "Agents prepare briefs, demos and drafts; Pedro sends every message",
     "Internal or agent conversations never counted"
   ],
-  "next_action": "Agents prepare the first two briefs once the resume prototype demo exists",
+  "next_action": "",
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "branch": null,
@@ -22,7 +22,12 @@
       "date": "2026-12-17",
       "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
       "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: queued since 2026-12-17; its trigger (a resume prototype demo) has not happened. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-26T10:05:00Z"
 }

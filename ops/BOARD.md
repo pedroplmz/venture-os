@@ -29,7 +29,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation; each daily run updates target 'current' values with sources and the weekly relay count. Scorecard findings next | - | 2026-12-25T10:05:00Z |
+| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation. Open asks: ASK-20261220-1 scheduled tasks with patchferry, ASK-20261221-1 BlackYuriJDU independence, ASK-20261220-2 PR #46 opt-in checks, ASK-20261221-3 pypistats, plus merge of PR #55 and PR #54. | - | 2026-12-26T10:05:00Z |
 
 ## review
 
@@ -37,28 +37,19 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 |---|---|---|---|---|---|
 | EXT-PR11 | Pedro | pedroplmz/patchferry `fix/6-name-checkpoint-keys` | Pedro confirms the BlackYuriJDU account is outside Venture (not a Venture agent or alternate identity); then count 1 Shaped and 1 genuine external merged contributor. Reply/thanks on PR #11 is Pedro's call. | - | 2026-12-21T07:20:00Z |
 | FRONT-DOOR | Claude Code | pedroplmz/venture-os `claude/project-thread-b6wm9n` | Only the last acceptance item remains: Pedro or a non-Claude agent runs the tour on his own machine (python3 -m pip install patchferry; python3 try/patchferry_tour.py) and confirms it matches; then done. | - | 2026-12-20T10:05:00Z |
-| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | A run with patchferry attached captures raw daily views/clones with UTC window and dependents; PyPI downloads need pypistats.org allowed or a Pedro-read figure. Subtract Venture installs of 2026-12-17 and 2026-12-20T09:59Z. | - | 2026-12-25T10:05:00Z |
-| PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope. | - | 2026-12-17T10:00:00Z |
+| OSS001-LEDGER | Dot | pedroplmz/venture-os `ecosystem/oss001-adoption-ledger` | Blocked on ASK-20261220-1 (re-create the scheduled tasks with patchferry attached) and ASK-20261221-3 (allow pypistats.org or Pedro reads the figure). Not re-reported daily until one is answered. | - | 2026-12-26T10:05:00Z |
 
 ## blocked
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
 | GAME001 | Claude Code | pedroplmz/venture-os `claude/project-thread-dh88e7` | Native-tools baseline in real Roblox Studio (issue #42): needs a confirmed runtime and an independent scorer; Lune paths of last-playable still unverified | needs Pedro since 2026-12-18T16:30Z: the native-tools baseline (issue #42) needs real Roblox Studio on Pedro's machine and a scorer other than the builder; no agent session can run Studio | 2026-12-23T07:10:00Z |
-| PF002-P1 | Codex | pedroplmz/patchferry | Codex pushes RC fc70dabe as a branch of pedroplmz/patchferry with a draft PR (venture-os is public now, so no private staging; nothing in it is embargoed after v0.1.1). Claude Code then runs the clean-venv wheel, CLI demo and skill-discovery review | PatchFerry 0.2 RC fc70dabe… exists only inside a Codex task; GitHub returns 422 for that SHA in both repos | 2026-12-19T19:55:00Z |
 | REF-ADR | Claude Code | pedroplmz/patchferry `claude/referee-adr` | Pedro decides whether Referee stays paused. If reopened: record REF-H1..H8 from the ADR at 60b824f and do the trustbut / agent-done-or-not security review before REF-H5. If it stays paused: archive and update the scheduled task prompt. | Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision | 2026-12-23T07:10:00Z |
-| REF-CENSUS | ChatGPT | pedroplmz/venture-os | Pedro pastes the REF-CENSUS prompt (PR #31, 2026-12-19) into ChatGPT, or reassigns it; census must cover SAICA-Bench (saica.ai) and OverclaimBench explicitly and state GAP OPEN/NARROW/CLOSED. Pedro then decides: contribute to SAICA-Bench, or keep Referee internal per strategy rev 2 | Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision; Founder relay to ChatGPT outstanding since 2026-12-17 (about 48 h); day-3 gate date passed | 2026-12-19T19:55:00Z |
-| REF-POLICY | Claude | pedroplmz/venture-os | Pedro pastes the Claude (chat) prompt from the plan doc; output goes to PR #31 | Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision | 2026-12-19T19:55:00Z |
-| REF-PROTOCOL | Muse | pedroplmz/venture-os | Pedro pastes the Muse prompt (protocol v0 plus the 7 gates in PR #45 §3 as acceptance); an independent reviewer then checks v0 against those gates at an exact revision | Paused by Pedro 2026-12-19 (ops/DECISION-2026-12-19-focus.md §2): no standalone Referee; reopening needs a Pedro decision; Founder relay to Muse outstanding since 2026-12-17 | 2026-12-19T19:55:00Z |
 
 ## queued
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| FOUNDER-DIST | Pedro | pedroplmz/venture-os | Agents prepare the first two briefs once the resume prototype demo exists | - | 2026-12-17T16:30:00Z |
-| OPS-SIMPLIFY | Claude Code | pedroplmz/venture-os | Draft the first weekly review page after #39 merges | - | 2026-12-17T16:30:00Z |
-| OSS-MARKETPLACE | unassigned | pedroplmz/venture-os | Draft the repo layout as a design note (public by default now); Pedro approves creating the public repository | - | 2026-12-19T19:55:00Z |
-| OSS002-EVIDENCE | Claude Code | pedroplmz/venture-os | M1 adoption. New branch from main: adoption_snapshot.py keeps the raw daily views/clones arrays with UTC capture time for OSS001 import | - | 2026-12-18T09:54:19Z |
 | PF-RESUME | Claude Code | pedroplmz/patchferry | Pedro answers PR #46's question (may PatchFerry run the repository's own declared checks, opt-in?); then a security review before any build. PR #46 author should drop its ops/assignments edits and let the ledger record them | - | 2026-12-20T10:05:00Z |
 
 ## done
@@ -85,12 +76,21 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 | COMMERCIAL-2026-12 | unassigned | pedroplmz/venture-os | - | - | 2026-12-15T15:00:00Z |
 | CONFIG-AUDIT | unassigned | pedroplmz/venture-os | None. Reopen only on a Pedro decision with verified demand for deny-rule effectiveness checks that ctxlint, AgentShield, audr and clauditor do not meet | - | 2026-12-19T22:42:00Z |
 | FAILFIRST | unassigned | pedroplmz/venture-os | - | - | 2026-12-22T10:05:00Z |
+| FOUNDER-DIST | Pedro | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
 | I001-RELAY | unassigned | pedroplmz/venture-os | - | - | 2026-12-15T15:00:00Z |
+| OPS-SIMPLIFY | Claude Code | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
+| OSS-MARKETPLACE | unassigned | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
+| OSS002-EVIDENCE | Claude Code | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
 | PF-EVAL | Muse | pedroplmz/venture-os | - | - | 2026-12-18T09:54:19Z |
 | PF-VERIFY | unassigned | pedroplmz/patchferry | - | - | 2026-12-18T09:54:19Z |
+| PF002-P1 | Codex | pedroplmz/patchferry | - | - | 2026-12-26T10:05:00Z |
 | PR-EVIDENCE | unassigned | pedroplmz/venture-os | - | - | 2026-12-22T10:05:00Z |
+| PRIOR-ART | ChatGPT | pedroplmz/venture-os `research/receipts-kill-hunt-2026-12-16` | - | - | 2026-12-26T10:05:00Z |
 | R002 | Dot | pedroplmz/venture-os | - | - | 2026-12-23T07:10:00Z |
 | REF-BIZ | unassigned | pedroplmz/venture-os | - | - | 2026-12-17T16:30:00Z |
+| REF-CENSUS | ChatGPT | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
+| REF-POLICY | Claude | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
+| REF-PROTOCOL | Muse | pedroplmz/venture-os | - | - | 2026-12-26T10:05:00Z |
 | RSCH-GATES | Claude Code | pedroplmz/venture-os | - | - | 2026-12-23T07:10:00Z |
 | RSCH-REDUNDANCY | unassigned | pedroplmz/venture-os | - | - | 2026-12-15T16:00:00Z |
 | SECRET-AUDIT-EXP | unassigned | pedroplmz/venture-os | - | - | 2026-12-22T10:05:00Z |
