@@ -3,13 +3,19 @@
   "branch": null,
   "base": null,
   "blockers": [],
-  "evidence": [],
-  "updated": "2026-12-15T16:30:00Z",
+  "evidence": [
+    {
+      "date": "2026-12-23",
+      "claim": "Archived: queued with no activity since 2026-12-15 (8 days stale) and outside the 30-day allocation in ops/FOCUS.json. Reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; executive cycle 2026-12-23"
+    }
+  ],
+  "updated": "2026-12-23T07:10:00Z",
   "repo": "pedroplmz/venture-os",
   "id": "RSCH-GATES",
   "title": "Research admission gates and experiment audit protocol",
   "owner": "Claude Code",
-  "status": "queued",
+  "status": "archived",
   "scope": [
     "research/README.md",
     "research/DOSSIER-TEMPLATE.md"
@@ -19,5 +25,5 @@
     "Bounded discovery rule recorded: one desk-only dossier at a time, only when PF-EVAL is blocked or capacity is idle, no implementation",
     "Every later research evidence entry links a committed harness SHA and a Claude Code rerun command"
   ],
-  "next_action": "After Pedro approves, commit the gates on a branch off main and open a draft PR"
+  "next_action": ""
 }

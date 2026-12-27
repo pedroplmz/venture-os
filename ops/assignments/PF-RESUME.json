@@ -27,7 +27,12 @@
       "date": "2026-12-19",
       "claim": "PR #46 (claude/project-thread-uh8n8j @ 5c92b614ba3fa63fbe3222acaa8b866bcf438882, draft) delivers the day 1-7 baselines: 8 transfer tools, none described as re-checking state; spec for a resume report. Verified by Claude Code (not the author): tools/verify.py pass, dirty=false in stripped env; spot-check CONFIRMED: agentswap on PyPI is 0.1.0, MIT, uploaded 2026-08-07T20:38:25Z. Second fact (baton, 26 stars) not checked: no github.com fetch this run. Risk: the PR edits ops/assignments/PF-RESUME.json and PF-RELIABILITY.json off the ledger branch, which will conflict with the ledger.",
       "source": "env -i ... python3 -B tools/verify.py at 5c92b61; https://pypi.org/pypi/agentswap/json"
+    },
+    {
+      "date": "2026-12-20",
+      "claim": "PR #46 head c9b079c72db7d67b21bda7aa9c338b5a1cdf906e adds only a merge of origin/main since the last verified 5c92b61; tools/verify.py passes there, exit 0, 10 suites, 123 tests, 17 skipped. Branch is now behind main (main has 17 ops tests vs 15 here) and still carries ops/assignments edits; the question to Pedro (may PatchFerry run a repository's own declared checks, opt-in?) remains unanswered.",
+      "source": "env -i PATH=/usr/bin:/bin:/opt/node22/bin HOME=$(mktemp -d) python3 -B tools/verify.py at c9b079c72db7d67b21bda7aa9c338b5a1cdf906e"
     }
   ],
-  "updated": "2026-12-19T09:58:00Z"
+  "updated": "2026-12-20T10:05:00Z"
 }

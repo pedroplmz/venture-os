@@ -9,9 +9,7 @@
     "RC rebased on the merged PF002-P0 signing fix before review",
     "Signing sentinel regression and the P0 filter suite re-run against the exact built wheel (not only the source branch) on Linux Git 2.43, Windows and macOS"
   ],
-  "blockers": [
-    "PatchFerry 0.2 RC fc70dabe… exists only inside a Codex task; GitHub returns 422 for that SHA in both repos"
-  ],
+  "blockers": [],
   "evidence": [
     {
       "date": "2026-12-15",
@@ -37,18 +35,23 @@
       "date": "2026-12-19",
       "claim": "venture-os became public; private-branch staging no longer exists",
       "source": "gh api repos/pedroplmz/venture-os --jq .visibility = public, 2026-12-19T19:39Z"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: blocked since 2026-12-19: RC fc70dabe never reached a shared ref in either repo. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-19T19:55:00Z",
+  "updated": "2026-12-26T10:05:00Z",
   "id": "PF002-P1",
   "title": "PatchFerry installable package, console entry point and portable skill",
   "repo": "pedroplmz/patchferry",
   "owner": "Codex",
-  "status": "blocked",
+  "status": "archived",
   "scope": [
     "relay.py",
     "README.md",
     "skills/"
   ],
-  "next_action": "Codex pushes RC fc70dabe as a branch of pedroplmz/patchferry with a draft PR (venture-os is public now, so no private staging; nothing in it is embargoed after v0.1.1). Claude Code then runs the clean-venv wheel, CLI demo and skill-discovery review"
+  "next_action": ""
 }

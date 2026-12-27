@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "active",
+  "status": "blocked",
   "branch": "claude/project-thread-dh88e7",
   "base": "607b316969a505c43bc4d8018c316b98c5e78991",
   "scope": [
@@ -18,7 +18,9 @@
     "Does not take capacity from PatchFerry commitments (PF-RESUME, PF-RELIABILITY)"
   ],
   "next_action": "Native-tools baseline in real Roblox Studio (issue #42): needs a confirmed runtime and an independent scorer; Lune paths of last-playable still unverified",
-  "blockers": [],
+  "blockers": [
+    "needs Pedro since 2026-12-18T16:30Z: the native-tools baseline (issue #42) needs real Roblox Studio on Pedro's machine and a scorer other than the builder; no agent session can run Studio"
+  ],
   "evidence": [
     {
       "date": "2026-12-17",
@@ -39,7 +41,12 @@
       "date": "2026-12-18",
       "claim": "Pedro approved merging #44; merged at verified head 13c4c77 as 63478ee (CI verify and last-playable green). Pedro made venture-os and the last-playable repo public",
       "source": "Pedro in the Claude Code session of 2026-12-18, live reply approving the three questions on PR #31 comment 7836891185"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Set to blocked: active with no activity for 5 days (PROCEDURES §8, >48 h); branch claude/project-thread-dh88e7 head 13c4c77 unchanged since the last evidence. Owner kept.",
+      "source": "executive cycle 2026-12-23"
     }
   ],
-  "updated": "2026-12-18T16:30:46Z"
+  "updated": "2026-12-23T07:10:00Z"
 }

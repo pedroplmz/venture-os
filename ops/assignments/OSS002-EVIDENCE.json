@@ -19,18 +19,23 @@
       "date": "2026-12-18",
       "claim": "PR #35 merged 2026-12-17T14:29Z at 0094228. Only follow-up left: return raw daily views/clones arrays (collector still reduces to totals, per Dot). Moved to queued to keep Claude Code at two active assignments (GAME001, NS001)",
       "source": "https://github.com/pedroplmz/venture-os/pull/35; venture-os PR #31 comment 7826397174"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: queued since 2026-12-18; the scheduled runs have no patchferry access, so a snapshot script could not be exercised. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-18T09:54:19Z",
+  "updated": "2026-12-26T10:05:00Z",
   "id": "OSS002-EVIDENCE",
   "title": "Read-only eligibility and adoption snapshot script and evidence log (adoption thread)",
   "repo": "pedroplmz/venture-os",
   "owner": "Claude Code",
-  "status": "queued",
+  "status": "archived",
   "branch": null,
   "base": null,
   "scope": [
     "ecosystem/oss002/"
   ],
-  "next_action": "M1 adoption. New branch from main: adoption_snapshot.py keeps the raw daily views/clones arrays with UTC capture time for OSS001 import"
+  "next_action": ""
 }

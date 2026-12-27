@@ -4,7 +4,7 @@
   "issue": null,
   "repo": "pedroplmz/patchferry",
   "owner": "Claude Code",
-  "status": "review",
+  "status": "done",
   "branch": "claude/project-thread-uh8n8j",
   "base": "eefd94af5f8c7a549de64d027e5604a4da0b5b53",
   "scope": [
@@ -14,7 +14,7 @@
     "M3: python -B -m unittest -v passes with real Git (20/20) and skips 2 with a reason under a no-programs git wrapper",
     "Non-author review before merge"
   ],
-  "next_action": "Next run with patchferry access: confirm #13 is on patchferry main and rerun unittest there; then mark done. PR #11 is a candidate Shaped outcome only, not verified",
+  "next_action": "Done.",
   "blockers": [],
   "evidence": [
     {
@@ -26,7 +26,12 @@
       "date": "2026-12-18",
       "claim": "Reported by Dot (not verified this run, no patchferry access): patchferry PR #13 merged at head 7ba9d391; external PR #11 still open at e81a3aa with 2 cancelled macOS jobs",
       "source": "venture-os PR #31 comment 7826397174"
+    },
+    {
+      "date": "2026-12-21",
+      "claim": "Verified: PR #13 head 7ba9d39 is an ancestor of patchferry main 09d0d5e (merge 652676d, 2026-12-17). At main 09d0d5e, env -i PATH=/usr/bin:/bin: python3 -B -m unittest 64 tests OK (test_hardening included), demo.py exit 0 (status done, recovered_exact_head true), benchmark.py exit 0 (relay 10/10 on all four checks). Linux, Python 3.13.18.",
+      "source": "git clone https://github.com/pedroplmz/patchferry (public, read-only; gh api still 403) at 09d0d5e"
     }
   ],
-  "updated": "2026-12-18T09:54:19Z"
+  "updated": "2026-12-21T07:20:00Z"
 }

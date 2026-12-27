@@ -11,7 +11,7 @@
     {"metric": "Stable, independently reviewed products", "target": 2, "current": "unknown"},
     {"metric": "Verified external users", "target": 10, "current": "unknown"},
     {"metric": "Confirmed repeat users", "target": 3, "current": "unknown"},
-    {"metric": "Genuine external merged contributors", "target": 2, "current": "0 verified (patchferry PR #11 is a candidate, independence unconfirmed)"},
+    {"metric": "Genuine external merged contributors", "target": 2, "current": "0 verified; 1 merged candidate (patchferry PR #11, merged 2026-12-19, independence awaiting Pedro)"},
     {"metric": "Demonstrable advantages over competitors", "target": 2, "current": "0"},
     {"metric": "Paid API expenditure", "target": "R$ 0", "current": "R$ 0 reported"},
     {"metric": "Additional speculative product launches", "target": 0, "current": "0"},

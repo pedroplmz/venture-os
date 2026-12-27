@@ -2,7 +2,7 @@
   "id": "EXT-PR11",
   "title": "First external contributor: patchferry PR #11 (issue #6)",
   "owner": "Pedro",
-  "status": "queued",
+  "status": "review",
   "scope": [
     "external/patchferry-pr-11"
   ],
@@ -11,18 +11,23 @@
     "Counted as Shaped only after merge",
     "Claude Code re-checks the two test_hardening failures reported on main"
   ],
-  "next_action": "Pedro approves the CI run on PR #11 and reviews it",
+  "next_action": "Pedro confirms the BlackYuriJDU account is outside Venture (not a Venture agent or alternate identity); then count 1 Shaped and 1 genuine external merged contributor. Reply/thanks on PR #11 is Pedro's call.",
   "issue": null,
   "repo": "pedroplmz/patchferry",
-  "branch": null,
-  "base": null,
+  "branch": "fix/6-name-checkpoint-keys",
+  "base": "ced52c3f9682bb58c6e42bafc894e27e7f50854c",
   "blockers": [],
   "evidence": [
     {
       "date": "2026-12-17",
       "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
       "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-21",
+      "claim": "Verified from public git: PR #11 (head e81a3aa, author account BlackYuriJDU) was merged into patchferry main by pedroplmz at f904ba7 on 2026-12-19T19:54Z. Change: relay.py validate() names missing and unexpected checkpoint keys; 2 tests added in test_relay.py. Main 09d0d5e passes 64 tests including test_hardening (the two failures reported on PR #11 do not reproduce). Fault injection (drop the 'unexpected' branch at relay.py:122) fails 2 of 15 test_relay tests, so the new tests guard the change. Not verified: that the account is outside Venture (user profile API not reachable from this run).",
+      "source": "git clone https://github.com/pedroplmz/patchferry (public, read-only; gh api still 403) at 09d0d5e; git log --merges"
     }
   ],
-  "updated": "2026-12-17T16:00:00Z"
+  "updated": "2026-12-21T07:20:00Z"
 }

@@ -2,7 +2,7 @@
   "id": "OPS-SIMPLIFY",
   "title": "Max 3 active writers; internal management about 5% of effort; one weekly review page",
   "owner": "Claude Code",
-  "status": "queued",
+  "status": "archived",
   "scope": [
     "ops/reviews/"
   ],
@@ -10,7 +10,7 @@
     "M4: weekly review reports effort split vs 40/25/15/15/5",
     "Writer cap enforced in the ledger only after Pedro approves"
   ],
-  "next_action": "Draft the first weekly review page after #39 merges",
+  "next_action": "",
   "issue": null,
   "repo": "pedroplmz/venture-os",
   "branch": null,
@@ -21,7 +21,12 @@
       "date": "2026-12-17",
       "claim": "Proposed by the joint strategy (Claude critique + Referee decision #39 + ChatGPT kill hunt #37)",
       "source": "ops/STRATEGY-2026-12-17-joint.md (branch claude/project-thread-uh8n8j)"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: queued since 2026-12-17 waiting on PR #39, which the 2026-12-19 focus decision paused; PR #55 now carries the weekly-review simplification. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-17T16:30:00Z"
+  "updated": "2026-12-26T10:05:00Z"
 }

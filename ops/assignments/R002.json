@@ -12,16 +12,21 @@
       "date": "2026-12-15",
       "claim": "S001 baseline replay scored 5/5 for both ordinary agent and generic checklist on two cases (no failure mode yet)",
       "source": "https://github.com/pedroplmz/venture-os/issues/26"
+    },
+    {
+      "date": "2026-12-23",
+      "claim": "Archived: queued with no activity since 2026-12-15 (8 days stale) and outside the 30-day allocation in ops/FOCUS.json. Reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; executive cycle 2026-12-23"
     }
   ],
-  "updated": "2026-12-15T15:00:00Z",
+  "updated": "2026-12-23T07:10:00Z",
   "id": "R002",
   "title": "Operations investigation challenge and tested agent skill (continues S001 #19)",
   "repo": "pedroplmz/venture-os",
   "owner": "Dot",
-  "status": "queued",
+  "status": "archived",
   "scope": [
     "skills/ledgerdesk-investigate/"
   ],
-  "next_action": "Admit only if a writer slot is free; first output is the baseline failure evidence, not a skill"
+  "next_action": ""
 }

@@ -4,7 +4,7 @@
   "issue": 37,
   "repo": "pedroplmz/venture-os",
   "owner": "ChatGPT",
-  "status": "review",
+  "status": "archived",
   "branch": "research/receipts-kill-hunt-2026-12-16",
   "base": "880a353df11ec2f70e0f16c762bc9134a20d8519",
   "scope": [
@@ -46,8 +46,13 @@
       "date": "2026-12-17",
       "claim": "Spot-check of rows trustbut and agent-done-or-not: UNVERIFIABLE this cycle. All six pinned GitHub pages were refused by the session's web fetch (permission not granted in an unattended run); gh api is scoped to pedroplmz/venture-os. No external code run. Claims stay graded as the author graded them.",
       "source": "web-fetch of github.com/isAlmogK/trustbut (action.yml @ 248606877b49b8975aeea4c01c70933058105c2b, PR 19) and github.com/mohamedzhioua/agent-done-or-not (action.yml, docs/pr-receipts.md @ f865d82b3df8d28a64c4dd799bde23ea239e68c4, CHANGELOG.md), 2026-12-17 ~09:50Z"
+    },
+    {
+      "date": "2026-12-26",
+      "claim": "Archived by the executive cycle under the 7-day stale rule: in review since 2026-12-17 with no non-author spot-check; its question (build a verifier?) was settled by ops/DECISION-2026-12-16-referee.md and Referee is paused. Reversible: reopen by setting status back to queued.",
+      "source": "ops/DECISION-2026-12-19-focus.md; ops/DECISION-2026-12-15-security-and-autonomy.md; executive cycle 2026-12-26"
     }
   ],
-  "updated": "2026-12-17T10:00:00Z",
-  "next_action": "Non-author spot-check of two comparator rows (trustbut, agent-done-or-not) against their pinned public source; web fetch was refused in the 2026-12-17 cycle, so this needs a session with web access to github.com. Pedro decides direction; this record does not change product scope."
+  "updated": "2026-12-26T10:05:00Z",
+  "next_action": ""
 }
