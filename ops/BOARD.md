@@ -29,7 +29,7 @@ Open-source AI reliability lab: make AI-created work recoverable, verifiable and
 
 | ID | Owner | Repo / branch | Next action | Blockers | Updated |
 |---|---|---|---|---|---|
-| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation. Open asks: ASK-20261220-1 scheduled tasks with patchferry, ASK-20261221-1 BlackYuriJDU independence, ASK-20261220-2 PR #46 opt-in checks, ASK-20261221-3 pypistats, plus merge of PR #55 and PR #54. | - | 2026-12-26T10:05:00Z |
+| NS001 | Claude Code | pedroplmz/venture-os `ops/o001-assignment-ledger` | Hold the ops/FOCUS.json allocation. Open asks: ASK-20261220-1 scheduled tasks with patchferry attached (still missing on 2026-12-27), ASK-20261221-1 BlackYuriJDU independence, ASK-20261220-2 PR #46 opt-in checks, ASK-20261221-3 pypistats, GAP-003 start, plus merge of PR #55 and PR #54. | - | 2026-12-27T07:15:00Z |
 
 ## review
 
